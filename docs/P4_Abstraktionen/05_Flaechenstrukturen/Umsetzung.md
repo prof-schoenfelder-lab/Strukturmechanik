@@ -6,12 +6,13 @@ hide:
 
 # Umsetzung von SHELL-Elementen in ANSYS
 
-Analog wie bei BEAM-Elementen können wir hier wieder über zwei Wege die Geometrie erstellen: 
+Wie bei den Balken führen zwei Wege zum Flächenkörper, man nimmt **einen** davon. Bei Weg 1 trägt man die Dicke in Mechanical ein, bei Weg 2 bestimmt SpaceClaim sie selbst.
 
-1. Fläche direkt erstellen (Dicke wird in Mechanical eingestellt)
-2. Vorhandene Geometrie in eine Flächenstruktur umwandeln (Dicke wird automatisch bestimmt)
+<figure style="text-align:left;">
+    <img src="../images/Zwei_Wege_Flaeche.excalidraw.png" alt="Weg 1: Fläche zeichnen, Weg 2: vorhandenen Volumenkörper mit Midsurface umwandeln, beide ergeben einen Flächenkörper mit Dicke" width="700" class="no-lightbox">
+</figure>
 
-## Variante 1: Fläche erstellen (SpaceClaim)
+## Weg 1: neu zeichnen (Fläche, SpaceClaim)
 
 <!-- --8<-- [start:Flaechen_erstellen] -->
 In SpaceClaim Flächen in einer beliebigen Ebene erstellen
@@ -20,7 +21,7 @@ In SpaceClaim Flächen in einer beliebigen Ebene erstellen
 
 <!-- --8<-- [end:Flaechen_erstellen] -->
 
-## Variante 2: Vorhandene Geometrie in Flächenstruktur umwandeln (SpaceClaim)
+## Weg 2: vorhandenen Volumenkörper umwandeln (Midsurface, SpaceClaim)
 
 <!-- --8<-- [start:Flaechen_ableiten] -->
 
@@ -50,7 +51,7 @@ Diese Option ist besonders praktisch wenn man bereits viele Flächenstrukturen h
 </div>
 <!-- --8<-- [end:Flaechen_ableiten] -->
 
-!!! info "Ab hier ist das weitere Vorgehen für beide Varianten gleich"
+!!! info "Ab hier ist das weitere Vorgehen für beide Wege gleich"
 
 ## Dicke einstellen
 

@@ -52,11 +52,17 @@ Balken mit rechteckigem Querschnitt
 
 ## Hinweise
 
-??? tip "<code>HINWEIS</code>: Geometrie mit Linie erstellen (klicken zum Aufklappen)"
+??? tip "<code>HINWEIS</code>: Geometrie, einer von zwei Wegen (klicken zum Aufklappen)"
+
+    <figure style="text-align:left;">
+    <img src="../images/Zwei_Wege_Linie.excalidraw.png" alt="Weg 1: Linie zeichnen und Profil zuweisen, Weg 2: vorhandenen Volumenkörper mit Extract umwandeln, beide ergeben einen Linienkörper mit Profil" width="700" class="no-lightbox">
+    </figure>
+
+    **Weg 1: neu zeichnen**
 
     --8<-- "P4_Abstraktionen/04_Linienstrukturen/Umsetzung.md:Linienstruktur_erstellen"
 
-??? tip "<code>HINWEIS</code>: Geometrie aus Volumengeometrie ableiten (klicken zum Aufklappen)"
+    **Weg 2: einen vorhandenen Volumenkörper umwandeln**
 
     --8<-- "P4_Abstraktionen/04_Linienstrukturen/Umsetzung.md:Linienstruktur_umwandeln"
 

@@ -48,15 +48,15 @@ Prüfen wir dies nun im Folgenden:
 
 Auf den ersten Blick scheint das ein Problem zu sein. Das ursprüngliche Festlager (egal ob rechts oder links im Vollmodell) haben wir jedoch nur eingeführt, um **Starrkörperbewegungen** zu verhindern, also um zu vermeiden, dass sich das Bauteil als Ganzes in y-Richtung verschiebt.
 
-Hier hilft uns nun die Definition der Symmetrieebene selbst:
+Hier hilft uns, was die Symmetrieebene macht:
 
-!!! info "Definition Symmetrieebene"
+<figure style="text-align:left;">
+    <img src="../images/Symmetrieebene_Wirkung.excalidraw.png" alt="Punkte auf der Symmetrieebene bewegen sich nur entlang der Ebene, nicht aus ihr heraus" width="700" class="no-lightbox">
+</figure>
 
-    Punkte, die auf der Symmetrieebene liegen, bleiben bei einer symmetrischen Belastung **in dieser Ebene**.  
-    Das bedeutet:
-    
-    - die Verschiebung **senkrecht zur Ebene** ist dort null  
-    - die Verformung ist zur Ebene hin **spiegelsymmetrisch** (keine „Knicke“ in der Ebene)
+!!! info "Was die Symmetrieebene macht"
+
+    Wenn Geometrie und Randbedingungen symmetrisch sind, bewegen sich Punkte auf der Symmetrieebene nur entlang der Ebene, nie aus ihr heraus. Der Querschnitt in der Mitte bleibt deshalb senkrecht und verschiebt sich nur nach unten.
 
 Da die Symmetrieebene nun dafür sorgt, dass sich die Geometrie in der Mitte nicht mehr nach rechts und links bewegen kann, brauchen wir das Festlager nicht mehr: Die Symmetriebedingungen übernehmen diesen Job.  
 
