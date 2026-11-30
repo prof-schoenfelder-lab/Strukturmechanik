@@ -5,28 +5,22 @@ hide:
 sektion: Verbindungen und Kontakte
 title: Bauteile verbinden
 order: 10
-kurz: Was Mechanical beim Import anlegt und welche Wege es gibt
+kurz: Gemeinsame Topologie oder Kontakt
 thumb: images/Verbindungen.excalidraw.png
 ---
 
 # :material-link-variant: Bauteile verbinden
 
-Bisher waren Ihre Bauteile immer ein Stück: Mit gemeinsamer Topologie (`Share Topology`) teilen sich die Körper die Knoten, das Netz läuft durch. Sind die Körper getrennt vernetzt, dann muss Mechanical wissen, wie sie zusammenhängen. Dafür gibt es zwei Wege, beide stehen im Strukturbaum unter `Connections`.
+Bisher waren Ihre Bauteile immer ein Stück: Mit gemeinsamer Topologie (`Share Topology`) teilen sich die Körper die Knoten, das Netz läuft durch. Jetzt sind die Körper getrennt vernetzt. Dann muss Mechanical wissen, wie sie zusammenhängen: Dafür gibt es den Kontakt.
 
 <figure style="text-align:center;">
-  <img src="../images/Verbindungen.excalidraw.png" alt="Flansch des Flanschrohrs dreimal: als ein Stück mit gemeinsamen Knoten in der Fuge; mit Kontakt, wobei die Fuge an der Rohrwand aufgeht und rechts der Schraube drückt; mit der Schraube als Balken, der Kopf- und Mutterauflage über eine Linie verbindet" width="900">
+  <img src="../images/Verbindungen.excalidraw.png" alt="Flansch des Flanschrohrs unter Zug zweimal: als ein Stück mit gemeinsamen Knoten in der Fuge, an Kopf, Schaft und Mutter der Schraube; als zwei Körper mit Kontakt, wobei die Fuge an der Rohrwand aufgeht, rechts der Schraube drückt und Kopf und Mutter flächig aufliegen" width="640">
 </figure>
 
-## Verbindung: Punkt an Punkt
+| | gemeinsame Topologie | Kontakt |
+|---|---|---|
+| Netz | eins, die Körper teilen sich die Knoten | je Körper eins |
+| Fuge | hält immer, auch auf Zug | drückt, hebt ab oder gleitet, je nach [Kontaktart](Kontakte.md) |
+| eingestellt in | SpaceClaim, `Share Topology` | Mechanical, `Connections → Contacts` |
 
-- Eine Verbindung koppelt zwei Stellen über einen Punkt oder eine Linie: Gelenk (`Joint`), Feder (`Spring`) oder Balken (`Beam`).
-- Sie legen fest, was übertragen wird: welche Bewegungen gesperrt sind, wie steif die Feder ist, wie dick der Balken.
-- Was zwischen den Flächen passiert, sieht die Rechnung nicht.
-- Am Flanschrohr: die Schraube als Balken in [Stufe 4](../02_Schraube/Beam.md).
-
-## Kontakt: Fläche an Fläche
-
-- Ein Kontakt verbindet zwei Flächen, die sich berühren. Mechanical prüft an jeder Stelle, ob sie aufeinander drücken, abheben oder gleiten.
-- Was erlaubt ist, legt die [Kontaktart](Kontakte.md) fest.
-- Die Rechnung zeigt, wo die Fuge drückt und wo sie aufgeht.
-- Am Flanschrohr: Trennfuge und Kopfauflage ab [Stufe 0b](Stufe_0_1.md).
+Wie sich das am Flanschrohr auswirkt, probieren Sie in [Stufe 0 und 1](Stufe_0_1.md) aus.

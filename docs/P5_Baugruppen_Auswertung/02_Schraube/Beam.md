@@ -14,6 +14,12 @@ typ: uebung
 
 Bisher war die Schraube ein Volumenkörper mit Kontakten (Modellklasse III). In großen Baugruppen mit vielen Schrauben ist das zu teuer. Dann ersetzt man die Schraube durch einen Balken (`Beam`), der Kopfauflage und Mutterauflage verbindet (Modellklasse II, siehe [Schrauben berechnen](Schraube.md#vier-arten-eine-schraube-zu-modellieren)).
 
+!!! info "Kontakt oder Verbindung?"
+    - Kontakt: zwischen zwei Flächen, die beide im Modell sind. Mechanical prüft an jeder Stelle, ob sie drücken, abheben oder gleiten.
+    - Verbindung: ersetzt ein Bauteil, das nicht im Modell ist. Sie koppelt zwei Stellen über eine Linie oder einen Punkt und überträgt nur Kräfte und Momente.
+    - Hier ersetzt ein Balken (`Beam`) die Schraube. Die Trennfuge behält ihren Kontakt.
+    - Weitere Verbindungen unter `Connections`: Gelenk (`Joint`) statt Bolzen und Lager, wie die Dummies in [Praktikum 2](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-4.md), oder Feder (`Spring`) statt eines Gummilagers.
+
 !!! bug "ENTWURF: Klickweg ungeprüft"
     - Klickweg aus der ANSYS-Hilfe 2025 R2, im Programm noch nicht geprüft, besonders die Vorspannung am Balken.
     - Werte und Rechenzeit kommen aus dem Pool.
@@ -92,7 +98,7 @@ Rechnen und die Werte in die [Tabelle](../01_Verbindungen/Flanschrohr.md#so-arbe
 
 ## Welcher Weg passt?
 
-Nach Stufe 0 bis 4 kennen Sie alle Wege. Zum Nachschlagen:
+Nach Stufe 0 bis 4 kennen Sie gemeinsame Topologie, Kontakt und Verbindung. Zum Nachschlagen:
 
 - Wenn die Bauteile verschweißt oder verklebt sind, dann gemeinsame Topologie oder Kontakt mit Verbund.
 - Wenn die Fuge aufgehen oder gleiten kann und genau das für das Ergebnis zählt, dann Kontakt mit einer Kontaktart, die das zulässt. Welche es gibt, steht auf der Seite [Kontaktarten](../01_Verbindungen/Kontakte.md).
