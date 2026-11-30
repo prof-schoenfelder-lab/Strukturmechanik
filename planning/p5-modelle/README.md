@@ -1,17 +1,19 @@
 # Praktikum 5: Modelle (Entwurf)
 
-Arbeitsordner für die drei Modelle, die dem Entwurf von Praktikum 5 noch fehlen. Nichts hier wird ausgeliefert.
+Arbeitsordner für die Modelle, die dem Entwurf von Praktikum 5 noch fehlen. Nichts hier wird ausgeliefert.
 
-- `Schraube_M10.step`: Geometrie für das geführte Beispiel (`docs/P5_Baugruppen_Auswertung/02_Schraube/Beispiel.md`).
-  Drei Körper, Maße in mm, Schraubenachse = y-Achse, Trennfuge bei y = 15:
-    - untere und obere Platte je 60 x 60 x 15 mit Bohrung 11
-    - Schraube mit Schaft 10, Kopf 16 x 7 und Mutter 16 x 8 als ein Körper, Kopf und Mutter als Zylinder
+Seit 30.11.2026 baut Praktikum 5 auf einem Beispiel auf: Rohr mit verschraubtem Längsflansch, Viertelmodell mit einer Schraube M10, in Stufen zum Ausprobieren. Die Seiten unter `docs/P5_Baugruppen_Auswertung/` sind darauf noch nicht umgebaut.
+
+- `Modelle_und_Sollwerte.md`: Liste mit Schritten und Tabellen für ANSYS (Teil A Kragarm, Teil B Flanschrohr, Teil C langes Rohr für das Beulen)
+- `Flanschrohr_Viertel.step`: Geometrie Flanschrohr, drei Körper, Maße in mm, Rohrachse = z, Trennfuge y = 0, Symmetrieebenen x = 0 und z = 0
+- `P5_Flanschrohr_Viertel.png`: Skizze mit Maßen
+- `Schraube_M10.step`: Geometrie des früheren Platten-Beispiels (entfällt, bleibt zum Nachsehen)
 - `Bericht.md` (entsteht beim Bauen der Modelle): Werte, Abweichungen der Klickwege, offene Fragen
 
-Die Archive gehören nach dem Rechnen in ANSYS 2025 R2 in die Ordner `assets/` der Seiten:
+Archive nach dem Rechnen in ANSYS 2025 R2 (Ordner `assets/` der neuen Seiten folgen mit dem Umbau):
 
-| Modell | Ziel |
+| Modell | Archiv |
 |---|---|
-| Inbus im Schraubkopf mit Kontakt | `docs/P5_Baugruppen_Auswertung/01_Verbindungen/assets/Uebung-01.wbpz` |
-| zwei Platten mit Schraube M10 | `docs/P5_Baugruppen_Auswertung/02_Schraube/assets/Beispiel-Schraube.wbpz` |
-| Kragarm aus Praktikum 4 (ESZ Übung 2) | `docs/P5_Baugruppen_Auswertung/03_Auswertung/assets/Uebung-02.wbpz` |
+| Flanschrohr, Stand Stufe 0a | `Flanschrohr.wbpz` |
+| langes Rohr für das Beulen | `Rohr-Beulen.wbpz` |
+| Kragarm aus Praktikum 4 (ESZ Übung 2), Zusatzübung | `docs/P5_Baugruppen_Auswertung/03_Auswertung/assets/Uebung-02.wbpz` |
