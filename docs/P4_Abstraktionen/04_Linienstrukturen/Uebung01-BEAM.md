@@ -76,15 +76,6 @@ Balken mit rechteckigem Querschnitt
 
     --8<-- "P4_Abstraktionen/04_Linienstrukturen/Umsetzung.md:Randbedingungen"
 
-??? tip "<code>HINWEIS</code>: Zusatz Symmetrie bei Linien (klicken zum Aufklappen)"
-
-    Eine `Symmetry Region` gibt es nur für Volumen- und Flächenkörper, nicht für Linien. In Balkenmitte deshalb von Hand sperren, was die Symmetrie sperren würde:
-
-    - Verschiebung in Längsrichtung: `Displacement`, Längsrichtung 0
-    - Drehungen: `Fixed Rotation`
-
-    Dazu die Linie nur bis zur Mitte zeichnen (500 mm) und die halbe Kraft aufbringen (500 N). Am Lager nur noch die beiden Querrichtungen sperren, die Längsrichtung hält jetzt die Mitte.
-
 ## Gesucht
 
 Die folgenden Größen berechnen:
