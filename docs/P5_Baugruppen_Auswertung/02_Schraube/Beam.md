@@ -2,7 +2,7 @@
 icon: material/numeric-4-circle-outline
 hide:
   - toc
-sektion: Flanschrohr ausprobieren
+sektion: Schrauben
 title: Stufe 4, Schraube als Balken
 order: 150
 kurz: Die Schraube durch einen Balken ersetzen und vergleichen
@@ -69,7 +69,7 @@ Ausgangspunkt ist das Modell aus Stufe 3 mit 4 MPa.
 
 ## 3. Vergleichen
 
-Rechnen und die Werte in die [Tabelle](Flanschrohr.md#so-arbeiten-sie-in-jeder-stufe) eintragen, dazu die Rechenzeit aus Stufe 3 und 4.
+Rechnen und die Werte in die [Tabelle](../01_Verbindungen/Flanschrohr.md#so-arbeiten-sie-in-jeder-stufe) eintragen, dazu die Rechenzeit aus Stufe 3 und 4.
 
 ### Was liefert der Balken genauso gut wie die Volumenschraube?
 

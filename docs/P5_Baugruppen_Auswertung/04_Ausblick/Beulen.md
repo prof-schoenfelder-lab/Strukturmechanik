@@ -4,9 +4,9 @@ hide:
   - toc
 sektion: Ausblick
 title: Stufe 6, Knicken und Beulen
-order: 300
+order: 310
 kurz: Wann ein Bauteil unter Druck ausweicht und wie man das rechnet
-thumb: ../02_Schraube/images/Flanschrohr_Viertel.png
+thumb: ../01_Verbindungen/images/Flanschrohr_Viertel.png
 typ: uebung
 ---
 

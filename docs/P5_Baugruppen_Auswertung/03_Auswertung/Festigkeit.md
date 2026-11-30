@@ -6,7 +6,7 @@ sektion: Ergebnisse prüfen und darstellen
 title: Stufe 5, duktil oder spröde
 order: 240
 kurz: Von Mises oder 1. Hauptspannung: welche Spannung zählt?
-thumb: ../02_Schraube/images/Flanschrohr_Viertel.png
+thumb: ../01_Verbindungen/images/Flanschrohr_Viertel.png
 typ: uebung
 ---
 

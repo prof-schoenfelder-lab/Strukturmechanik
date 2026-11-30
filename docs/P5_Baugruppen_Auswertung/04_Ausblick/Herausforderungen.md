@@ -19,10 +19,10 @@ Am Flanschrohr ist fast alles aufgetaucht, was eine echte Berechnung schwierig m
 | Lager und Lasten | Bildet das Lager ab, was das Bauteil wirklich hält? | [Praktikum 2](../../P2_Geometrie_Randbedingungen/index.md), Lager „y = 0“ am Flanschrohr |
 | Netz und Singularitäten | Ändert sich das Ergebnis mit feinerem Netz noch? Ist die Spitze echt? | [Praktikum 3](../../P3_Vernetzung/index.md), Lochrand in Stufe 5 |
 | Abstraktionen | Reicht ein Schnitt, eine Schale, ein Balken, eine Symmetrie? | [Praktikum 4](../../P4_Abstraktionen/index.md), Viertelmodell, Schraube als Balken in [Stufe 4](../02_Schraube/Beam.md) |
-| Verbindungen und Kontakte | Darf die Fuge aufgehen oder gleiten? | [Stufe 0 bis 2](../02_Schraube/Kontakte_ausprobieren.md) |
+| Verbindungen und Kontakte | Darf die Fuge aufgehen oder gleiten? | [Stufe 0 und 1](../01_Verbindungen/Stufe_0_1.md), [Stufe 2](../02_Schraube/Anbinden.md) |
 | Reihenfolge der Lasten | Was passiert zuerst? | Vorspannung in [Stufe 3](../02_Schraube/Vorspannung.md) |
 | Werkstoff und Versagen | Fließt der Werkstoff, oder bricht er? Welche Spannung zählt? | [Stufe 5](../03_Auswertung/Festigkeit.md) |
-| Nichtlinearität | Ändert sich die Steifigkeit mit der Last? | [Nichtlinearitäten](Nichtlinearitaeten.md) |
+| Nichtlinearität | Ändert sich die Steifigkeit mit der Last? Durch Kontakt, Fließen oder große Verformung | [Stufe 1](../01_Verbindungen/Stufe_0_1.md), [Nichtlinearitäten](Nichtlinearitaeten.md) |
 | Stabilität | Kann das Bauteil unter Druck ausweichen? | [Stufe 6](Beulen.md) |
 | Ergebnisse prüfen | Passen Verformung, Kräfte und Spannung zusammen? | [Ergebnisse prüfen](../03_Auswertung/Pruefen.md) |
 

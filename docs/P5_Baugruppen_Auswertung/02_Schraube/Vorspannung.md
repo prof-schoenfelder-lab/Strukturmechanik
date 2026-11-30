@@ -2,7 +2,7 @@
 icon: material/numeric-3-circle-outline
 hide:
   - toc
-sektion: Flanschrohr ausprobieren
+sektion: Schrauben
 title: Stufe 3, Vorspannung
 order: 140
 kurz: Schraube vorspannen, dann den Druck aufbringen
@@ -18,7 +18,7 @@ In Stufe 2 klafft die Fuge, sobald Druck kommt. Eine echte Schraube wird beim An
     - Die Klickwege stammen aus der ANSYS-Hilfe 2025 R2 und sind im Programm noch nicht geprüft.
     - Alle Kontrollwerte und die Rechenzeit kommen aus dem Pool.
 
-Ausgangspunkt ist das Modell aus Stufe 2: Fuge und Kopfauflage mit Reibung, Mutter verklebt, Schaft frei.
+Ausgangspunkt ist das Modell aus [Stufe 2](Anbinden.md): Fuge und Kopfauflage mit Reibung, Mutter verklebt, Schaft frei.
 
 ## 1. Zwei Lastschritte anlegen
 

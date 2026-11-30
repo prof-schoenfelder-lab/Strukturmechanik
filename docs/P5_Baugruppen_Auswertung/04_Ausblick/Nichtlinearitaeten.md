@@ -4,14 +4,14 @@ hide:
   - toc
 sektion: Ausblick
 title: Nichtlinearitäten
-order: 310
+order: 300
 kurz: Wann eine lineare Rechnung nicht mehr gilt
 thumb: images/Nichtlinearitaeten.excalidraw.png
 ---
 
 # :material-chart-bell-curve-cumulative: Nichtlinearitäten
 
-Alle Rechnungen in diesem Kurs sind linear. Nichtlineare Rechnungen sind Stoff späterer Veranstaltungen. Hier geht es darum, zu erkennen, wann die lineare Rechnung an ihre Grenze kommt.
+Bis Praktikum 4 waren alle Rechnungen linear. Mit der Trennfuge am Flanschrohr haben Sie die erste nichtlineare Rechnung gemacht: Kontakt ist eine von drei Ursachen. Die beiden anderen, Fließen und große Verformungen, sind Stoff späterer Veranstaltungen. Hier geht es darum, zu erkennen, wann eine lineare Rechnung an ihre Grenze kommt.
 
 ## Linear und nichtlinear
 
@@ -32,9 +32,17 @@ Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last.
 
 | Ursache | Was passiert | Beispiel | Schalter in Mechanical |
 |---|---|---|---|
-| Kontakt | Eine Fuge geht auf oder zu, ein Bauteil legt sich an | Trennfuge am Flanschrohr ab [Stufe 1](../02_Schraube/Kontakte_ausprobieren.md) | Kontaktart, die abheben kann ([Kontaktarten](../01_Verbindungen/Kontakte.md)) |
-| Geometrie | Die Verformung ist so groß, dass sie die Steifigkeit ändert | Angelrute, dünnes Blech | `Analysis Settings → Large Deflection` |
-| Werkstoff | Spannung und Dehnung sind nicht mehr proportional | Fließen: Eine Büroklammer bleibt verbogen | Werkstoffmodell in den `Engineering Data` |
+| Kontakt | Eine Fuge geht auf oder zu, ein Bauteil legt sich an | Trennfuge am Flanschrohr ab [Stufe 1](../01_Verbindungen/Stufe_0_1.md) | Kontaktart, die abheben kann ([Kontaktarten](../01_Verbindungen/Kontakte.md)) |
+| Geometrie | Die Verformung ist so groß, dass sie die Steifigkeit ändert | Angelrute, dünnes Blech, Rohr nach dem Knicken | `Analysis Settings → Large Deflection` |
+| Werkstoff | Spannung und Dehnung sind nicht mehr proportional | Fließen: Eine Büroklammer bleibt verbogen. Schraube am Flanschrohr bei 10 MPa | Werkstoffmodell in den `Engineering Data` |
+
+## Alle drei am Flanschrohr
+
+| Ursache | Wo | Was die lineare Rechnung verpasst |
+|---|---|---|
+| Kontakt | Trennfuge ab [Stufe 1](../01_Verbindungen/Stufe_0_1.md) | nichts, diese Rechnungen sind schon nichtlinear |
+| Werkstoff | Schraube bei 10 MPa in [Stufe 3](../02_Schraube/Vorspannung.md): Nennspannung etwa 790 MPa, Dehngrenze 640 MPa | In Wirklichkeit fließt die Schraube, längt sich bleibend und verliert Vorspannung. Die Rechnung zeigt eine Spannung, die es so nicht gibt. |
+| Geometrie | langes Rohr in [Stufe 6](Beulen.md) | Die Beulanalyse sagt, bei welcher Last das Rohr ausweicht, nicht wie weit. Was danach passiert, geht nur mit `Large Deflection` und einer kleinen Vorverformung. |
 
 ## Was sich dann ändert
 

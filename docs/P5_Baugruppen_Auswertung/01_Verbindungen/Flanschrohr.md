@@ -2,9 +2,9 @@
 icon: material/pipe
 hide:
   - toc
-sektion: Flanschrohr ausprobieren
+sektion: Verbindungen und Kontakte
 title: Das Flanschrohr
-order: 120
+order: 40
 kurz: Ein Modell für alle Stufen, Viertel mit einer Schraube
 thumb: images/Flanschrohr_Viertel.png
 typ: beispiel
@@ -12,7 +12,7 @@ typ: beispiel
 
 # :material-pipe: Das Flanschrohr
 
-Ein Rohr ist längs in zwei Halbschalen geteilt, wie eine Rohrschelle. Seitliche Flansche halten die Schalen mit vier Schrauben M10 zusammen, innen steht Druck. An diesem einen Modell probieren Sie in Stufen aus, was Kontakte und Schrauben mit dem Ergebnis machen.
+Ein Rohr ist längs in zwei Halbschalen geteilt, wie eine Rohrschelle. Seitliche Flansche halten die Schalen mit vier Schrauben M10 zusammen, innen steht Druck. An diesem einen Modell probieren Sie in Stufen aus, was Kontakte, Schrauben und Werkstoff mit dem Ergebnis machen. Jeder Teil des Praktikums hat seine Stufen: Teil 1 Stufe 0 und 1, Teil 2 Stufe 2 bis 4, Teil 3 Stufe 5, Teil 4 Stufe 6.
 
 <figure style="text-align:center;">
   <img src="../images/Flanschrohr_Viertel.png" alt="Querschnitt und Draufsicht des Flanschrohrs: Rohr außen 100 mm, Wand 4 mm, 200 mm lang, Flansche 2 mal 8 mm dick und 35 mm breit, vier Schrauben M10 bei 50 mm von der Mitte; modelliert wird ein Viertel mit einer Schraube" width="900">

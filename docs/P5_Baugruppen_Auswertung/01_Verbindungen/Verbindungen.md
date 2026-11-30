@@ -31,8 +31,8 @@ Eine Baugruppe besteht aus mehreren Körpern. Jeder Körper bekommt sein eigenes
 
 | Weg | Was verbunden wird | Was man bekommt | In diesem Kurs |
 |---|---|---|---|
-| gemeinsame Topologie | Die Körper teilen sich an der Fuge die Knoten, das Netz läuft durch | ein Stück, ganz ohne Kontakt | Inbus und Schraubkopf in [Praktikum 2, Übung 4](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-6.md), Flanschrohr [Stufe 0a](../02_Schraube/Kontakte_ausprobieren.md) |
-| Kontakt (`Contact Region`) | zwei Flächen, die Netze bleiben getrennt | Druck, Abheben und Gleiten in der Fuge, je nach Kontaktart | Flanschrohr [Stufe 0b bis 3](../02_Schraube/Kontakte_ausprobieren.md) |
+| gemeinsame Topologie | Die Körper teilen sich an der Fuge die Knoten, das Netz läuft durch | ein Stück, ganz ohne Kontakt | Inbus und Schraubkopf in [Praktikum 2, Übung 4](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-6.md), Flanschrohr [Stufe 0a](Stufe_0_1.md) |
+| Kontakt (`Contact Region`) | zwei Flächen, die Netze bleiben getrennt | Druck, Abheben und Gleiten in der Fuge, je nach Kontaktart | Flanschrohr [Stufe 0b und 1](Stufe_0_1.md) |
 | Gelenk (`Joint`) | zwei Punkte, die Flächen hängen starr oder verformbar daran | Kräfte und Momente am Punkt, frei wählbare Freiheitsgrade | Dummies am Rahmen in [Praktikum 2, Übung 3](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-4.md) |
 
 - Außerdem gibt es die Feder (`Spring`) und den Balken (`Beam`). Beide verbinden wie das Gelenk zwei Punkte. Der Balken steht oft für eine Schraube, siehe [Schrauben berechnen](../02_Schraube/Schraube.md).

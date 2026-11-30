@@ -2,7 +2,7 @@
 icon: material/screw-lag
 hide:
   - toc
-sektion: Flanschrohr ausprobieren
+sektion: Schrauben
 title: Schrauben berechnen
 order: 110
 kurz: Vorspannkraft, Verspannungsschaubild und vier Arten, eine Schraube zu modellieren
@@ -76,7 +76,7 @@ Die Vorspannkraft steht in Tabellen der Schraubenhersteller, zusammen mit dem An
 - Wenn zusätzlich interessiert, ob die Fuge klafft oder rutscht, dann Klasse III.
 - Klasse IV ist die Ausnahme: sehr feines Netz, lange Rechenzeit, und für den Nachweis nach der Richtlinie nicht nötig.
 
-Am [Flanschrohr](Flanschrohr.md) kommen drei Klassen vor: Stufe 0 ist Klasse I, Stufe 2 und 3 sind Klasse III, Stufe 4 ist Klasse II.
+Am [Flanschrohr](../01_Verbindungen/Flanschrohr.md) kommen drei Klassen vor: Stufe 0 ist Klasse I, Stufe 2 und 3 sind Klasse III, Stufe 4 ist Klasse II.
 
 !!! warning "Spannungsspitzen an der Schraube sind kein Nachweis"
     Unter dem Kopf und am Übergang zum Gewinde zeigt das Farbbild hohe Spannungen, die vom Netz abhängen. Wenn eine Schraube nachgewiesen werden soll, dann mit der Schraubenkraft aus der FE-Rechnung und den Formeln der Richtlinie.

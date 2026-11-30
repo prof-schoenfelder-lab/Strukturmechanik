@@ -2,22 +2,21 @@
 icon: material/numeric-0-circle-outline
 hide:
   - toc
-sektion: Flanschrohr ausprobieren
-title: Stufe 0 bis 2, Kontakte
-order: 130
+sektion: Verbindungen und Kontakte
+title: Stufe 0 und 1, Kontakte
+order: 50
 kurz: Erst ein Stück, dann verklebt, dann lose: wann trägt die Schraube?
 thumb: images/Flanschrohr_Viertel.png
 typ: uebung
 ---
 
-# :material-numeric-0-circle-outline: Stufe 0 bis 2: Kontakte ausprobieren
+# :material-numeric-0-circle-outline: Stufe 0 und 1: Kontakte ausprobieren
 
 Sie starten so, wie Sie es aus den bisherigen Praktika kennen, und lösen die Verbindungen dann Schritt für Schritt. Nach jeder Stufe tragen Sie die drei Werte in die [Tabelle](Flanschrohr.md#so-arbeiten-sie-in-jeder-stufe) ein.
 
 !!! bug "ENTWURF: im Pool zu prüfen"
     - Klickweg `Share Topology` in SpaceClaim 2025 R2
     - ob Mechanical beim Import auch zwischen Schaft und Loch (0,5 mm Spiel) einen Kontakt anlegt
-    - ob Stufe 2 mit Reibung an der Mutter wirklich mit Starrkörperbewegung abbricht
 
 ## Stufe 0a: ein Stück (gemeinsame Topologie)
 
@@ -46,7 +45,7 @@ Mit gemeinsamer Topologie steht unter `Connections` kein Kontakt. Rechnen und di
 
 ## Stufe 0b: Kontakte vom Import
 
-Jetzt `Share Topology` auf `None` stellen und die Geometrie neu einlesen. Das ist neu: Mechanical legt dort, wo sich die Körper berühren, selbst Kontakte an ([Bauteile verbinden](../01_Verbindungen/Verbindungen.md#was-mechanical-beim-import-tut)).
+Jetzt `Share Topology` auf `None` stellen und die Geometrie neu einlesen. Das ist neu: Mechanical legt dort, wo sich die Körper berühren, selbst Kontakte an ([Bauteile verbinden](Verbindungen.md#was-mechanical-beim-import-tut)).
 
 <div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Kontakte nach dem Import ansehen">
 
@@ -118,75 +117,33 @@ Was passiert, wenn die Fuge aufgehen darf? Schreiben Sie Ihre Erwartung auf, bev
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spalt auswerten</p>
-    <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool</code>, darin <code>Gap</code> und <code>Status</code> einfügen. Wie es geht, steht in <a href="../../01_Verbindungen/Umsetzung/">Umsetzung in ANSYS</a>.</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool</code>, darin <code>Gap</code> und <code>Status</code> einfügen. Wie es geht, steht in <a href="../Umsetzung/">Umsetzung in ANSYS</a>.</p>
   </div>
 
 </div>
 
-- Die Rechnung ist jetzt nichtlinear: Mechanical rechnet in mehreren Schritten, das dauert länger.
 - Verformung im wahren Maßstab und überhöht ansehen: Wo geht die Fuge auf?
 
-## Stufe 2: Schraube echt anbinden
+!!! info "Ihre erste nichtlineare Rechnung"
+    - Ob die Fuge Druck überträgt oder aufgeht, hängt von der Last ab. Damit ändert sich die Steifigkeit mit der Last: Die Rechnung ist nichtlinear.
+    - Mechanical rechnet deshalb in mehreren Schritten und wiederholt jeden, bis das Gleichgewicht stimmt. Das dauert länger.
+    - Kontakt ist eine von drei Ursachen. Die anderen beiden, Fließen und große Verformungen, kommen im [Ausblick](../04_Ausblick/Nichtlinearitaeten.md).
 
-Bisher ist der Kopf auf den Flansch geklebt. In Wirklichkeit liegt er nur auf, und der Schaft hat Spiel im Loch.
+### Welche der Rechnungen ist nichtlinear?
 
-<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Schraube mit Kontakten anbinden">
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Kopfauflage: Reibung</p>
-    <p>Den Kontakt Kopf an Flansch auf <code>Frictional</code>, <code>Friction Coefficient: 0,12</code> stellen.</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Mutter: Verbund lassen</p>
-    <p>Der Verbund hält die Schraube an ihrem Platz, damit sie in der Rechnung nicht wegrutschen kann.</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Schaft frei</p>
-    <p>Wenn Mechanical zwischen Schaft und Loch einen Kontakt angelegt hat: <code>Rechtsklick → Delete</code>. Der Schaft berührt das Loch nicht.</p>
-  </div>
-
-</div>
-
-### Ausprobieren: auch die Mutter auf Reibung
-
-Stellen Sie auch den Kontakt Mutter an Flansch auf `Frictional` und rechnen Sie. Lesen Sie die Meldung im Fenster `Messages` und suchen Sie sie in der Tabelle auf der Seite [Meldungen und große Modelle](../04_Ausblick/Alltag.md). Danach die Mutter wieder auf `Bonded`.
-
-### Warum bricht die Rechnung mit Reibung an Kopf und Mutter ab?
-
-<div class="multiple-choice-question" data-correct="A" data-points="5" data-attempts="2" data-hints="Woran hängt die Schraube, wenn Kopf und Mutter nur aufliegen und noch keine Kraft drückt?">
+<div class="multiple-choice-question" data-correct="C" data-points="5" data-attempts="2" data-hints="Nichtlinear wird die Rechnung, wenn die Fuge abheben kann. Schauen Sie auf die Zahl der Iterationen im Solver Output.">
   <div class="mc-options">
     <div class="mc-option" data-value="A">
-      <input type="checkbox" id="p5k2_a" name="p5k2">
-      <label for="p5k2_a">Die Schraube hat keinen Halt: Ohne Vorspannung liegen Kopf und Mutter lose auf, sie kann seitlich wegrutschen.</label>
+      <input type="checkbox" id="p5k1_a" name="p5k1">
+      <label for="p5k1_a">Stufe 0a: gemeinsame Topologie</label>
     </div>
     <div class="mc-option" data-value="B">
-      <input type="checkbox" id="p5k2_b" name="p5k2">
-      <label for="p5k2_b">Die Reibungszahl ist zu klein.</label>
+      <input type="checkbox" id="p5k1_b" name="p5k1">
+      <label for="p5k1_b">Stufe 0b: Kontakte mit Verbund</label>
     </div>
     <div class="mc-option" data-value="C">
-      <input type="checkbox" id="p5k2_c" name="p5k2">
-      <label for="p5k2_c">Das Netz ist zu grob.</label>
-    </div>
-  </div>
-</div>
-
-### Wann trägt die Schraube in Stufe 2?
-
-<div class="multiple-choice-question" data-correct="B" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Spalt und Schraubenkraft aus Stufe 1 und 2.">
-  <div class="mc-options">
-    <div class="mc-option" data-value="A">
-      <input type="checkbox" id="p5k2w_a" name="p5k2w">
-      <label for="p5k2w_a">Von Anfang an, die Fuge bleibt zu.</label>
-    </div>
-    <div class="mc-option" data-value="B">
-      <input type="checkbox" id="p5k2w_b" name="p5k2w">
-      <label for="p5k2w_b">Erst wenn die Fuge aufgeht, dann trägt sie die ganze Last.</label>
-    </div>
-    <div class="mc-option" data-value="C">
-      <input type="checkbox" id="p5k2w_c" name="p5k2w">
-      <label for="p5k2w_c">Gar nicht, die Last geht über die Fuge.</label>
+      <input type="checkbox" id="p5k1_c" name="p5k1">
+      <label for="p5k1_c">Stufe 1: Trennfuge mit Reibung</label>
     </div>
   </div>
 </div>
@@ -199,10 +156,9 @@ Stellen Sie auch den Kontakt Mutter an Flansch auf `Frictional` und rechnen Sie.
 |---|---|---|---|
 | 0a, 0b | trägt fast nichts | verklebt, kann nicht aufgehen | linear |
 | 1 | trägt | geht unter Last auf | nichtlinear |
-| 2 | trägt erst, wenn die Fuge aufgeht | klafft schon bei kleiner Last | nichtlinear |
 
 - 0a und 0b liefern fast dieselben Zahlen. Der Unterschied: Mit Kontakten lässt sich jede Fuge einzeln ändern.
-- Ohne Vorspannung klafft die Fuge, sobald Last kommt. Das verhindert in Wirklichkeit die Vorspannung: [Stufe 3](Vorspannung.md).
+- Wenn die Fuge aufgehen darf, dann trägt die Schraube. Wie man sie richtig anbindet und vorspannt, zeigt Teil 2 ab [Stufe 2](../02_Schraube/Anbinden.md).
 
 <!-- ENTWURF: Werte und Bild des Spalts aus dem Pool ergänzen. -->
 

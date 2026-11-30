@@ -273,10 +273,11 @@ nav:
                       - Bauteile verbinden: P5_Baugruppen_Auswertung/01_Verbindungen/Verbindungen.md
                       - Kontaktarten: P5_Baugruppen_Auswertung/01_Verbindungen/Kontakte.md
                       - Umsetzung ANSYS: P5_Baugruppen_Auswertung/01_Verbindungen/Umsetzung.md
-              - Flanschrohr ausprobieren:
+                      - Das Flanschrohr: P5_Baugruppen_Auswertung/01_Verbindungen/Flanschrohr.md
+                      - Stufe 0 und 1, Kontakte: P5_Baugruppen_Auswertung/01_Verbindungen/Stufe_0_1.md
+              - Schrauben:
                       - Schrauben berechnen: P5_Baugruppen_Auswertung/02_Schraube/Schraube.md
-                      - Das Flanschrohr: P5_Baugruppen_Auswertung/02_Schraube/Flanschrohr.md
-                      - Stufe 0 bis 2, Kontakte: P5_Baugruppen_Auswertung/02_Schraube/Kontakte_ausprobieren.md
+                      - Stufe 2, Schraube anbinden: P5_Baugruppen_Auswertung/02_Schraube/Anbinden.md
                       - Stufe 3, Vorspannung: P5_Baugruppen_Auswertung/02_Schraube/Vorspannung.md
                       - Stufe 4, Balken: P5_Baugruppen_Auswertung/02_Schraube/Beam.md
               - Ergebnisse prüfen und darstellen:
@@ -286,8 +287,8 @@ nav:
                       - Stufe 5, duktil oder spröde: P5_Baugruppen_Auswertung/03_Auswertung/Festigkeit.md
                       - Zusatzübung Kragarm: P5_Baugruppen_Auswertung/03_Auswertung/Uebung-2.md
               - Ausblick:
-                      - Stufe 6, Knicken und Beulen: P5_Baugruppen_Auswertung/04_Ausblick/Beulen.md
                       - Nichtlinearitäten: P5_Baugruppen_Auswertung/04_Ausblick/Nichtlinearitaeten.md
+                      - Stufe 6, Knicken und Beulen: P5_Baugruppen_Auswertung/04_Ausblick/Beulen.md
                       - Meldungen und große Modelle: P5_Baugruppen_Auswertung/04_Ausblick/Alltag.md
                       - Übersicht reale FEM: P5_Baugruppen_Auswertung/04_Ausblick/Herausforderungen.md
               - Zusammenfassung: P5_Baugruppen_Auswertung/Zusammenfassung.md
