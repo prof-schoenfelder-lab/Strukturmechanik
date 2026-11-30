@@ -84,7 +84,7 @@ Gehört zu [[Praktikum_5_erstellen|SM-16 Praktikum 5 erstellen und das Thema in 
 | 2 Fehlversuch | auch die Mutter `Frictional`: erwartet Abbruch mit Starrkörperbewegung, Meldung wörtlich notieren | 4 MPa |
 | 3 | wie 2, dazu zwei Lastschritte: `Bolt Pretension` auf der Mantelfläche des Schafts, Schritt 1 `Load` 29600 N, Schritt 2 `Lock`; Druck erst in Schritt 2 | 4 und 10 MPa |
 | 3 Verlauf | wie 3, Druck in Schritt 2 als Rampe 0 bis 10 MPa mit mindestens 20 Unterschritten; `Working Load` über der Zeit als Tabelle exportieren (zeigt den Knick beim Klaffen) | 0 bis 10 MPa |
-| 4 | Schraube unterdrücken, `Beam`-Verbindung von Kopfauflage zu Mutterauflage (Kreis Ø 16 in SpaceClaim aufprägen oder Bohrungswand), Durchmesser 10 mm, Stahl; `Bolt Pretension` auf den Beam, sonst wie 3. Klickweg bitte notieren | 4 und 10 MPa |
+| 4 | Schraube unterdrücken, `Beam`-Verbindung von der Ringfläche unter dem Kopf (oberer Flansch) zur Ringfläche unter der Mutter (unterer Flansch), beide `Deformable`; die Ringe 11 bis 16 sind seit 30.11. in der STEP-Datei als eigene Flächen abgeteilt. Radius 4,3 mm (Spannungsquerschnitt 58 mm²), Stahl; `Bolt Pretension` auf den Beam, sonst wie 3. Klickweg bitte notieren | 4 und 10 MPa |
 | 5 | Stand von 3; die Halbschalen auf `Gray Cast Iron` (Bibliothek `General Materials`) stellen, Schraube Stahl lassen; von Mises und 1. Hauptspannung (`Maximum Principal Stress`), lokale Maxima, Netz an der Bohrung 2 mm und 1 mm | 4 MPa |
 
 **Erwartung aus der Handrechnung** (nicht ANSYS, Formeln im Konzept):

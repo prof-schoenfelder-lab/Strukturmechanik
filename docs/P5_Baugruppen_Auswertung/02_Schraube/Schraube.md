@@ -2,7 +2,7 @@
 icon: material/screw-lag
 hide:
   - toc
-sektion: Schrauben
+sektion: Flanschrohr ausprobieren
 title: Schrauben berechnen
 order: 110
 kurz: Vorspannkraft, Verspannungsschaubild und vier Arten, eine Schraube zu modellieren
@@ -20,7 +20,7 @@ Eine Schraube wird beim Anziehen gedehnt und presst die Bauteile zusammen. Diese
 
 <figure style="text-align:center;">
   <img src="../images/Verspannungsschaubild.excalidraw.png" alt="Verspannungsschaubild einer Schraube M10: Vorspannkraft 29,6 kN, von 10 kN Betriebskraft gehen 1,7 kN in die Schraube, 8,3 kN entlasten die Platten" width="800">
-  <figcaption>Verspannungsschaubild für eine Schraube M10 mit zwei Stahlplatten von je 15 mm</figcaption>
+  <figcaption>Verspannungsschaubild für eine Schraube M10 mit zwei Stahlplatten von je 15 mm. Am Flanschrohr sitzt die Last außermittig, das Kraftverhältnis ist dort anders.</figcaption>
 </figure>
 
 - Die Schraube ist eine weiche Zugfeder, die verspannten Platten sind eine steife Druckfeder.
@@ -76,7 +76,7 @@ Die Vorspannkraft steht in Tabellen der Schraubenhersteller, zusammen mit dem An
 - Wenn zusätzlich interessiert, ob die Fuge klafft oder rutscht, dann Klasse III.
 - Klasse IV ist die Ausnahme: sehr feines Netz, lange Rechenzeit, und für den Nachweis nach der Richtlinie nicht nötig.
 
-Das [geführte Beispiel](Beispiel.md) rechnet eine Schraube der Klasse III.
+Am [Flanschrohr](Flanschrohr.md) kommen drei Klassen vor: Stufe 0 ist Klasse I, Stufe 2 und 3 sind Klasse III, Stufe 4 ist Klasse II.
 
 !!! warning "Spannungsspitzen an der Schraube sind kein Nachweis"
     Unter dem Kopf und am Übergang zum Gewinde zeigt das Farbbild hohe Spannungen, die vom Netz abhängen. Wenn eine Schraube nachgewiesen werden soll, dann mit der Schraubenkraft aus der FE-Rechnung und den Formeln der Richtlinie.

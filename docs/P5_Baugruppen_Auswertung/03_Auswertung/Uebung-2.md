@@ -2,16 +2,16 @@
 hide:
   - toc
 sektion: Ergebnisse prüfen und darstellen
-title: Übung 2
-order: 240
+title: Zusatzübung Kragarm
+order: 250
 kurz: Kragarm aus Praktikum 4 prüfen, darstellen und bewerten
 thumb: ../../P4_Abstraktionen/02_ESZ/images/Uebung02-2D.excalidraw.png
 typ: uebung
 ---
 
-# Übung 2: Kragarm prüfen, darstellen und bewerten
+# Zusatzübung: Kragarm prüfen, darstellen und bewerten
 
-Der Kragarm aus [Praktikum 4](../../P4_Abstraktionen/02_ESZ/Uebung02-2D.md) (2D, ebener Spannungszustand) ist schnell gerechnet. Jetzt geht es darum, was das Ergebnis taugt: Sie gehen die fünf Schritte der Seite [Ergebnisse prüfen](Pruefen.md) durch.
+Wer schneller ist oder Singularitäten noch einmal an einem sauberen Beispiel sehen will: Der Kragarm aus [Praktikum 4](../../P4_Abstraktionen/02_ESZ/Uebung02-2D.md) (2D, ebener Spannungszustand) ist schnell gerechnet. Jetzt geht es darum, was das Ergebnis taugt: Sie gehen die fünf Schritte der Seite [Ergebnisse prüfen](Pruefen.md) durch.
 
 <figure style="text-align:center;">
   <img src="../../../P4_Abstraktionen/02_ESZ/images/Uebung02-2D.excalidraw.png" alt="Kragarm mit Einzelkraft" width="400" class="no-lightbox">

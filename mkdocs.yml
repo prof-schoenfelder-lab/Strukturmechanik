@@ -157,7 +157,7 @@ extra:
                           - "Wer alle Praktika abgeschlossen hat, schaltet das ganze Spiel frei: Zufallsbauteile, Baukasten, Herausforderungen und Wettkämpfe. Der Knopf dazu erscheint auf der Startseite des Kurses."
             - nr: 5
               titel: Baugruppen und Auswertung
-              text: "Bauteile verbinden, Schrauben vorspannen, Ergebnisse prüfen und darstellen."
+              text: "Ein Flanschrohr in Stufen: Kontakte, Schrauben, Werkstoff, Beulen, Ergebnisse prüfen und darstellen."
               bild: P5_Baugruppen_Auswertung/01_Verbindungen/images/Verbindungen.excalidraw.png
               link: P5_Baugruppen_Auswertung/
 # Lenker-Übung aus P2 vorerst raus (Felix, 26.10.2026); Datei bleibt für eine spätere Fassung
@@ -273,18 +273,23 @@ nav:
                       - Bauteile verbinden: P5_Baugruppen_Auswertung/01_Verbindungen/Verbindungen.md
                       - Kontaktarten: P5_Baugruppen_Auswertung/01_Verbindungen/Kontakte.md
                       - Umsetzung ANSYS: P5_Baugruppen_Auswertung/01_Verbindungen/Umsetzung.md
-                      - Übung 1: P5_Baugruppen_Auswertung/01_Verbindungen/Uebung-1.md
-              - Schrauben:
+              - Flanschrohr ausprobieren:
                       - Schrauben berechnen: P5_Baugruppen_Auswertung/02_Schraube/Schraube.md
-                      - Geführtes Beispiel: P5_Baugruppen_Auswertung/02_Schraube/Beispiel.md
+                      - Das Flanschrohr: P5_Baugruppen_Auswertung/02_Schraube/Flanschrohr.md
+                      - Stufe 0 bis 2, Kontakte: P5_Baugruppen_Auswertung/02_Schraube/Kontakte_ausprobieren.md
+                      - Stufe 3, Vorspannung: P5_Baugruppen_Auswertung/02_Schraube/Vorspannung.md
+                      - Stufe 4, Balken: P5_Baugruppen_Auswertung/02_Schraube/Beam.md
               - Ergebnisse prüfen und darstellen:
                       - Ergebnisse prüfen: P5_Baugruppen_Auswertung/03_Auswertung/Pruefen.md
                       - Spannungen darstellen: P5_Baugruppen_Auswertung/03_Auswertung/Farbskala.md
                       - Bilder speichern: P5_Baugruppen_Auswertung/03_Auswertung/Bilder.md
-                      - Übung 2: P5_Baugruppen_Auswertung/03_Auswertung/Uebung-2.md
+                      - Stufe 5, duktil oder spröde: P5_Baugruppen_Auswertung/03_Auswertung/Festigkeit.md
+                      - Zusatzübung Kragarm: P5_Baugruppen_Auswertung/03_Auswertung/Uebung-2.md
               - Ausblick:
+                      - Stufe 6, Knicken und Beulen: P5_Baugruppen_Auswertung/04_Ausblick/Beulen.md
                       - Nichtlinearitäten: P5_Baugruppen_Auswertung/04_Ausblick/Nichtlinearitaeten.md
                       - Meldungen und große Modelle: P5_Baugruppen_Auswertung/04_Ausblick/Alltag.md
+                      - Übersicht reale FEM: P5_Baugruppen_Auswertung/04_Ausblick/Herausforderungen.md
               - Zusammenfassung: P5_Baugruppen_Auswertung/Zusammenfassung.md
       # <<< AUTO-NAV
       - HILFE:

@@ -32,7 +32,7 @@ Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last.
 
 | Ursache | Was passiert | Beispiel | Schalter in Mechanical |
 |---|---|---|---|
-| Kontakt | Eine Fuge geht auf oder zu, ein Bauteil legt sich an | Inbus im Schraubkopf, Trennfuge einer Schraube | Kontaktart, die abheben kann ([Kontaktarten](../01_Verbindungen/Kontakte.md)) |
+| Kontakt | Eine Fuge geht auf oder zu, ein Bauteil legt sich an | Trennfuge am Flanschrohr ab [Stufe 1](../02_Schraube/Kontakte_ausprobieren.md) | Kontaktart, die abheben kann ([Kontaktarten](../01_Verbindungen/Kontakte.md)) |
 | Geometrie | Die Verformung ist so groß, dass sie die Steifigkeit ändert | Angelrute, dünnes Blech | `Analysis Settings → Large Deflection` |
 | Werkstoff | Spannung und Dehnung sind nicht mehr proportional | Fließen: Eine Büroklammer bleibt verbogen | Werkstoffmodell in den `Engineering Data` |
 
@@ -41,13 +41,13 @@ Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last.
 - Mechanical rechnet in kleinen Lastschritten und wiederholt jeden so oft, bis das Gleichgewicht stimmt. Das dauert länger.
 - Die Rechnung kann abbrechen, wenn Mechanical kein Gleichgewicht findet.
 - Ergebnisse lassen sich nicht mehr hochrechnen: Doppelte Last heißt nicht doppelte Spannung.
-- Lastfälle lassen sich nicht mehr überlagern, die Reihenfolge der Lasten zählt. Beispiel: erst vorspannen, dann belasten ([geführtes Beispiel](../02_Schraube/Beispiel.md)).
+- Lastfälle lassen sich nicht mehr überlagern, die Reihenfolge der Lasten zählt. Beispiel: erst vorspannen, dann belasten ([Stufe 3](../02_Schraube/Vorspannung.md)).
 
 ## Warnzeichen in einer linearen Rechnung
 
 - Wenn die Vergleichsspannung über der Streckgrenze liegt, dann fließt der Werkstoff dort. Der Zahlenwert oberhalb der Streckgrenze ist kein echter Spannungswert.
 - Wenn die Verformung groß gegen die Abmessungen des Bauteils ist, dann stimmt die lineare Rechnung nicht mehr. Mechanical meldet das selbst, sobald die Verschiebung ein Zehntel der Modellgröße übersteigt.
 - Wenn sich ein dünnes Bauteil um mehr als ein Zehntel seiner Dicke durchbiegt, dann empfiehlt die ANSYS-Hilfe, mit `Large Deflection` zu rechnen.
-- Wenn ein schlankes Bauteil unter Druck steht, dann kann es knicken oder beulen. Die lineare Rechnung zeigt das nicht.
+- Wenn ein schlankes Bauteil unter Druck steht, dann kann es knicken oder beulen. Die statische Rechnung zeigt das nicht, dafür gibt es die Beulanalyse ([Stufe 6](Beulen.md)).
 - Wenn sich Bauteile im Verformungsbild im wahren Maßstab durchdringen, dann fehlt dort ein Kontakt.
 - Wenn eine Fuge Zug überträgt, die in Wirklichkeit aufgehen würde, dann steht dort ein Kontakt mit Verbund.

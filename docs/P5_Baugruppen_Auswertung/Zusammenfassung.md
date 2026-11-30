@@ -7,10 +7,10 @@ hide:
 
 # :material-head-snowflake: Zusammenfassung
 
-In diesem Praktikum kamen mehrere Bauteile zusammen, und es ging um das, was nach jeder Rechnung ansteht: prüfen, darstellen, bewerten.
+In diesem Praktikum kamen mehrere Bauteile zusammen. Am Flanschrohr haben Sie ausprobiert, was Kontakte, Schrauben und Werkstoff mit dem Ergebnis machen, und das Ergebnis geprüft, dargestellt und bewertet.
 
 !!! bug "ENTWURF: Kernaussagen sind ein Vorschlag"
-    Die vier Kästen fassen die Seiten zusammen. Die Kernaussagen für den Spickzettel formuliert Felix.
+    Die Kästen fassen die Seiten zusammen. Die Kernaussagen für den Spickzettel formuliert Felix.
 
 Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
 
@@ -27,10 +27,11 @@ Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schrauben</p>
     <p>Eine vorgespannte Schraube bekommt nur einen kleinen Teil der Betriebskraft ab, der Rest entlastet die verspannten Bauteile. Nachgewiesen wird mit der Schraubenkraft, nicht mit der Spannung aus dem Farbbild.</p>
-    <p><strong>1. Kontakte:</strong> Reibung in der Trennfuge und unter dem Kopf. Mit Verbund zwischen den Platten trägt die Schraube fast nichts.</p>
+    <p><strong>1. Kontakte:</strong> Reibung in der Trennfuge und unter dem Kopf. Mit Verbund in der Trennfuge trägt die Schraube fast nichts.</p>
     <p><strong>2. Zwei Lastschritte:</strong> <code>Analysis Settings → Number Of Steps: 2</code>.</p>
     <p><strong>3. Vorspannen und sperren:</strong> <code>Bolt Pretension</code> in Schritt 1 mit <code>Load</code>, in Schritt 2 mit <code>Lock</code>. Die Betriebskraft kommt erst in Schritt 2.</p>
     <p><strong>4. Auswerten:</strong> Probe <code>Bolt Pretension</code>, <code>Working Load</code> ist die Schraubenkraft.</p>
+    <p><strong>5. Abstrahieren:</strong> Wenn nur die Schraubenkraft gefragt ist, dann reicht ein Balken (<code>Beam</code>) zwischen Kopf- und Mutterauflage. Die Spannung am Loch zeigt er nicht.</p>
   </div>
 
   <div class="step">
@@ -48,6 +49,23 @@ Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
     <p><strong>2. Lokale Maxima:</strong> <code>Rechtsklick Grafikfenster → Create Local Max Probes</code>, jede Spitze erklären.</p>
     <p><strong>3. Vergleich:</strong> gleiche Skala über <code>Rechtsklick Legende → Named Legends</code>.</p>
     <p><strong>4. Bild:</strong> <code>Reiter Home → Images → Image to File</code>, ohne <code>Current Graphics Display</code>, mit <code>4:1</code> und weißem Hintergrund.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Duktil oder spröde</p>
+    <p>Wenn der Werkstoff duktil ist (Stahl), dann zählt die Vergleichsspannung nach von Mises gegen die Streckgrenze.</p>
+    <p>Wenn der Werkstoff spröde ist (Grauguss), dann zählt die größte Hauptspannung (<code>Maximum Principal</code>) gegen die Zugfestigkeit. Druck ist für ihn weniger gefährlich.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Knicken und Beulen</p>
+    <p>Wenn ein schlankes Bauteil unter Druck steht, dann zusätzlich zur statischen Rechnung <code>Eigenvalue Buckling</code> rechnen. Lastfaktor mal aufgebrachte Last ergibt die Knicklast.</p>
+    <p>Für dünne Schalen liegt die lineare Beulanalyse auf der unsicheren Seite.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Lastart</p>
+    <p>Wenn sich die Last langsam ändert, dann statisch rechnen. Wenn sie sich schnell ändert, dann zuerst die Eigenfrequenzen rechnen. Wenn sie sich oft wiederholt, dann zählt die Ermüdung: Ausschlag, Mittelspannung, Kerben.</p>
   </div>
 
 </div>

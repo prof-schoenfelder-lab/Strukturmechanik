@@ -96,6 +96,10 @@ Ein Farbbild ist noch kein Ergebnis. Nach jeder Rechnung steht dieselbe Reihenfo
 
 Wenn die Summe der Lagerkräfte nicht zu den Lasten passt, dann fehlt eine Last, sie hat die falsche Richtung oder die falsche Einheit.
 
+!!! tip "Am Flanschrohr"
+    - Der Innendruck ist im Gleichgewicht. Die Lagerkraft am Lager „y = 0“ muss deshalb nahezu null sein. Wenn nicht, dann hält das Lager mehr fest als gedacht.
+    - Im wahren Maßstab ist der Spalt in der Fuge kaum zu sehen, überhöht schon. Erst überhöht prüfen, wo die Fuge aufgeht, dann die Größe im Contact Tool ablesen.
+
 ## Bewertung: Spannung gegen Streckgrenze
 
 Bis zur Streckgrenze verformt sich ein Metall elastisch, darüber bleibend: Es fließt. Das Material in unseren Modellen kennt kein Fließen und rechnet auch oberhalb der Streckgrenze weiter, als wäre es elastisch.

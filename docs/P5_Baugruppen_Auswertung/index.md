@@ -7,13 +7,14 @@ hide:
 
 # :material-puzzle: Baugruppen und Auswertung
 
-Bisher bestand jedes Modell aus einem Bauteil. In diesem Praktikum kommen mehrere Bauteile zusammen: Wie werden sie verbunden, und was heißt das für das Ergebnis? Danach geht es um das, was nach jeder Rechnung ansteht: das Ergebnis prüfen, so darstellen, dass man es vergleichen kann, und erkennen, wann eine lineare Rechnung nicht mehr gilt.
+Bisher bestand jedes Modell aus einem Bauteil. In diesem Praktikum kommen mehrere Bauteile zusammen: ein Rohr aus zwei Halbschalen, verschraubt an seitlichen Flanschen. An diesem einen Modell probieren Sie in Stufen aus, was Kontakte, Schrauben und Werkstoff mit dem Ergebnis machen. Erst ausprobieren, dann verstehen, warum es so herauskommt. Am Ende steht eine Übersicht über das, was eine echte FEM-Berechnung schwierig macht.
 
 !!! abstract "Lernziele"
 
-    - [ ] Verbindungen zwischen Bauteilen: was Mechanical beim Import anlegt und welche Kontaktarten es gibt
-    - [ ] Wie eine vorgespannte Schraube berechnet wird
-    - [ ] Ergebnisse in fester Reihenfolge prüfen und vergleichbar darstellen
-    - [ ] Erkennen, wann eine lineare Rechnung nicht mehr gilt
+    - [ ] Verbindungen zwischen Bauteilen: gemeinsame Topologie, Kontakte vom Import, Kontaktarten
+    - [ ] Eine Schraube modellieren: als Volumenkörper mit Kontakten und Vorspannung oder als Balken
+    - [ ] Ergebnisse prüfen, vergleichbar darstellen und je nach Werkstoff bewerten (von Mises oder 1. Hauptspannung)
+    - [ ] Erkennen, wann eine lineare Rechnung nicht mehr gilt, und Knicken mit der Beulanalyse rechnen
+    - [ ] Die Herausforderungen einer realen Berechnung einordnen, auch für dynamische und zyklische Lasten
 
 <!-- uebersicht -->
