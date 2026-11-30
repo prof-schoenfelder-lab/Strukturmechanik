@@ -90,6 +90,15 @@ Rechnen und die Werte in die [Tabelle](../01_Verbindungen/Flanschrohr.md#so-arbe
   </div>
 </div>
 
+## Welcher Weg passt?
+
+Nach Stufe 0 bis 4 kennen Sie alle Wege. Zum Nachschlagen:
+
+- Wenn die Bauteile verschweißt oder verklebt sind, dann gemeinsame Topologie oder Kontakt mit Verbund.
+- Wenn die Fuge aufgehen oder gleiten kann und genau das für das Ergebnis zählt, dann Kontakt mit einer Kontaktart, die das zulässt. Welche es gibt, steht auf der Seite [Kontaktarten](../01_Verbindungen/Kontakte.md).
+- Wenn nur zählt, wie sich die Bauteile gegeneinander bewegen (Drehgelenk, Führung), dann ein Gelenk (`Joint`).
+- Wenn eine Schraube nur Kräfte übertragen soll und ihre Umgebung nicht interessiert, dann ein Balken (`Beam`).
+
 <div class="solution-images" markdown="1">
 
 **Balken oder Volumenkörper?**

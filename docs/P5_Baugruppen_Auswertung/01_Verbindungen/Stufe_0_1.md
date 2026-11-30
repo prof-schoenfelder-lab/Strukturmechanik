@@ -45,7 +45,15 @@ Mit gemeinsamer Topologie steht unter `Connections` kein Kontakt. Rechnen und di
 
 ## Stufe 0b: Kontakte vom Import
 
-Jetzt `Share Topology` auf `None` stellen und die Geometrie neu einlesen. Das ist neu: Mechanical legt dort, wo sich die Körper berühren, selbst Kontakte an ([Bauteile verbinden](Verbindungen.md#was-mechanical-beim-import-tut)).
+Jetzt `Share Topology` auf `None` stellen und die Geometrie neu einlesen. Das ist neu:
+
+- Wenn sich zwei Körper an Flächen berühren, dann legt Mechanical dort beim Import selbst einen Kontakt an. Die Kontakte stehen unter `Strukturbaum → Connections → Contacts`.
+- Die Kontaktart ist dabei immer Verbund (`Bonded`): Die Flächen sind wie verklebt.
+
+!!! warning "Verbund hält auch auf Zug"
+    - Mit Verbund kann eine Fuge weder aufgehen noch gleiten.
+    - Wenn die Fuge das in Wirklichkeit kann, dann rechnet das Modell die Baugruppe zu steif.
+    - Nach dem Import also jeden Kontakt ansehen und entscheiden, ob Verbund passt.
 
 <div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Kontakte nach dem Import ansehen">
 
