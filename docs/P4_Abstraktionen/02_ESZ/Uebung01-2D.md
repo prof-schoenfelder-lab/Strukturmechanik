@@ -76,12 +76,14 @@ Die folgenden Größen berechnen:
 
 ### Die maximale Durchbiegung im Bauteil \(u_\text{max}\) in mm
 
-<div class="numeric-question" data-answer="0.921" data-tolerance="0.03" data-points="5" data-attempts="5"  data-hints="Dicke auf 30mm gestellt? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt?" data-diagnose="0.967: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt des vorgegebenen Stahls (E = 210 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet?">
+<div class="numeric-question" data-answer="0.921" data-tolerance="0.03" data-points="5" data-attempts="5"  data-hints="Dicke auf 30mm gestellt? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt?" data-diagnose="0.967: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt des vorgegebenen Stahls (E = 210 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet? | 0.405: Dieser Wert entsteht, wenn beide Lager Festlager sind. Laut Skizze ist das rechte ein Loslager. | 0.1855: Dieser Wert entsteht, wenn die Stirnkanten fest eingespannt sind (Fixed Support). Laut Skizze sitzen die Lager nur an den unteren Eckpunkten. | 0.839: Dieser Wert entsteht mit Plane Strain statt Plane Stress. Unter Geometry das 2D Behavior auf Plane Stress stellen. | 25.18: Dieser Wert entsteht mit Plane Strain statt Plane Stress: ANSYS rechnet dann je Millimeter Tiefe. Unter Geometry das 2D Behavior auf Plane Stress stellen und die Dicke eintragen. | 27.66: Dieser Wert entsteht ohne eingetragene Dicke. Bei Plane Stress die Dicke 30 mm eintragen.">
 </div>
 
-### Die maximale von-Mises-Vergleichsspannung im Bauteil \(\sigma_\text{von Mises}\) in MPa
+### Die größte von-Mises-Vergleichsspannung in Balkenmitte \(\sigma_\text{von Mises}\) in MPa
 
-<div class="numeric-question" data-answer="27.784" data-tolerance="0.25" data-points="5" data-attempts="5"  data-hints="Dicke auf 30mm gestellt? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt?">
+An den Lagern ist die Spannung singulär (wie in Praktikum 3), deshalb in Balkenmitte auswerten.
+
+<div class="numeric-question" data-answer="27.784" data-tolerance="0.25" data-points="5" data-attempts="5"  data-hints="Dicke auf 30mm gestellt? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt? In Balkenmitte ausgewertet?">
 </div>
 
 <!-- Lösungsbilder - werden automatisch angezeigt, wenn alle Fragen beantwortet sind -->

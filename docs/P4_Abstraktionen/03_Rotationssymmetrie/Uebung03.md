@@ -84,12 +84,12 @@ Die folgenden Größen berechnen:
 
 ### Die maximale Durchbiegung im Bauteil \(u_\text{max}\) in mm
 
-<div class="numeric-question" data-answer="0.064" data-tolerance="0.005" data-points="5" data-attempts="5"  data-hints="Loslager am Ring eingestellt? Material zugeordnet? Rotationssymmetrie eingestellt? Netzgröße 0,5 mm eingestellt?" data-diagnose="0.0224: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt Glas (E = 70 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet?">
+<div class="numeric-question" data-answer="0.064" data-tolerance="0.005" data-points="5" data-attempts="5"  data-hints="Loslager am Ring eingestellt? Material zugeordnet? Rotationssymmetrie eingestellt? Netzgröße 0,5 mm eingestellt?" data-diagnose="0.0212: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt Glas (E = 70 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet? | 0.0428: Dieser Wert entsteht, wenn der Auflagerring als Festlager hält. Laut Skizze hält er nur in y (Loslager), radial darf sich die Scheibe bewegen. | 0.1185: Dieser Wert entsteht, wenn das Lager am Außenrand (r = 40 mm) sitzt statt am Auflagerring (r = 30 mm). | 0.0080: Dieser Wert entsteht, wenn die Kraft auf der ganzen Oberseite verteilt ist statt auf r ≤ 1 mm, oder wenn die ganze Unterseite gehalten ist statt nur der Auflagerring.">
 </div>
 
 ### Die maximale 1. Hauptspannung im Bauteil \(\sigma_\text{1}\) in MPa
 
-<div class="numeric-question" data-answer="82.5" data-tolerance="1.0" data-points="5" data-attempts="5"  data-hints="Loslager am Ring eingestellt? Material zugeordnet? Rotationssymmetrie eingestellt? Netzgröße 0,5 mm eingestellt?">
+<div class="numeric-question" data-answer="82.5" data-tolerance="1.0" data-points="5" data-attempts="5"  data-hints="Loslager am Ring eingestellt? Material zugeordnet? Rotationssymmetrie eingestellt? Netzgröße 0,5 mm eingestellt?" data-diagnose="68.19: Dieser Wert entsteht, wenn der Auflagerring als Festlager hält. Laut Skizze hält er nur in y (Loslager). | 201.2: Das ist die von-Mises-Vergleichsspannung unter der Last. Gefragt ist die 1. Hauptspannung (Maximum Principal Stress). | 92.47: Dieser Wert entsteht, wenn das Lager am Außenrand (r = 40 mm) sitzt statt am Auflagerring (r = 30 mm). | 5.49: Dieser Wert entsteht, wenn die Kraft auf der ganzen Oberseite verteilt ist statt auf r ≤ 1 mm. | 50.4: Dieser Wert entsteht, wenn die ganze Unterseite gehalten ist statt nur der Auflagerring. | 86.59: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (andere Querkontraktionszahl als Glas) oder mit einem zu groben Netz. Material und Netzgröße 0,5 mm prüfen.">
 </div>
 
 <!-- Lösungsbilder - werden automatisch angezeigt, wenn alle Fragen beantwortet sind -->

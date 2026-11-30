@@ -64,5 +64,5 @@ Belastung:
 
 ### Die maximale Durchbiegung $u_{\max }$ in mm
 
-<div class="numeric-question" data-answer="3.3462" data-tolerance="0.1" data-points="5" data-attempts="5"  data-hints="Material richtig? Dicke richtig? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt?" data-diagnose="1.171: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt Aluminium (E = 70 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet?">
+<div class="numeric-question" data-answer="3.3462" data-tolerance="0.1" data-points="5" data-attempts="5"  data-hints="Material richtig? Dicke richtig? Kraft in negative y-Richtung? Netzgröße 5 mm eingestellt?" data-diagnose="1.171: Dieser Wert entsteht mit dem Standardmaterial Structural Steel (E = 200 GPa) statt Aluminium (E = 70 GPa). Ist das vorgegebene Material angelegt und dem Körper zugeordnet? | 2.968: Dieser Wert entsteht mit Plane Strain statt Plane Stress. Unter Geometry das 2D Behavior auf Plane Stress stellen. | 89.03: Dieser Wert entsteht mit Plane Strain statt Plane Stress: ANSYS rechnet dann je Millimeter Tiefe. Unter Geometry das 2D Behavior auf Plane Stress stellen und die Dicke eintragen. | 100.8: Dieser Wert entsteht ohne eingetragene Dicke. Bei Plane Stress die Dicke 30 mm eintragen.">
 </div>
