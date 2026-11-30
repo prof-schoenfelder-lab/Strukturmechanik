@@ -18,6 +18,10 @@ Um Rechenzeit zu sparen, sollte immer versucht werden, das Modell so weit wie m�
 
 
     - [ ] Möglichkeiten kennenlernen, Simulationsmodelle so aufzubauen, dass sie deutlich Rechenzeit sparen
+    - [ ] Symmetrien erkennen und Kräfte richtig aufteilen
+    - [ ] Ebenen Spannungszustand, ebenen Verzerrungszustand und Rotationssymmetrie unterscheiden
+    - [ ] Bei Balken und Schalen Drehungen und Lager beachten
+    - [ ] Grenzen der Abstraktionen kennen
 
 
 ## Symmetrien

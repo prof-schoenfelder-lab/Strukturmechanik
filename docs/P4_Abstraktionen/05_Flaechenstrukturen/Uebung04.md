@@ -106,4 +106,6 @@ Die folgenden Größen berechnen:
   <figcaption>maximale Durchbiegung</figcaption>
 </figure>
 
+<p><strong>Ausblick:</strong> Die Durchbiegung (0,43 mm) ist gut viermal so groß wie die Dicke (0,1 mm). Die lineare Rechnung (Voreinstellung, hier gefragt) setzt kleine Durchbiegungen voraus und ist deshalb nur eine Näherung. Genauer rechnet Mechanical mit <code>Strukturbaum → Analysis Settings</code> und dort <code>Detailfenster → Large Deflection: On</code>.</p>
+
 </div>

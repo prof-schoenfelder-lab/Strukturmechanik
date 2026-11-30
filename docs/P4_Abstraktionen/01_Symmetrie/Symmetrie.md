@@ -56,7 +56,7 @@ Hier hilft uns, was die Symmetrieebene macht:
 
 !!! info "Was die Symmetrieebene macht"
 
-    Wenn Geometrie und Randbedingungen symmetrisch sind, bewegen sich Punkte auf der Symmetrieebene nur entlang der Ebene, nie aus ihr heraus. Der Querschnitt in der Mitte bleibt deshalb senkrecht und verschiebt sich nur nach unten.
+    Wenn Geometrie und Randbedingungen symmetrisch sind, bewegen sich Punkte auf der Symmetrieebene nur entlang der Ebene, nie aus ihr heraus. Der Querschnitt in der Mitte bleibt deshalb senkrecht und verschiebt sich nur nach unten. Bei Balken und Schalen, die zusätzlich Drehungen als Freiheitsgrade haben, sperrt die Symmetrie deshalb auch die Drehungen, mit denen der Querschnitt aus der Ebene kippen würde.
 
 Da die Symmetrieebene nun dafür sorgt, dass sich die Geometrie in der Mitte nicht mehr nach rechts und links bewegen kann, brauchen wir das Festlager nicht mehr: Die Symmetriebedingungen übernehmen diesen Job.  
 
