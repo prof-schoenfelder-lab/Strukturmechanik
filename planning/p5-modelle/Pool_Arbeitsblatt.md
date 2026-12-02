@@ -30,7 +30,7 @@ Werte direkt hier eintragen (oder Blatt fotografieren). Bilder immer mit `Home �
 1. Workbench: `Static Structural` anlegen, `Rechtsklick Geometry → Import Geometry → Browse`: `Flanschrohr_Viertel.step`.
 2. `Rechtsklick Geometry → Edit Geometry in SpaceClaim`. Oberste Komponente auswählen, `Properties → Share Topology: Share`. SpaceClaim schließen.
    - [ ] Klickweg so richtig? Wenn nicht, echten Weg notieren: ______________________
-3. `Model` öffnen. Das Skript `p5_grundmodell_mechanical.py` (aus dem GitHub-Ordner oben, `Download raw file`) baut das Grundmodell: Named Selections, Netz 2 mm, Symmetrie, Lager y = 0, Innendruck 4 MPa, Kontakte benennen. `Reiter Automation → Scripting`, im Editor `Open Script` (Ordnersymbol), Datei wählen, `Run`. Ausgabe unten lesen.
+3. `Model` öffnen. Das Skript `p5_grundmodell_mechanical.py` (aus dem GitHub-Ordner oben, `Download raw file`) baut das Grundmodell: Named Selections, Netz 2 mm, Symmetrie, Lager y = 0 am Eckpunkt x = 0, y = −50, z = 0, Innendruck 4 MPa, Kontakte benennen. `Reiter Automation → Scripting`, im Editor `Open Script` (Ordnersymbol), Datei wählen, `Run`. Ausgabe unten lesen.
    - [ ] alle Zeilen ohne `FEHLT`. Sonst nachholen: ______________________
 4. **Archiv für die Studierenden:** Workbench `File → Archive`: `Flanschrohr.wbpz` (ohne Ergebnisse).
 5. Lösen (Stufe 0a). Unter `Connections` kein Kontakt.

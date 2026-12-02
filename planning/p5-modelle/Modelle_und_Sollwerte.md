@@ -69,7 +69,7 @@ Gehört zu [[Praktikum_5_erstellen|SM-16 Praktikum 5 erstellen und das Thema in 
 1. STEP in SpaceClaim importieren, die drei Körper in eine Komponente.
 2. Material `Structural Steel` für alle Körper, Netz global 2 mm (zwei Elemente über die Wand).
 3. Symmetrie: `Symmetry` mit `Symmetry Region` auf den Schnittflächen x = 0 (beide Halbschalen) und z = 0 (beide Halbschalen und Flansche). Wenn das umständlich ist: `Frictionless Support` auf denselben Flächen, gleiche Wirkung.
-4. Lager: `Displacement` y = 0 (x und z frei) auf der Schnittfläche x = 0 der unteren Halbschale. Hält beide Halbschalen quer zur Fuge, soll nichts tragen.
+4. Lager: `Displacement` y = 0 (x und z frei) am Eckpunkt x = 0, y = −50, z = 0 der unteren Halbschale (Felix 02.12.: Punkt statt Schnittfläche, die Fläche hätte die Aufweitung behindert). Hält beide Halbschalen quer zur Fuge, soll nichts tragen.
 5. Innendruck `Pressure` auf den Innenflächen beider Halbschalen.
 6. Schraubenkraft für alle Stufen gleich ablesen: Schnittfläche durch den Schaft bei y = 0 (`Construction Geometry → Surface`), darauf `Probe → Force Reaction` mit `Location Method: Surface`. Bitte prüfen, ob das so geht; sonst ab Stufe 2 `Force Reaction` am Kontakt der Kopfauflage.
 

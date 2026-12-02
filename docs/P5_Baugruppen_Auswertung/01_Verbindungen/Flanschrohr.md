@@ -41,7 +41,7 @@ Stahl (`Structural Steel`) für alle Körper
 ### Randbedingungen
 
 - Symmetrie an den beiden Schnittflächen ([Praktikum 4](../../P4_Abstraktionen/01_Symmetrie/Umsetzung.md))
-- Lager: an der unteren Halbschale nur die Verschiebung quer zur Trennfuge gesperrt (`Displacement`, y = 0)
+- Lager: an einem Eckpunkt der unteren Halbschale, unten in beiden Symmetrieebenen, nur die Verschiebung quer zur Trennfuge gesperrt (`Displacement`, y = 0)
 - Innendruck: 4 MPa an der Innenfläche beider Halbschalen (`Pressure`)
 - Vorspannkraft (ab Stufe 3): 29,6 kN, Reibungszahl 0,12
 
@@ -51,7 +51,7 @@ Stahl (`Structural Steel`) für alle Körper
     - Die Trennfuge selbst ist keine Symmetrieebene: Dort sitzt der Kontakt, um den es geht.
 
 !!! info "Warum das Lager y = 0?"
-    Die Symmetrie hält die Halbschalen nur in x und z. Quer zur Fuge (y) könnten beide Schalen zusammen wegfliegen. Das Lager hält die untere Schale fest. Weil der Innendruck im Gleichgewicht ist, trägt es nichts. Die obere Schale hängt nur an Schraube und Kontakt.
+    Die Symmetrie hält die Halbschalen nur in x und z. Quer zur Fuge (y) könnten beide Schalen zusammen wegfliegen. Das Lager hält die untere Schale an einem Punkt fest. Ein Punkt reicht und legt nur die Lage fest: Das Rohr kann sich unter Druck frei aufweiten. Weil der Innendruck im Gleichgewicht ist, trägt das Lager nichts. Die obere Schale hängt nur an Schraube und Kontakt.
 
 ## So arbeiten Sie in jeder Stufe
 

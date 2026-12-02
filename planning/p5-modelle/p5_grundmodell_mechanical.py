@@ -4,7 +4,8 @@
 # Aufruf: Mechanical, Reiter Automation -> Scripting, Datei oeffnen, Run.
 # Darf beliebig oft laufen: loescht zuerst alles, was es frueher angelegt hat (Namen beginnen mit "P5 ").
 # Legt an, was im Archiv fuer die Studierenden "gegeben" ist:
-#   Named Selections, Netz 2 mm, Symmetrie x = 0 und z = 0, Lager y = 0 (untere Halbschale, Schnitt x = 0),
+#   Named Selections, Netz 2 mm, Symmetrie x = 0 und z = 0, Lager y = 0 am Eckpunkt x = 0, y = -50, z = 0
+#   (untere Halbschale; ein Punkt legt nur die Lage in y fest, Felix 02.12.),
 #   Innendruck 4 MPa; benennt die Kontakte nach den Koerpern und listet sie auf.
 # Was die Studierenden klicken (Kontaktarten, Vorspannung, Beam, Werkstoff), legt es NICHT an.
 # Jeder Block laeuft fuer sich; scheitert einer, steht im Ausgabefenster, was von Hand zu tun ist.
@@ -85,14 +86,14 @@ def r_schraube(p):
 
 sym_x = flaechen(schalen, lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[0]) < TOL))
 sym_z = flaechen(schalen, lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[2]) < TOL))
-lager = flaechen([unten], lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[0]) < TOL))
+lager = [v.Id for v in unten.Vertices if all(abs(a - b) < TOL for a, b in zip(pkt(v), (0.0, -50.0, 0.0)))]
 innen = flaechen(schalen, lambda f: ist_zylinder(f) and alle_ecken(f, lambda p: abs(r_achse(p) - 46.0) < TOL))
 schaft = flaechen([schraube], lambda f: ist_zylinder(f) and alle_ecken(f, lambda p: abs(r_schraube(p) - 5.0) < TOL))
 ring_oben = flaechen([oben], lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[1] - 8.0) < TOL and 5.5 - TOL < r_schraube(p) < 8.0 + TOL))
 ring_unten = flaechen([unten], lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[1] + 8.0) < TOL and 5.5 - TOL < r_schraube(p) < 8.0 + TOL))
 fuge = flaechen(schalen, lambda f: ist_eben(f) and alle_ecken(f, lambda p: abs(p[1]) < TOL))
 
-SOLL = [("Symmetrie x", sym_x, 2), ("Symmetrie z", sym_z, 2), ("Lager y", lager, 1), ("Innenflaeche", innen, 2),
+SOLL = [("Symmetrie x", sym_x, 2), ("Symmetrie z", sym_z, 2), ("Lager y Punkt", lager, 1), ("Innenflaeche", innen, 2),
         ("Schaft", schaft, 1), ("Ring Kopf", ring_oben, 1), ("Ring Mutter", ring_unten, 1)]
 
 
@@ -163,9 +164,9 @@ try:
     d.Name = P + "Lager y = 0"
     d.Location = auswahl(lager)
     d.YComponent.Output.DiscreteValues = [Quantity("0 [mm]")]
-    melde("Displacement y = 0 auf der Schnittflaeche x = 0 der unteren Halbschale (x, z frei)")
+    melde("Displacement y = 0 am Eckpunkt x = 0, y = -50, z = 0 der unteren Halbschale (x, z frei)")
 except Exception as e:
-    melde("FEHLT Lager y = 0 von Hand (Displacement, nur Y = 0): %s" % e)
+    melde("FEHLT Lager y = 0 von Hand (Displacement am Eckpunkt x = 0, y = -50, z = 0, nur Y = 0): %s" % e)
 
 
 # ---- Innendruck ------------------------------------------------------------------------------------------------------
