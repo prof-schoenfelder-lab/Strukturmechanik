@@ -17,10 +17,6 @@
           "extern": "P4_Abstraktionen/01_Symmetrie/Umsetzung.md"
         },
         {
-          "titel": "Grafikeinstellungen",
-          "extern": "P4_Abstraktionen/01_Symmetrie/Grafikeinstellungen.md"
-        },
-        {
           "titel": "Übung 1",
           "extern": "P4_Abstraktionen/01_Symmetrie/Uebung01.md"
         },
@@ -31,7 +27,7 @@
       ]
     },
     {
-      "gruppe": "2D Ebener Spannungzustand",
+      "gruppe": "2D Ebener Spannungszustand",
       "kinder": [
         {
           "titel": "Theorie",

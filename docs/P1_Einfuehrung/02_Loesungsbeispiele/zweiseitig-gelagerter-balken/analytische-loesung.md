@@ -16,10 +16,10 @@ $$
 
 ## Durchbiegung
 
-Für den Fall des zweiseitig gelagerten Balkens mit Linienlast können wir die Durchbiegung berechnen nach:
+Für den Fall des zweiseitig gelagerten Balkens mit Linienlast (resultierende Kraft $F=q_0\,L=1000\,\mathrm{N}$) können wir die Durchbiegung berechnen nach:
 
 $$
-u_{max}=\frac{5\,q\,L^3}{384\,E\,I}=\frac{5\cdot1000\,\mathrm{N}\,(1000\,\mathrm{mm})^3}{384\cdot210000\,\mathrm{MPa}\cdot67500\,\mathrm{mm}^4}=0{,}919\,\mathrm{mm}
+u_{max}=\frac{5\,F\,L^3}{384\,E\,I}=\frac{5\cdot1000\,\mathrm{N}\,(1000\,\mathrm{mm})^3}{384\cdot210000\,\mathrm{MPa}\cdot67500\,\mathrm{mm}^4}=0{,}919\,\mathrm{mm}
 $$
 !!! success
 
@@ -36,7 +36,7 @@ $$
 Mit dem maximalen Biegemoment zu:
 
 $$
-M_{Max}=\frac{q\,L}{8}=\frac{1000N\cdot1000\,\mathrm{mm}}{8}=125000\,\mathrm{Nmm}
+M_{Max}=\frac{F\,L}{8}=\frac{1000N\cdot1000\,\mathrm{mm}}{8}=125000\,\mathrm{Nmm}
 $$
 
 Kann die maximale Biegespannung berechnet werden:

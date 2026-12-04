@@ -15,6 +15,6 @@ Die nächste Abstraktion ist eine **1D-Abstraktion** im dreidimensionalen Raum. 
 In der CAD-Geometrie werden dafür **Linien** verwendet, die anschließend mit sogenannten `BEAM`- (Balken-)Elementen vernetzt und mit einem Profil (Querschnitt) versehen werden. `BEAM`-Elemente besitzen u. a. folgende Eigenschaften:
 
 - Zusätzlich zu den Verschiebungsfreiheitsgraden haben sie **Rotationsfreiheitsgrade**.
-- Der Querschnitt wird als **starr** angenommen, d. h. er kann sich im Vergleich zum 3D-Körper nicht lokal verformen. (Die Linie kann sich also verformen, aber der Querschnitt eben nicht)
+- Der Querschnitt bleibt **eben und behält seine Form**, d. h. er kann sich im Vergleich zum 3D-Körper nicht lokal verformen. (Die Linie verformt sich, der Querschnitt verschiebt und dreht sich nur als Ganzes.)
 
 `BEAM`-Elemente sind hinsichtlich Rechenzeit sehr effizient, haben aber den Nachteil, dass sie lokale Effekte (z. B. Schweißnähte, Kerben, lokale Querschnittsaufdickungen) nicht abbilden können.

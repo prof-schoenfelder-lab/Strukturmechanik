@@ -6,12 +6,13 @@ hide:
 
 # Umsetzung von BEAM-Elementen in ANSYS
 
-Linienstrukturen mit BEAM-Elementen können auf zwei Arten erstellt werden:
+Zum Linienkörper führen zwei Wege. Man nimmt **einen** davon, je nachdem, ob schon ein Volumenkörper da ist. Bei Weg 2 ordnet SpaceClaim das Profil selbst zu.
 
-1. Linie erstellen und Profil zuweisen
-2. Vorhandene Geometrie in eine Linienstruktur umwandeln (Profil wird automatisch zugeordnet)
+<figure style="text-align:left;">
+    <img src="../images/Zwei_Wege_Linie.excalidraw.png" alt="Weg 1: Linie zeichnen und Profil zuweisen, Weg 2: vorhandenen Volumenkörper mit Extract umwandeln, beide ergeben einen Linienkörper mit Profil" width="700" class="no-lightbox">
+</figure>
 
-## Variante 1: Linie erstellen und Profil zuweisen (SpaceClaim)
+## Weg 1: neu zeichnen (Linie und Profil, SpaceClaim)
 
 <!-- --8<-- [start:Linienstruktur_erstellen] -->
 <figure style="text-align:left;">
@@ -31,7 +32,7 @@ Linienstrukturen mit BEAM-Elementen können auf zwei Arten erstellt werden:
 </div>
 <!-- --8<-- [end:Linienstruktur_erstellen] -->
 
-## Variante 2: Vorhandene Geometrie in Linienstruktur umwandeln (SpaceClaim)
+## Weg 2: vorhandenen Volumenkörper umwandeln (Extract, SpaceClaim)
 
 <!-- --8<-- [start:Linienstruktur_umwandeln] -->
 
@@ -54,7 +55,7 @@ Diese Option ist besonders praktisch wenn man bereits viele Linienstrukturen hat
 </div>
 <!-- --8<-- [end:Linienstruktur_umwandeln] -->
 
-!!! info "Ab hier ist das weitere Vorgehen für beide Varianten gleich"
+!!! info "Ab hier ist das weitere Vorgehen für beide Wege gleich"
 
 ## Profilgeometrie anpassen
 

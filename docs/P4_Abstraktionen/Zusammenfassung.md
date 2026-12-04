@@ -23,7 +23,7 @@ Hier noch mal die wichtigsten Kernaussagen des vierten Praktikums:
     <p><strong>1. Geometrie:</strong> nur den Teil bis zur Symmetrieebene zeichnen, oder ein vorhandenes Bauteil in SpaceClaim mit <code>Split Body</code> an der Ebene teilen.</p>
     <p><strong>2. Mechanical:</strong> Symmetrie anlegen, <code>Rechtsklick Strukturbaum Model → Insert → Symmetry</code>, dann die Schnittfläche wählen und <code>Rechtsklick Strukturbaum Symmetry → Insert → Symmetry Region</code>. Unter <code>Detailfenster → Symmetry Normal</code> die Achse senkrecht zur Schnittfläche wählen.</p>
     <p><strong>3. Lasten:</strong> Kräfte auf geteilten Flächen anteilig eintragen, im Halbmodell F/2, im Viertelmodell F/4. Drücke bleiben gleich.</p>
-    <p><strong>4. Lager:</strong> Die Symmetrie hält das Modell senkrecht zur Schnittfläche. Ein Festlager, das nur Starrkörperbewegungen verhindert, wird im Halbmodell deshalb zum Loslager.</p>
+    <p><strong>4. Lager:</strong> Punkte auf der Symmetrieebene bewegen sich nur entlang der Ebene, nicht aus ihr heraus. Ein Festlager, das nur Starrkörperbewegungen verhindert, wird im Halbmodell deshalb zum Loslager.</p>
   </div>
 
   <div class="step">
@@ -39,7 +39,7 @@ Hier noch mal die wichtigsten Kernaussagen des vierten Praktikums:
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Linienabstraktion</p>
     <p>Ist ein Bauteil lang und schlank mit gleichbleibendem Querschnitt: als Linie mit Querschnitt modellieren, vernetzt mit Balkenelementen (<code>BEAM</code>).</p>
-    <p><strong>1. Skizze:</strong> in SpaceClaim eine Linie zeichnen und ein Profil zuweisen, <code>Reiter Prepare → Profiles</code>. Oder einen Volumenkörper umwandeln, <code>Reiter Prepare → Extract</code>.</p>
+    <p><strong>1. Geometrie, einer von zwei Wegen:</strong> neu eine Linie zeichnen und ein Profil zuweisen (<code>Reiter Prepare → Profiles</code>) oder einen vorhandenen Volumenkörper umwandeln (<code>Reiter Prepare → Extract</code>).</p>
     <p><strong>2. Mechanical:</strong> Maße des Querschnitts anpassen, <code>Strukturbaum → Cross Sections</code> und dort <code>Detailfenster → Dimensions</code>.</p>
     <p><strong>3. Lager:</strong> Balken können sich auch drehen. <code>Fixed Support</code> sperrt die Drehungen mit. Für ein Gelenk nur die Verschiebungen sperren (<code>Displacement</code>), gegen Drehen um die Längsachse <code>Fixed Rotation</code>.</p>
     <p><strong>4. Ergebnis:</strong> Spannungen im Querschnitt zeigen, <code>Strukturbaum → Solution</code> und dort <code>Detailfenster → Beam Section Results: Yes</code>.</p>
@@ -48,7 +48,7 @@ Hier noch mal die wichtigsten Kernaussagen des vierten Praktikums:
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schalenabstraktion</p>
     <p>Ist ein Bauteil dünn mit gleichbleibender Dicke, auch gekrümmt: als Fläche mit Dicke modellieren, vernetzt mit Schalenelementen (<code>SHELL</code>).</p>
-    <p><strong>1. Skizze:</strong> in SpaceClaim eine Fläche zeichnen. Oder einen Volumenkörper umwandeln, <code>Reiter Prepare → Midsurface</code>. Der <code>Analysis Type</code> bleibt 3D.</p>
+    <p><strong>1. Geometrie, einer von zwei Wegen:</strong> neu eine Fläche zeichnen oder einen vorhandenen Volumenkörper umwandeln (<code>Reiter Prepare → Midsurface</code>). Der <code>Analysis Type</code> bleibt 3D.</p>
     <p><strong>2. Mechanical:</strong> Dicke eintragen (bei Midsurface schon gesetzt), <code>Strukturbaum → Geometry → Fläche</code> und dort <code>Detailfenster → Thickness</code>.</p>
     <p><strong>3. Lager:</strong> Wie bei Balken sperrt <code>Fixed Support</code> auch die Drehungen.</p>
   </div>

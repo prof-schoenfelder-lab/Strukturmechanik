@@ -146,7 +146,7 @@ extra:
                           - "Der L-Winkel hat eine scharfe Innenecke, also genau die Singularität aus diesem Praktikum. Knackpunkt wertet den Mittelwert der Spannung je Kachel und umgeht sie damit; was das bedeutet, steht im Spiel unter „Was das Spiel vereinfacht“. Nehmen Sie so viel Material weg wie möglich, ohne dass der Winkel versagt."
             - nr: 4
               titel: Abstraktionen
-              text: "Vollmodell, Symmetrie, 2D und Balken: das passende Modell wählen."
+              text: "Vollmodell, Symmetrie, 2D, Balken und Schalen: das passende Modell wählen."
               bild: P4_Abstraktionen/Praktikum04.excalidraw.png
               link: P4_Abstraktionen/
               knackpunkt:
@@ -247,10 +247,9 @@ nav:
               - Symmetrie:
                       - Theorie: P4_Abstraktionen/01_Symmetrie/Symmetrie.md
                       - Umsetzung ANSYS: P4_Abstraktionen/01_Symmetrie/Umsetzung.md
-                      - Grafikeinstellungen: P4_Abstraktionen/01_Symmetrie/Grafikeinstellungen.md
                       - Übung 1: P4_Abstraktionen/01_Symmetrie/Uebung01.md
                       - Übung 2: P4_Abstraktionen/01_Symmetrie/Uebung02.md
-              - 2D Ebener Spannungzustand:
+              - 2D Ebener Spannungszustand:
                       - Theorie: P4_Abstraktionen/02_ESZ/EbenerSpannungszustand.md
                       - Umsetzung ANSYS: P4_Abstraktionen/02_ESZ/Umsetzung.md
                       - Übung 1-2D: P4_Abstraktionen/02_ESZ/Uebung01-2D.md
