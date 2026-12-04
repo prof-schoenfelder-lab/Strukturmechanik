@@ -16,15 +16,15 @@ Mechanical spannt die Farbskala vom kleinsten bis zum größten Wert. Wenn eine 
 ## Obere Grenze der Farbskala setzen
 
 <figure style="text-align:center;">
-  <img src="../images/Legende_obere_Grenze.png" alt="Kragarm aus Praktikum 4 mit feinem Netz: oben reicht die Farbskala bis zur Spitze am Kraftangriffspunkt, das Bauteil ist fast ganz blau; unten ist der zweite Legendenwert auf 80 MPa gesetzt, die Biegespannung wird sichtbar" width="900">
-  <figcaption>Kragarm aus Praktikum 4 mit feinerem Netz: oben die Skala bis zum Maximum, unten mit gesetzter Grenze</figcaption>
+  <img src="../images/Legende_obere_Grenze.png" alt="Flanschrohr mit vorgespannter Schraube bei 4 MPa, Vergleichsspannung in den Halbschalen: oben reicht die Farbskala bis zur Spitze von 1010 MPa an der Bohrung, das Rohr ist fast ganz blau; unten ist der zweite Legendenwert auf 250 MPa gesetzt, die Spannung an der Innenwand wird sichtbar" width="900">
+  <figcaption>Flanschrohr, „Schraube vorgespannt“ bei 4 MPa: oben die Skala bis zum Maximum, unten mit der Grenze 250 MPa</figcaption>
 </figure>
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Obere Grenze der Farbskala setzen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Zweiten Wert von oben setzen</p>
-    <p>In der Legende den zweiten Wert von oben doppelklicken und die gewünschte Grenze eintippen. Das oberste Band bleibt rot und reicht von dieser Grenze bis zum Maximum, die Farben darunter verteilen sich neu.</p>
+    <p>In der Legende den zweiten Wert von oben doppelklicken und die gewünschte Grenze eintippen. Das oberste Band bleibt rot und reicht von dieser Grenze bis zum Maximum, die Farben darunter verteilen sich neu. Ändern lässt sich jeder Wert der Legende, für eine obere Grenze ist der zweite von oben der richtige: Der oberste zeigt dann weiter das Maximum.</p>
   </div>
 
   <div class="step">
@@ -33,8 +33,6 @@ Mechanical spannt die Farbskala vom kleinsten bis zum größten Wert. Wenn eine 
   </div>
 
 </div>
-
-<!-- ENTWURF: Im Pool prüfen, ob sich auch der oberste Wert ändern lässt (laut Ansys-Forum nicht). Bildschirmfoto der Legende ergänzen. -->
 
 - Wenn die Grenze gesetzt ist, dann heißt Rot nur noch: über der Grenze. Wie hoch die Spannung dort wirklich ist, steht am Maximum.
 - Wenn nur ein Teil des Bauteils interessiert, dann das Ergebnis nur auf diese Flächen legen, wie bei der Schweißnaht in [Praktikum 3, Übung 5](../../P3_Vernetzung/02_ANSYS_Umsetzung/Uebung-5.md). Skala und Maximum gelten dann nur dort.
@@ -82,4 +80,3 @@ Zwei Farbbilder lassen sich nur vergleichen, wenn dieselbe Farbe in beiden dense
 
 </div>
 
-<!-- ENTWURF: Im Pool prüfen, wie sich Grenzen über das Maximum des ersten Modells hinaus setzen lassen (laut Ansys-Forum: Max, Min on Color Bar abwählen). -->

@@ -18,16 +18,16 @@ Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Verbindungen und Kontakte</p>
-    <p>Wenn eine Baugruppe importiert wird, dann legt Mechanical alle Kontakte als Verbund (<code>Bonded</code>) an: Die Fugen sind verklebt und halten auch auf Zug.</p>
+    <p>Wenn eine Baugruppe importiert wird, dann legt Mechanical alle Kontakte als <code>Bonded</code> (Verbund) an: Die Fugen sind verklebt und halten auch auf Zug.</p>
     <p><strong>1. Ansehen:</strong> <code>Strukturbaum → Connections → Contacts</code>, die Kontaktart steht unter <code>Detailfenster → Type</code>.</p>
     <p><strong>2. Prüfen:</strong> <code>Rechtsklick Strukturbaum Connections → Insert → Contact Tool</code>, dann <code>Rechtsklick Strukturbaum Initial Information → Generate Initial Contact Results</code>.</p>
-    <p><strong>3. Wählen:</strong> Wenn die Fuge abheben kann und das für das Ergebnis zählt, dann <code>Frictional</code> mit Reibungszahl. Die Rechnung wird dadurch nichtlinear.</p>
+    <p><strong>3. Wählen:</strong> Wenn die Fuge abheben kann und das für das Ergebnis zählt, dann <code>Frictional</code> (Reibung) mit Reibungszahl. Die Rechnung wird dadurch nichtlinear.</p>
   </div>
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schrauben</p>
-    <p>Eine vorgespannte Schraube bekommt nur einen kleinen Teil der Betriebskraft ab, der Rest entlastet die verspannten Bauteile. Nachgewiesen wird mit der Schraubenkraft, nicht mit der Spannung aus dem Farbbild.</p>
-    <p><strong>1. Kontakte:</strong> Reibung in der Trennfuge und unter dem Kopf. Mit Verbund in der Trennfuge trägt die Schraube fast nichts.</p>
+    <p>Eine vorgespannte Schraube bekommt nur einen kleinen Teil der Betriebskraft ab, solange die Fuge geschlossen bleibt. Der Rest entlastet die verspannten Bauteile. Nachgewiesen wird mit der Schraubenkraft, nicht mit der Spannung aus dem Farbbild.</p>
+    <p><strong>1. Kontakte:</strong> Reibung in der Trennfuge und unter dem Kopf. Mit <code>Bonded</code> (Verbund) in der Trennfuge trägt die Schraube fast nichts.</p>
     <p><strong>2. Zwei Lastschritte:</strong> <code>Analysis Settings → Number Of Steps: 2</code>.</p>
     <p><strong>3. Vorspannen und sperren:</strong> <code>Bolt Pretension</code> in Schritt 1 mit <code>Load</code>, in Schritt 2 mit <code>Lock</code>. Die Betriebskraft kommt erst in Schritt 2.</p>
     <p><strong>4. Auswerten:</strong> Probe <code>Bolt Pretension</code>, <code>Working Load</code> ist die Schraubenkraft.</p>
@@ -60,7 +60,6 @@ Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Knicken und Beulen</p>
     <p>Wenn ein schlankes Bauteil unter Druck steht, dann zusätzlich zur statischen Rechnung <code>Eigenvalue Buckling</code> rechnen. Lastfaktor mal aufgebrachte Last ergibt die Knicklast.</p>
-    <p>Für dünne Schalen liegt die lineare Beulanalyse auf der unsicheren Seite.</p>
   </div>
 
   <div class="step">

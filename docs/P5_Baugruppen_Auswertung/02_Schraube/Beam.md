@@ -1,16 +1,16 @@
 ---
-icon: material/numeric-4-circle-outline
+icon: material/vector-line
 hide:
   - toc
 sektion: Schrauben
-title: Stufe 4, Schraube als Balken
+title: Schraube als Balken
 order: 150
 kurz: Die Schraube durch einen Balken ersetzen und vergleichen
 thumb: images/Modellklassen.excalidraw.png
 typ: uebung
 ---
 
-# :material-numeric-4-circle-outline: Stufe 4: Schraube als Balken
+# :material-vector-line: Schraube als Balken
 
 Bisher war die Schraube ein Volumenkörper mit Kontakten (Modellklasse III). In großen Baugruppen mit vielen Schrauben ist das zu teuer. Dann ersetzt man die Schraube durch einen Balken (`Beam`), der Kopfauflage und Mutterauflage verbindet (Modellklasse II, siehe [Schrauben berechnen](Schraube.md#vier-arten-eine-schraube-zu-modellieren)).
 
@@ -20,11 +20,7 @@ Bisher war die Schraube ein Volumenkörper mit Kontakten (Modellklasse III). In 
     - Hier ersetzt ein Balken (`Beam`) die Schraube. Die Trennfuge behält ihren Kontakt.
     - Weitere Verbindungen unter `Connections`: Gelenk (`Joint`) statt Bolzen und Lager, wie die Dummies in [Praktikum 2](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-4.md), oder Feder (`Spring`) statt eines Gummilagers.
 
-!!! bug "ENTWURF: Klickweg ungeprüft"
-    - Klickweg aus der ANSYS-Hilfe 2025 R2, im Programm noch nicht geprüft, besonders die Vorspannung am Balken.
-    - Werte und Rechenzeit kommen aus dem Pool.
-
-Ausgangspunkt ist das Modell aus Stufe 3 mit 4 MPa.
+Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
 
 ## 1. Schraube ersetzen
 
@@ -52,7 +48,7 @@ Ausgangspunkt ist das Modell aus Stufe 3 mit 4 MPa.
 
 </div>
 
-- Der Radius 4,3 mm ergibt den Spannungsquerschnitt der M10 von 58 mm². Damit ist der Balken so steif wie der Schaft.
+- Der Radius 4,3 mm ergibt den Spannungsquerschnitt der M10 von 58 mm². Der Schaft der Volumenschraube ist dagegen glatt und 10 mm dick (78,5 mm²).
 - Die Ringflächen sind in der Geometrie schon abgeteilt. Sie sind so groß wie Kopf und Mutter. Würde man den Lochrand nehmen, dann käme die Kraft an der falschen Stelle in den Flansch.
 
 ## 2. Balken vorspannen
@@ -61,29 +57,43 @@ Ausgangspunkt ist das Modell aus Stufe 3 mit 4 MPa.
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Bolt Pretension am Balken</p>
-    <p><code>Rechtsklick Strukturbaum Static Structural → Insert → Bolt Pretension</code>, <code>Detailfenster → Scoping Method: Geometry Selection</code>, den Balken unter <code>Connections</code> wählen</p>
+    <p><code>Rechtsklick Strukturbaum Static Structural → Insert → Bolt Pretension</code>, <code>Detailfenster → Scoping Method: Beam Connection</code>, dann den Balken wählen</p>
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Lastschritte wie in Stufe 3</p>
-    <p>Schritt 1 <code>Load</code> mit 29600 N, Schritt 2 <code>Lock</code></p>
+    <p class="step-title" role="heading" aria-level="2">Lastschritte wie bei „Schraube vorgespannt“</p>
+    <p>Schritt 1 <code>Load</code> mit 29 600 N, Schritt 2 <code>Lock</code></p>
   </div>
 
 </div>
 
-<!-- ENTWURF: Im Pool prüfen, wie die Vorspannung am Beam gewählt wird (Geometrie oder Verbindung) und ob der Probe Bolt Pretension dafür Working Load liefert; sonst Probe Beam. -->
+## 3. Auswerten und vergleichen
 
-## 3. Vergleichen
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Kräfte im Balken auswerten">
 
-Rechnen und die Werte in die [Tabelle](../01_Verbindungen/Flanschrohr.md#so-arbeiten-sie-in-jeder-stufe) eintragen, dazu die Rechenzeit aus Stufe 3 und 4.
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Schraubenkraft</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Bolt Pretension</code>, <code>Working Load</code> bei Zeit 2</p>
+  </div>
 
-### Was liefert der Balken genauso gut wie die Volumenschraube?
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Kraft und Biegemoment</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Beam</code>, den Balken wählen. Der Probe liefert <code>Axial Force</code>, <code>Shear Force</code>, <code>Torque</code> und die Biegemomente an beiden Enden.</p>
+  </div>
 
-<div class="multiple-choice-question" data-correct="A" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Schraubenkraft, Spalt und die Spannung am Loch aus Stufe 3 und 4.">
+</div>
+
+- Eine Spannung zeigt Mechanical für diesen Balken nicht an. Sie folgt von Hand aus Kraft und Moment.
+
+Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit Balken.
+
+### Was liefert auch der Balken?
+
+<div class="multiple-choice-question" data-correct="A" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Schraubenkraft, Spalt und die Spannung am Loch mit Volumenschraube und mit Balken.">
   <div class="mc-options">
     <div class="mc-option" data-value="A">
       <input type="checkbox" id="p5b1_a" name="p5b1">
-      <label for="p5b1_a">Die Schraubenkraft und ob die Fuge aufgeht</label>
+      <label for="p5b1_a">Die Schraubenkraft und ob die Fuge aufgeht, mit etwas anderen Zahlen</label>
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5b1_b" name="p5b1">
@@ -98,10 +108,10 @@ Rechnen und die Werte in die [Tabelle](../01_Verbindungen/Flanschrohr.md#so-arbe
 
 ## Welcher Weg passt?
 
-Nach Stufe 0 bis 4 kennen Sie gemeinsame Topologie, Kontakt und Verbindung. Zum Nachschlagen:
+Jetzt kennen Sie `Share Topology`, Kontakt und Verbindung. Zum Nachschlagen:
 
-- Wenn die Bauteile verschweißt oder verklebt sind, dann gemeinsame Topologie oder Kontakt mit Verbund.
-- Wenn die Fuge aufgehen oder gleiten kann und genau das für das Ergebnis zählt, dann Kontakt mit einer Kontaktart, die das zulässt. Welche es gibt, steht auf der Seite [Kontaktarten](../01_Verbindungen/Kontakte.md).
+- Wenn die Bauteile verschweißt oder verklebt sind, dann `Share Topology` oder Kontakt mit `Bonded` (Verbund).
+- Wenn die Fuge aufgehen oder gleiten kann und genau das für das Ergebnis zählt, dann Kontakt mit einer Kontaktart, die das zulässt. Welche es gibt, steht auf der Seite [Kontaktarten](../01_Verbindungen/Verbindungen.md#kontaktarten).
 - Wenn nur zählt, wie sich die Bauteile gegeneinander bewegen (Drehgelenk, Führung), dann ein Gelenk (`Joint`).
 - Wenn eine Schraube nur Kräfte übertragen soll und ihre Umgebung nicht interessiert, dann ein Balken (`Beam`).
 
@@ -109,16 +119,17 @@ Nach Stufe 0 bis 4 kennen Sie gemeinsame Topologie, Kontakt und Verbindung. Zum 
 
 **Balken oder Volumenkörper?**
 
-| | Volumenschraube (Stufe 3) | Balken (Stufe 4) |
+| Bei 4 MPa | Volumenschraube | Balken |
 |---|---|---|
-| Schraubenkraft | ja | ja, ähnlich |
-| Klaffen der Fuge | ja | ja |
+| Schraubenkraft | 42 000 N | 46 600 N (+11 %) |
+| Spalt an der Rohrinnenseite | 0,78 mm | 0,59 mm |
+| größte Vergleichsspannung an der Rohrinnenwand | 204 MPa | 220 MPa (+8 %) |
 | Spannung am Loch und unter dem Kopf | ja | nein, der Balken verteilt die Kraft nicht wie ein Kopf |
-| Rechenzeit | länger | kürzer |
+| Spannung in der Schraube | Farbbild | nur von Hand aus Kraft und Moment |
+| Rechenzeit | 1 min 11 s | 1 min 4 s |
 
-- Wenn die Kräfte gefragt sind, dann reicht der Balken.
+- Wenn die Kräfte gefragt sind, dann reicht der Balken. Die Zahlen weichen um etwa ein Zehntel ab.
 - Wenn der Flansch nahe der Schraube interessiert, dann die Schraube als Volumenkörper modellieren.
-
-<!-- ENTWURF: Werte und Rechenzeiten aus dem Pool ergänzen. -->
+- Bei einer einzelnen Schraube spart der Balken kaum Rechenzeit. Der Vorteil kommt bei vielen Schrauben, und das Netz der Schraube entfällt.
 
 </div>

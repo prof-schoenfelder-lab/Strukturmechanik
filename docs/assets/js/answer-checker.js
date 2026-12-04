@@ -251,7 +251,7 @@
 
   // Fragenkatalog (aus /api/questions, ohne Antworten), 6h im localStorage gecacht.
   // KATALOG_STAND hochzählen, wenn Fragen umziehen oder wegfallen: Dann laden alle Browser den Katalog sofort neu.
-  var KATALOG_STAND = 2;
+  var KATALOG_STAND = 4;
   function cachedCatalog() {
     try {
       var rec = safeJSONParse(localStorage.getItem('ac_qcatalog'));
@@ -677,8 +677,9 @@
     // Do NOT change nav icons anymore. Only stars (via updateStarsForPage) reflect progress.
   }
 
-  // Check if all questions on the page are finished (either correct or attempts exhausted)
-  function checkAllQuestionsFinished() {
+  // Check if the questions on the page are finished (either correct or attempts exhausted).
+  // Mit "vor": nur die Fragen, die im Dokument vor diesem Element stehen (Lösungsblock mitten auf der Seite).
+  function checkAllQuestionsFinished(vor) {
     var qs = document.querySelectorAll('.numeric-question');
     var mcqs = document.querySelectorAll('.multiple-choice-question, .detektiv-fall, .hotspot-frage');
     var allQuestions = [];
@@ -689,8 +690,11 @@
 
     if (allQuestions.length === 0) return false;
 
+    var geprueft = 0;
     for (var k = 0; k < allQuestions.length; k++) {
       var q = allQuestions[k].el;
+      if (vor && !(q.compareDocumentPosition(vor) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      geprueft++;
       var qid = q.dataset.qid || ((document.location.pathname || location.href) + ':q' + k);
       var attemptsAllowed = parseInt(q.dataset.attempts || q.dataset.attemptsAllowed || ATTEMPTS_ALLOWED, 10) || ATTEMPTS_ALLOWED;
       var attempts = parseInt(localStorage.getItem('answer_attempts_' + qid) || '0', 10) || 0;
@@ -702,27 +706,32 @@
         return false; // at least one question not finished yet
       }
     }
+    // Steht vor dem Block keine Frage, dann zählen wie bisher alle Fragen der Seite
+    if (vor && geprueft === 0) return checkAllQuestionsFinished();
     return true; // all questions finished
   }
 
-  // Show solution images when all questions are finished
+  // Show each solution block when the questions before it are finished
   function showSolutionImages() {
     try {
-      var container = document.querySelector('.solution-images');
-      if (!container) return;
-      // Check if already shown to avoid re-showing on every check
-      if (container.classList.contains('solution-shown')) return;
-      if (checkAllQuestionsFinished()) {
-        container.classList.add('solution-shown');
-        container.style.display = 'block';
-        // Add a smooth fade-in effect
-        container.style.opacity = '0';
-        setTimeout(function () {
-          container.style.transition = 'opacity 0.5s ease-in';
-          container.style.opacity = '1';
-        }, 10);
-      }
+      var containers = document.querySelectorAll('.solution-images');
+      for (var c = 0; c < containers.length; c++) zeigeLoesung(containers[c]);
     } catch (e) { }
+  }
+
+  function zeigeLoesung(container) {
+    // Check if already shown to avoid re-showing on every check
+    if (container.classList.contains('solution-shown')) return;
+    if (checkAllQuestionsFinished(container)) {
+      container.classList.add('solution-shown');
+      container.style.display = 'block';
+      // Add a smooth fade-in effect
+      container.style.opacity = '0';
+      setTimeout(function () {
+        container.style.transition = 'opacity 0.5s ease-in';
+        container.style.opacity = '1';
+      }, 10);
+    }
   }
 
   function computeTotals() {

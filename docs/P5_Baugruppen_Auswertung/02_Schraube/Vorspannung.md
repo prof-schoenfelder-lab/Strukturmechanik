@@ -1,32 +1,101 @@
 ---
-icon: material/numeric-3-circle-outline
+icon: material/screw-machine-flat-top
 hide:
   - toc
 sektion: Schrauben
-title: Stufe 3, Vorspannung
+title: Schraube anbinden und vorspannen
 order: 140
 kurz: Schraube vorspannen, dann den Druck aufbringen
 thumb: images/Verspannungsschaubild.excalidraw.png
 typ: uebung
 ---
 
-# :material-numeric-3-circle-outline: Stufe 3: Schraube vorspannen
+# :material-screw-machine-flat-top: Schraube anbinden und vorspannen
 
-In Stufe 2 klafft die Fuge, sobald Druck kommt. Eine echte Schraube wird beim Anziehen gedehnt und presst die Flansche zusammen. Jetzt spannen Sie die Schraube vor und bringen den Druck erst danach auf. Die Theorie dazu steht in [Schrauben berechnen](Schraube.md).
+In der Rechnung „Fuge mit Reibung“ klafft die Fuge, sobald Druck kommt. Eine echte Schraube wird beim Anziehen gedehnt und presst die Flansche zusammen. Die Theorie dazu steht in [Schrauben berechnen](Schraube.md).
 
-!!! bug "ENTWURF: Werte fehlen"
-    - Die Klickwege stammen aus der ANSYS-Hilfe 2025 R2 und sind im Programm noch nicht geprüft.
-    - Alle Kontrollwerte und die Rechenzeit kommen aus dem Pool.
+## Schraube liegt auf: Kopf und Mutter mit Reibung
 
-Ausgangspunkt ist das Modell aus [Stufe 2](Anbinden.md): Fuge und Kopfauflage mit Reibung, Mutter verklebt, Schaft frei.
+Bisher sind Kopf und Mutter auf den Flansch geklebt. In Wirklichkeit liegen sie nur auf.
 
-## 1. Zwei Lastschritte anlegen
+<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Schraube mit Kontakten anbinden">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Kopfauflage und Mutterauflage: Reibung</p>
+    <p>Im Modell „Fuge mit Reibung“ die Kontakte Kopf an Flansch und Mutter an Flansch auf <code>Frictional</code>, <code>Friction Coefficient: 0,12</code> stellen. Zwischen Schaft und Loch gibt es keinen Kontakt: Der Schaft hat Spiel.</p>
+  </div>
+
+</div>
+
+Gerechnet wird erst mit Vorspannung. Ohne sie ändert sich gegenüber „Fuge mit Reibung“ wenig: Schraubenkraft 36 125 N statt 37 273 N.
+
+## Schraube vorgespannt: erst anziehen, dann Druck
+
+### 1. Zwei Lastschritte anlegen
+
+Bisher war die Reihenfolge der Lastschritte egal, jetzt zählt sie: erst anziehen, dann Druck.
+
+| Schritt (`Steps`) | Zeit (`Time`) | Vorspannung | Innendruck |
+|---|---|---|---|
+| 1 | 1 | `Load` 29 600 N | 0 MPa |
+| 2 | 2 | `Lock` | 4 MPa |
+
+Die Zeit ist das Ende des Schritts, so steht es auch im Fenster `Tabular Data`. Dort gibt es zusätzlich die Startzeile mit Zeit 0.
+
+So spannt Mechanical vor: Es schneidet den Schaft in der Mitte durch und schiebt die beiden Hälften ein Stück ineinander. Die Schraube wird dadurch kürzer und zieht die Flansche zusammen: Die Vorspannung ist im Modell eine Verkürzung der Schraube.
+
+<!-- vorspannung-schnitt:start -->
+<figure style="text-align:center;margin:1em auto">
+<svg viewBox="0 0 780 300" width="780" style="max-width:100%;height:auto" role="img" aria-label="Drei Bilder nebeneinander. Erstens: Schraube ohne Kraft zwischen den Flanschen. Zweitens: Mechanical schneidet den Schaft in der Mitte durch. Drittens: Die beiden Hälften werden ineinander geschoben, die Schraube ist kürzer und zieht die Flansche zusammen.">
+<defs><marker id="p5ll-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ll-n2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif">
+<line x1="260" y1="14" x2="260" y2="290" stroke="#E2E8EC" stroke-width="1.5"/>
+<line x1="520" y1="14" x2="520" y2="290" stroke="#E2E8EC" stroke-width="1.5"/>
+<rect x="40" y="124.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="40" y="160.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="106" y="110.0" width="48" height="14" rx="2" fill="#004699"/><rect x="106" y="196.0" width="48" height="14" rx="2" fill="#004699"/><rect x="123" y="124.0" width="14" height="72.0" fill="#004699"/>
+<text x="130" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">1. Schraube ohne Kraft</text>
+<text x="130" y="58" text-anchor="middle" font-size="16" fill="#2E3639">eingebaut, noch nicht angezogen</text>
+<text x="130" y="262" text-anchor="middle" font-size="17" font-weight="600" fill="#004699">Keine Kraft im Schaft</text>
+<rect x="300" y="124.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="300" y="160.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="366" y="110.0" width="48" height="14" rx="2" fill="#004699"/><rect x="366" y="196.0" width="48" height="14" rx="2" fill="#004699"/><rect x="383" y="124.0" width="14" height="34.0" fill="#004699"/><rect x="383" y="162.0" width="14" height="34.0" fill="#004699"/>
+<text x="390" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">2. Schnitt im Schaft</text>
+<text x="390" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Mechanical trennt den Schaft</text>
+<text x="390" y="262" text-anchor="middle" font-size="17" font-weight="600" fill="#004699">Zwei Hälften</text>
+<rect x="560" y="124.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="560" y="160.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="626" y="110.0" width="48" height="14" rx="2" fill="#004699"/><rect x="626" y="196.0" width="48" height="14" rx="2" fill="#004699"/><rect x="643" y="124.0" width="14" height="72.0" fill="#004699"/><rect x="643" y="156" width="14" height="8" fill="#022541"/><line x1="674" y1="130" x2="674" y2="154" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c2)"/><line x1="674" y1="190" x2="674" y2="166" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c2)"/>
+<text x="650" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">3. Hälften ineinander schieben</text>
+<text x="650" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube wird kürzer</text>
+<text x="650" y="262" text-anchor="middle" font-size="17" font-weight="600" fill="#004699">Zug im Schaft, Druck in der Fuge</text>
+<g fill="#7A858B" font-size="16" font-style="italic"><text x="428" y="92">Schnitt</text><path d="M424,94 Q406,110 400,152" fill="none" stroke="#7A858B" stroke-width="1.8" marker-end="url(#p5ll-n2)"/><text x="622" y="80" text-anchor="end">Verkürzung</text><text x="622" y="99" text-anchor="end">0,075 mm</text><path d="M626,90 Q644,110 646,150" fill="none" stroke="#7A858B" stroke-width="1.8" marker-end="url(#p5ll-n2)"/></g>
+</g></svg>
+<figcaption>Prinzipbild: Die Verkürzung ist stark überhöht. Den wirklichen Wert zeigt Mechanical nach dem Rechnen als Adjustment.</figcaption>
+</figure>
+<!-- vorspannung-schnitt:ende -->
+
+Für jeden Lastschritt legen Sie fest, was festgehalten wird:
+
+- `Load`: Die Kraft bleibt, die Verkürzung darf sich ändern.
+- `Lock`: Die Verkürzung bleibt, die Kraft darf sich ändern.
+
+<!-- loadlock-schalter:start -->
+<figure style="text-align:center;margin:1em auto">
+<svg viewBox="0 0 780 330" width="780" style="max-width:100%;height:auto" role="img" aria-label="Drei Bilder nebeneinander. Schritt 1 mit Load: Die Schafthälften werden ineinander geschoben, bis 29 600 N erreicht sind, die Fuge ist zu. Schritt 2 mit Lock: Die Verkürzung ist festgehalten, die Schraubenkraft steigt auf 45 046 N, der Spalt ist 0,47 mm. Schritt 2 mit Load: Die Kraft bleibt bei 29 600 N, die Schraube wird länger, der Spalt ist 1,4 mm.">
+<defs>
+<marker id="p5ll-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker>
+<marker id="p5ll-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker>
+</defs><g font-family="Source Sans Pro, sans-serif">
+<line x1="260" y1="14" x2="260" y2="320" stroke="#E2E8EC" stroke-width="1.5"/>
+<line x1="520" y1="14" x2="520" y2="320" stroke="#E2E8EC" stroke-width="1.5"/>
+<rect x="40" y="124.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="40" y="160.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="106" y="110.0" width="48" height="14" rx="2" fill="#004699"/><rect x="106" y="196.0" width="48" height="14" rx="2" fill="#004699"/><rect x="123" y="124.0" width="14" height="34.5" fill="#004699"/><rect x="123" y="161.5" width="14" height="34.5" fill="#004699"/><line x1="154" y1="130" x2="154" y2="154" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c)"/><line x1="154" y1="190" x2="154" y2="166" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c)"/><text x="130" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 1: Load</text><text x="130" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Schraube kürzen, bis die Kraft stimmt</text><text x="130" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#004699">29 600 N</text><text x="130" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Fuge zu, noch kein Druck</text>
+<rect x="300" y="121.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="300" y="163.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="366" y="107.0" width="48" height="14" rx="2" fill="#004699"/><rect x="366" y="199.0" width="48" height="14" rx="2" fill="#004699"/><rect x="383" y="121.0" width="14" height="78.0" fill="#004699"/><rect x="375" y="154" width="30" height="12" rx="2" fill="#022541"/><text x="390" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Lock</text><text x="390" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Verkürzung bleibt</text><text x="390" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#004699">45 046 N</text><text x="390" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Spalt 0,47 mm</text><text x="390" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube hält dagegen</text>
+<rect x="560" y="115.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="560" y="169.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="626" y="101.0" width="48" height="14" rx="2" fill="#004699"/><rect x="626" y="205.0" width="48" height="14" rx="2" fill="#004699"/><rect x="643" y="115.0" width="14" height="40.0" fill="#004699"/><rect x="643" y="165.0" width="14" height="40.0" fill="#004699"/><line x1="674" y1="157" x2="674" y2="134" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><line x1="674" y1="163" x2="674" y2="186" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><text x="650" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Load</text><text x="650" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Kraft bleibt</text><text x="650" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#E53009">29 600 N</text><text x="650" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Spalt 1,4 mm</text><text x="650" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube gibt nach</text>
+</g></svg>
+<figcaption>Schritt 2 jeweils mit 4 MPa Innendruck. Prinzipbild, der Spalt ist stark überhöht.</figcaption>
+</figure>
+<!-- loadlock-schalter:ende -->
 
 <div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Zwei Lastschritte anlegen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Zahl der Lastschritte auf 2 stellen</p>
-    <p><code>Strukturbaum → Analysis Settings</code>, dann <code>Detailfenster → Step Controls → Number Of Steps: 2</code></p>
+    <p><code>Strukturbaum → Analysis Settings</code>, dann <code>Detailfenster → Step Controls → Number Of Steps: 2</code>. Steht dort schon 2, bleibt es so.</p>
   </div>
 
 </div>
@@ -34,50 +103,66 @@ Ausgangspunkt ist das Modell aus [Stufe 2](Anbinden.md): Fuge und Kopfauflage mi
 - Schritt 1: nur vorspannen
 - Schritt 2: Vorspannung sperren und den Innendruck aufbringen
 
-## 2. Schraube vorspannen
+### 2. Schraube vorspannen
 
 <div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Schraube vorspannen (Bolt Pretension)">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Bolt Pretension einfügen</p>
-    <p>Die Mantelfläche des Schafts auswählen, dann <code>Rechtsklick Strukturbaum Static Structural → Insert → Bolt Pretension</code></p>
+    <p>Der Schaft steckt in den Flanschen und lässt sich so nicht anklicken. Deshalb zuerst die Halbschalen ausblenden: <code>Strukturbaum → Geometry → Schraube</code>, <code>Rechtsklick → Hide All Other Bodies</code>.</p>
+    <p>Die Mantelfläche des Schafts auswählen, dann <code>Rechtsklick Strukturbaum Static Structural → Insert → Bolt Pretension</code>.</p>
+    <p>Danach wieder alles einblenden: <code>Rechtsklick im Grafikfenster → Show All Bodies</code>.</p>
   </div>
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schritt 1: Vorspannkraft</p>
-    <p><code>Detailfenster → Define By: Load</code>, <code>Preload: 29600 N</code>. Im Viertel steckt eine ganze Schraube, also die ganze Vorspannkraft.</p>
+    <p><code>Detailfenster → Define By: Load</code>, <code>Preload: 29 600 N</code>. Im Viertel steckt eine ganze Schraube, also die ganze Vorspannkraft.</p>
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Schritt 2: sperren</p>
-    <p>Im Fenster <code>Tabular Data</code> in der Zeile für Schritt 2 unter <code>Define By</code> den Eintrag <code>Lock</code> wählen.</p>
+    <p class="step-title" role="heading" aria-level="2">Schritt 2: gesperrt</p>
+    <p>Mechanical trägt für Schritt 2 unter <code>Define By</code> von selbst <code>Lock</code> ein. Im Fenster <code>Tabular Data</code> steht dann:</p>
+    <table style="margin:.5em 0;font-size:.8rem">
+      <thead><tr><th>Steps</th><th>Define By</th><th>Preload [N]</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Load</td><td>29600</td></tr>
+        <tr><td>2</td><td>Lock</td><td>N/A</td></tr>
+      </tbody>
+    </table>
   </div>
 
 </div>
 
-<!-- ENTWURF: Im Pool prüfen, ob Mechanical Schritt 2 von selbst auf Lock stellt und wo genau Define By je Schritt gewählt wird. -->
+!!! warning "Mechanical warnt: „… recommended to apply the bolt pretension load on the scoped part with body scoping“"
+    Die Meldung kommt, weil Kopf und Mutter dicker sind als der Schaft. Sie betrifft Netze, die längs des Schafts grob sind. Hier ist der Schaft 16 mm lang und mit 2 mm vernetzt, die Auswahl über die Mantelfläche bleibt.
 
-!!! info "Warum sperren?"
-    - `Load` hält die Schraubenkraft auf dem eingetragenen Wert fest.
-    - `Lock` friert die Dehnung der Schraube ein. Erst dann kann die Schraubenkraft unter der Betriebslast steigen.
+    Kontrolle nach dem Rechnen: Wenn die Vorspannung richtig aufgebracht ist, dann steht bei Zeit 1 an der Schraube die Vorspannkraft von 29 600 N.
 
-## 3. Innendruck erst in Schritt 2
+!!! info "Neu: Load und Lock"
+    - `Load` (Schritt 1): Sie geben die Kraft vor, Mechanical rechnet die Verkürzung aus (`Adjustment`). In der Werkstatt: anziehen, bis der Drehmomentschlüssel klickt.
+    - `Lock` (Schritt 2): Die Verkürzung bleibt, Mechanical rechnet die Kraft aus (`Working Load`). In der Werkstatt: Die Mutter bleibt stehen, der Druck kommt dazu.
+    - `Working Load` ist die ganze Kraft im Schaft, Vorspannung eingeschlossen. In Schritt 1 zeigt Mechanical dort 0, weil die Kraft vorgegeben und nicht berechnet ist.
+
+### 3. Innendruck erst in Schritt 2
 
 <div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Last erst im zweiten Lastschritt aufbringen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Druck je Lastschritt eintragen</p>
-    <p>Den Innendruck auswählen, im Fenster <code>Tabular Data</code>: Schritt 1 = 0 MPa, Schritt 2 = 4 MPa</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Zwischenergebnisse speichern</p>
-    <p><code>Analysis Settings</code>, Schritt 2 im Fenster <code>Graph</code> anklicken, <code>Detailfenster → Auto Time Stepping: On</code>, <code>Define By: Substeps</code>, <code>Initial Substeps: 10</code>. Dann gibt es Ergebnisse für den Druck in Zehntelschritten.</p>
+    <p>Den Innendruck auswählen und im Fenster <code>Tabular Data</code> eintragen:</p>
+    <table style="margin:.5em 0;font-size:.8rem">
+      <thead><tr><th>Steps</th><th>Time [s]</th><th>Pressure [MPa]</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>2</td><td>2</td><td>4</td></tr>
+      </tbody>
+    </table>
   </div>
 
 </div>
 
-## 4. Lösen und auswerten
+### 4. Lösen und auswerten
 
 `Solve`. Wegen der Reibkontakte ist die Rechnung nichtlinear.
 
@@ -89,49 +174,116 @@ Ausgangspunkt ist das Modell aus [Stufe 2](Anbinden.md): Fuge und Kopfauflage mi
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Kraft über dem Druck</p>
-    <p>Im Fenster <code>Graph</code> des Probes läuft <code>Working Load</code> über die Zeit, in Schritt 2 also über dem Druck von 0 bis 4 MPa.</p>
+    <p class="step-title" role="heading" aria-level="2">Spalt</p>
+    <p>Wie bei „Fuge mit Reibung“: in <code>Directional Deformation</code> mit <code>Orientation: Y Axis</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite mit <code>Probe</code> ablesen, an der Symmetrieebene quer zum Rohr (z = 0), bei Zeit 2. Der Spalt ist die Differenz.</p>
   </div>
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Druck in der Trennfuge</p>
-    <p><code>Contact Tool</code>, darin <code>Pressure</code>. Unter <code>Detailfenster → Display Time</code> zwischen Schritt 1 und Schritt 2 wechseln.</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool</code>, in seiner Tabelle (<code>Worksheet</code>) nur den Kontakt der Fuge angehakt lassen, dann <code>Pressure</code> einfügen. Unter <code>Detailfenster → Display Time</code> zwischen Schritt 1 und Schritt 2 wechseln.</p>
   </div>
 
 </div>
 
-## 5. Druck auf 10 MPa
-
-Den Druck in Schritt 2 auf 10 MPa stellen und neu rechnen. Was erwarten Sie für die Kurve der Schraubenkraft?
-
 !!! check "Kontrolle"
-    | Größe | Handrechnung | ANSYS |
+    | Größe | Erwartung | ANSYS |
     |---|---|---|
-    | Schraubenkraft nach Schritt 1 | 29,6 kN (eingetragen) | 29,6 kN |
-    | Betriebskraft je Schraube bei 4 MPa | 18,4 kN | Wert folgt |
-    | Schraubenkraft nach Schritt 2, 4 MPa | Wert folgt | Wert folgt |
-    | Druck, bei dem die Fuge klafft | etwa 6 bis 8 MPa | Wert folgt |
-    | Schraubenkraft nach Schritt 2, 10 MPa | gut 46 kN | Wert folgt |
+    | Schraubenkraft nach Schritt 1 | 29 600 N (eingetragen) | `Working Load` zeigt 0, `Adjustment` 0,075 mm |
+    | Betriebskraft je Schraube bei 4 MPa | 18 400 N | |
+    | Schraubenkraft nach Schritt 2 | 29 600 N + 0,17 · 18 400 N = 32 700 N (Kraftverhältnis 0,17) | 45 046 N |
+    | Spalt an der Rohrinnenseite | 0 (wenn die Fuge zu bliebe) | 0,47 mm („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
+    | größte Vergleichsspannung an der Rohrinnenwand | | 207 MPa |
 
-<!-- ENTWURF: Erwartung Schritt 2 bei 4 MPa aus dem Kraftverhältnis des Flanschs (nicht das der Platten) erst nach der Pool-Rechnung eintragen. -->
+### Die Schraubenkraft über dem Druck
+
+Was passiert zwischen 0 und 8 MPa? Dieselbe Rechnung mit 8 MPa, den Druck in acht Teilschritten aufgebracht:
+
+<!-- schraubenkraft-diagramm:start -->
+<figure style="text-align:center;">
+<svg viewBox="0 0 860 430" width="860" style="max-width:100%;height:auto" role="img" aria-label="Schraubenkraft über dem Innendruck. Vorgespannt: bis 1 MPa 29 600 N, dann immer steiler, bei 8 MPa 79 326 N. Ohne Vorspannung: Gerade durch den Ursprung, 74 547 N bei 8 MPa. Handrechnung mit dem Kraftverhältnis 0,17: flache Gerade von 29 600 auf 35 856 N.">
+<defs><marker id="p5sk-pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
+<line x1="96.0" y1="344.0" x2="96.0" y2="24" stroke="#E2E8EC"/>
+<text x="96.0" y="364.0" text-anchor="middle">0</text>
+<line x1="160.2" y1="344.0" x2="160.2" y2="24" stroke="#E2E8EC"/>
+<text x="160.2" y="364.0" text-anchor="middle">1</text>
+<line x1="224.5" y1="344.0" x2="224.5" y2="24" stroke="#E2E8EC"/>
+<text x="224.5" y="364.0" text-anchor="middle">2</text>
+<line x1="288.8" y1="344.0" x2="288.8" y2="24" stroke="#E2E8EC"/>
+<text x="288.8" y="364.0" text-anchor="middle">3</text>
+<line x1="353.0" y1="344.0" x2="353.0" y2="24" stroke="#E2E8EC"/>
+<text x="353.0" y="364.0" text-anchor="middle">4</text>
+<line x1="417.2" y1="344.0" x2="417.2" y2="24" stroke="#E2E8EC"/>
+<text x="417.2" y="364.0" text-anchor="middle">5</text>
+<line x1="481.5" y1="344.0" x2="481.5" y2="24" stroke="#E2E8EC"/>
+<text x="481.5" y="364.0" text-anchor="middle">6</text>
+<line x1="545.8" y1="344.0" x2="545.8" y2="24" stroke="#E2E8EC"/>
+<text x="545.8" y="364.0" text-anchor="middle">7</text>
+<line x1="610.0" y1="344.0" x2="610.0" y2="24" stroke="#E2E8EC"/>
+<text x="610.0" y="364.0" text-anchor="middle">8</text>
+<line x1="96" y1="344.0" x2="610.0" y2="344.0" stroke="#E2E8EC"/>
+<text x="88" y="349.0" text-anchor="end">0</text>
+<line x1="96" y1="264.0" x2="610.0" y2="264.0" stroke="#E2E8EC"/>
+<text x="88" y="269.0" text-anchor="end">20 000</text>
+<line x1="96" y1="184.0" x2="610.0" y2="184.0" stroke="#E2E8EC"/>
+<text x="88" y="189.0" text-anchor="end">40 000</text>
+<line x1="96" y1="104.0" x2="610.0" y2="104.0" stroke="#E2E8EC"/>
+<text x="88" y="109.0" text-anchor="end">60 000</text>
+<line x1="96" y1="24.0" x2="610.0" y2="24.0" stroke="#E2E8EC"/>
+<text x="88" y="29.0" text-anchor="end">80 000</text>
+<path d="M96,24 V344.0 H610.0" fill="none" stroke="#2E3639" stroke-width="1.5"/>
+<text x="353.0" y="388.0" text-anchor="middle" font-weight="600" fill="#022541">Innendruck in MPa</text>
+<text x="22" y="184.0" text-anchor="middle" font-weight="600" fill="#022541" transform="rotate(-90 22 184.0)">Schraubenkraft in N</text>
+<line x1="96.0" y1="225.6" x2="610.0" y2="200.6" stroke="#022541" stroke-width="2" stroke-dasharray="7 5"/>
+<polyline points="96.0,344.0 160.2,306.7 224.5,269.5 288.8,232.2 353.0,194.9 417.2,157.6 481.5,120.4 545.8,83.1 610.0,45.8" fill="none" stroke="#004699" stroke-width="2.5"/>
+<polyline points="96.0,225.6 160.2,225.2 224.5,216.9 288.8,194.4 353.0,163.9 417.2,131.0 481.5,96.6 545.8,61.8 610.0,26.7" fill="none" stroke="#009EE3" stroke-width="3"/>
+<circle cx="96.0" cy="225.6" r="5" fill="#009EE3"/>
+<circle cx="160.2" cy="225.2" r="5" fill="#009EE3"/>
+<circle cx="224.5" cy="216.9" r="5" fill="#009EE3"/>
+<circle cx="288.8" cy="194.4" r="5" fill="#009EE3"/>
+<circle cx="353.0" cy="163.9" r="5" fill="#009EE3"/>
+<circle cx="417.2" cy="131.0" r="5" fill="#009EE3"/>
+<circle cx="481.5" cy="96.6" r="5" fill="#009EE3"/>
+<circle cx="545.8" cy="61.8" r="5" fill="#009EE3"/>
+<circle cx="610.0" cy="26.7" r="5" fill="#009EE3"/>
+<text x="104.0" y="215.6" font-weight="700" fill="#009EE3">29 600</text>
+<text x="498.0" y="34.8" font-weight="700" fill="#009EE3">79 326</text>
+<text x="626.0" y="30.8" font-weight="700" fill="#009EE3">vorgespannt</text>
+<text x="626.0" y="68.0" font-weight="700" fill="#004699">ohne Vorspannung</text>
+<text x="626.0" y="86.0" font-size="14" fill="#004699">(Fuge mit Reibung)</text>
+<text x="626.0" y="198.4" font-weight="700" fill="#022541">Handrechnung</text>
+<text x="626.0" y="216.4" font-size="14" fill="#022541">(Kraftverhältnis 0,17)</text>
+<g fill="#7A858B" font-size="16" font-style="italic"><text x="100" y="56">Bis 1 MPa bleibt die Kraft</text><text x="100" y="75">bei der Vorspannkraft</text><path d="M150,84 Q150,150 156.2,215.6" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5sk-pn)"/></g>
+<g fill="#7A858B" font-size="16" font-style="italic"><text x="300" y="300">Fuge innen weit offen: Die Kraft</text><text x="300" y="319">steigt wie ohne Vorspannung</text><path d="M420,282 Q440,250 479.5,108.4" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5sk-pn)"/></g>
+<text x="96" y="408" font-size="12" fill="#7A858B">FE-Rechnung: Schraube vorgespannt und Fuge mit Reibung (Kopf und Mutter Bonded),</text>
+<text x="96" y="423" font-size="12" fill="#7A858B">8 MPa in 8 Teilschritten, Prüflauf 3 im Pool, 04.12.2026 · P5_Schraubenkraft_Diagramm.py</text>
+</g>
+</svg>
+</figure>
+<!-- schraubenkraft-diagramm:ende -->
+
+!!! tip "Erkenntnis: So sieht nichtlinear aus"
+    - Wenn sich mit der Last ändert, wo die Fuge trägt, dann knickt die Kurve: Die Fuge geht von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt immer steiler.
+    - Ohne Vorspannung ist die Fuge von Anfang an offen. Die Rechnung ist auch dort nichtlinear, das Ergebnis wächst aber gleichmäßig mit der Last.
+    - Die Handrechnung trifft nur den Anfang: Sie kennt den Hebel am Flansch nicht.
 
 ## Verständnis
 
 ### Wie viel der Betriebskraft kommt bei 4 MPa in der vorgespannten Schraube an?
 
-<div class="multiple-choice-question" data-correct="C" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Working Load in Schritt 2 mit der Vorspannkraft und der Betriebskraft von 18,4 kN.">
+<div class="multiple-choice-question" data-correct="C" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Working Load in Schritt 2 mit der Vorspannkraft und der Betriebskraft von 18 400 N.">
   <div class="mc-options">
     <div class="mc-option" data-value="A">
       <input type="checkbox" id="p5s1_a" name="p5s1">
-      <label for="p5s1_a">Die ganze Betriebskraft</label>
+      <label for="p5s1_a">Nichts, die Schraubenkraft bleibt bei 29 600 N</label>
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5s1_b" name="p5s1">
-      <label for="p5s1_b">Etwa die Hälfte</label>
+      <label for="p5s1_b">Etwa ein Sechstel, wie nach dem Kraftverhältnis 0,17</label>
     </div>
     <div class="mc-option" data-value="C">
       <input type="checkbox" id="p5s1_c" name="p5s1">
-      <label for="p5s1_c">Nur ein kleiner Teil, der Rest entlastet die Flansche</label>
+      <label for="p5s1_c">Der größte Teil, viel mehr als nach dem Kraftverhältnis 0,17</label>
     </div>
   </div>
 </div>
@@ -146,7 +298,7 @@ Den Druck in Schritt 2 auf 10 MPa stellen und neu rechnen. Was erwarten Sie für
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5s2_b" name="p5s2">
-      <label for="p5s2_b">Die Schraubenkraft bleibt bei 29,6 kN, die Zusatzkraft aus dem Betrieb erscheint nicht</label>
+      <label for="p5s2_b">Die Schraubenkraft bleibt bei 29 600 N, die Zusatzkraft aus dem Betrieb erscheint nicht</label>
     </div>
     <div class="mc-option" data-value="C">
       <input type="checkbox" id="p5s2_c" name="p5s2">
@@ -155,9 +307,9 @@ Den Druck in Schritt 2 auf 10 MPa stellen und neu rechnen. Was erwarten Sie für
   </div>
 </div>
 
-### Wie sieht die Schraubenkraft über dem Druck bei 10 MPa aus?
+### Wie sieht die Schraubenkraft über dem Druck von 0 bis 4 MPa aus?
 
-<div class="multiple-choice-question" data-correct="B" data-points="5" data-attempts="2" data-hints="Solange die Fuge zu ist, teilen sich Schraube und Flansch die Last. Was ändert sich, wenn sie aufgeht?">
+<div class="multiple-choice-question" data-correct="B" data-points="5" data-attempts="2" data-hints="Solange die Fuge zu ist, teilen sich Schraube und Flansch die Last. Was ändert sich, wenn sie innen aufgeht?">
   <div class="mc-options">
     <div class="mc-option" data-value="A">
       <input type="checkbox" id="p5s3_a" name="p5s3">
@@ -165,7 +317,7 @@ Den Druck in Schritt 2 auf 10 MPa stellen und neu rechnen. Was erwarten Sie für
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5s3_b" name="p5s3">
-      <label for="p5s3_b">Erst flach, ab dem Klaffen steil: Dann trägt die Schraube jede weitere Last allein</label>
+      <label for="p5s3_b">Erst flach, dann immer steiler: Die Fuge geht von innen her auf</label>
     </div>
     <div class="mc-option" data-value="C">
       <input type="checkbox" id="p5s3_c" name="p5s3">
@@ -176,20 +328,27 @@ Den Druck in Schritt 2 auf 10 MPa stellen und neu rechnen. Was erwarten Sie für
 
 <div class="solution-images" markdown="1">
 
-**Was Stufe 3 zeigt**
+**Was die vorgespannte Schraube zeigt**
 
-- Solange die Fuge zu ist, bekommt die Schraube nur einen kleinen Teil der Last ab. Das ist das [Verspannungsschaubild](Schraube.md#warum-die-schraube-so-wenig-abbekommt), diesmal aus der FE-Rechnung.
-- Wenn die Fuge klafft, dann trägt die Schraube jede weitere Last allein. Bei 10 MPa liegt die Nennspannung in der Schraube über der Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.
+Die Kurve dazu steht oben im Diagramm.
+
+- Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es das [Kraftverhältnis](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
+- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N statt der erwarteten 32 700 N, der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm).
+- Die Vorspannkraft von 29 600 N reicht an diesem Flansch also nicht, um die Fuge bei 4 MPa geschlossen zu halten.
+- Der Grund ist der Hebel aus „Fuge mit Reibung“: Die Last greift neben der Schraube an. Die Flansche drücken nur noch außen neben der Bohrung aufeinander und kippen um diese Zone. Das Verspannungsschaubild gilt für eine Last in der Schraubenachse.
+- 45 046 N auf dem Spannungsquerschnitt von 58 mm² sind 777 MPa Nennspannung, mehr als die Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.
 - Daraus folgt die Regel: Eine Schraubenverbindung wird so ausgelegt, dass die Fuge im Betrieb nicht klafft.
 
-**Drei typische Fehler und woran man sie erkennt**
+<figure style="text-align:center;">
+  <img src="../images/Stufe3_Seite.png" alt="Flanschrohr von der Seite, Verformung 20-fach überhöht: der Flansch kippt, die Fuge ist an der Rohrseite offen und außen geschlossen" width="440">
+  <img src="../images/Stufe3_Kontaktdruck.png" alt="Druck in der Trennfuge bei 4 MPa: Druck nur außen neben der Bohrung, zwischen Bohrung und Rohrwand null" width="440">
+  <figcaption>Links die Verformung 20-fach überhöht, rechts der Druck in der Fuge bei 4 MPa: Die Flansche tragen nur außen neben der Bohrung (Bilder vom Modell aus „Duktil oder spröde“)</figcaption>
+</figure>
+
+**Ein typischer Fehler und woran man ihn erkennt**
 
 | Fehler | Was man sieht |
 |---|---|
-| Verbund in der Trennfuge gelassen | Die Schraubenkraft ändert sich unter dem Druck fast nicht, die Fuge bleibt überall zu |
-| in Schritt 2 `Load` statt `Lock` | Die Schraubenkraft bleibt genau bei 29,6 kN |
-| Vorspannung und Druck im selben Lastschritt | Die Schraubenkraft passt nicht zum Verspannungsschaubild |
-
-<!-- ENTWURF: Bilder aus dem Pool ergänzen (Kurve Working Load über dem Druck, Druck in der Trennfuge nach Schritt 1 und 2). -->
+| in Schritt 2 `Load` statt `Lock` | Die Schraubenkraft bleibt genau bei 29 600 N, der Spalt wächst auf 1,4 mm statt 0,47 mm |
 
 </div>

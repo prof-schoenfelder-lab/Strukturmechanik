@@ -6,7 +6,7 @@ sektion: Ergebnisse prüfen und darstellen
 title: Ergebnisse prüfen
 order: 210
 kurz: Fünf Schritte nach jeder Rechnung, von der Verformung bis zur Bewertung
-thumb: images/Verformung_Massstab.png
+thumb: images/Flanschrohr_AutoScale.png
 ---
 
 # :material-clipboard-check-outline: Ergebnisse prüfen
@@ -45,8 +45,9 @@ Ein Farbbild ist noch kein Ergebnis. Nach jeder Rechnung steht dieselbe Reihenfo
 ## Verformung: Ausgangsgeometrie und Maßstab
 
 <figure style="text-align:center;">
-  <img src="../images/Verformung_Massstab.png" alt="Kragarm aus Praktikum 4, oben im wahren Maßstab, unten 15-fach überhöht, jeweils mit der Ausgangsgeometrie als gestrichelte Linie" width="900">
-  <figcaption>Kragarm aus Praktikum 4: dieselbe Verformung im wahren Maßstab und 15-fach überhöht</figcaption>
+  <img src="../images/Flanschrohr_TrueScale.png" alt="Flanschrohr als ein Stück bei 8 MPa im wahren Maßstab: die Verformung von 0,066 mm ist nicht zu sehen" width="440">
+  <img src="../images/Flanschrohr_AutoScale.png" alt="Dasselbe Ergebnis 130-fach überhöht mit der Ausgangsgeometrie als Drahtgitter: die Halbschale geht oben auseinander, unten am Lager bewegt sie sich nicht" width="440">
+  <figcaption>Flanschrohr, „Ein Stück“ bei 8 MPa: links im wahren Maßstab, rechts 130-fach überhöht mit Ausgangsgeometrie</figcaption>
 </figure>
 
 - Mechanical zeigt die Verformung meist überhöht, damit man sie sieht. Die Form stimmt dann, die Größe täuscht.
@@ -98,7 +99,7 @@ Wenn die Summe der Lagerkräfte nicht zu den Lasten passt, dann fehlt eine Last,
 
 !!! tip "Am Flanschrohr"
     - Der Innendruck ist im Gleichgewicht. Die Lagerkraft am Lager „y = 0“ muss deshalb nahezu null sein. Wenn nicht, dann hält das Lager mehr fest als gedacht.
-    - Im wahren Maßstab ist der Spalt in der Fuge kaum zu sehen, überhöht schon. Erst überhöht prüfen, wo die Fuge aufgeht, dann die Größe im Contact Tool ablesen.
+    - Im wahren Maßstab ist der Spalt in der Fuge kaum zu sehen, überhöht schon. Erst überhöht prüfen, wo die Fuge aufgeht, dann die Größe mit `Probe` an den Eckpunkten ablesen.
 
 ## Bewertung: Spannung gegen Streckgrenze
 
