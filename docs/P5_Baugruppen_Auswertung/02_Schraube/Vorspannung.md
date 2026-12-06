@@ -69,14 +69,16 @@ So spannt Mechanical vor: Es schneidet den Schaft in der Mitte durch und schiebt
 </figure>
 <!-- vorspannung-schnitt:ende -->
 
-Für jeden Lastschritt legen Sie fest, was festgehalten wird:
+Für jeden Lastschritt legen Sie fest, was Mechanical im Schnitt festhält:
 
-- `Load`: Die Kraft bleibt, die Verkürzung darf sich ändern.
-- `Lock`: Die Verkürzung bleibt, die Kraft darf sich ändern.
+| | festgehalten | stellt sich ein | in der Werkstatt |
+|---|---|---|---|
+| `Load` | die Kraft | die Verkürzung | anziehen, bis der Drehmomentschlüssel klickt |
+| `Lock` | die Verkürzung | die Kraft | Die Mutter bleibt stehen, der Druck kommt dazu |
 
 <!-- loadlock-schalter:start -->
 <figure style="text-align:center;margin:1em auto">
-<svg viewBox="0 0 780 330" width="780" style="max-width:100%;height:auto" role="img" aria-label="Drei Bilder nebeneinander. Schritt 1 mit Load: Die Schafthälften werden ineinander geschoben, bis 29 600 N erreicht sind, die Fuge ist zu. Schritt 2 mit Lock: Die Verkürzung ist festgehalten, die Schraubenkraft steigt auf 45 046 N, der Spalt ist 0,47 mm. Schritt 2 mit Load: Die Kraft bleibt bei 29 600 N, die Schraube wird länger, der Spalt ist 1,4 mm.">
+<svg viewBox="0 0 780 330" width="780" style="max-width:100%;height:auto" role="img" aria-label="Drei Bilder nebeneinander. Schritt 1 mit Load: Die Schafthälften werden ineinander geschoben, bis 29 600 N erreicht sind, die Fuge ist zu. Schritt 2 mit Lock: Die Verkürzung ist festgehalten, die Schraubenkraft steigt, die Fuge geht wenig auf. Schritt 2 mit Load: Die Kraft bleibt bei 29 600 N, die Schraube wird länger, die Fuge geht weit auf.">
 <defs>
 <marker id="p5ll-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker>
 <marker id="p5ll-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker>
@@ -84,12 +86,57 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
 <line x1="260" y1="14" x2="260" y2="320" stroke="#E2E8EC" stroke-width="1.5"/>
 <line x1="520" y1="14" x2="520" y2="320" stroke="#E2E8EC" stroke-width="1.5"/>
 <rect x="40" y="124.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="40" y="160.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="106" y="110.0" width="48" height="14" rx="2" fill="#004699"/><rect x="106" y="196.0" width="48" height="14" rx="2" fill="#004699"/><rect x="123" y="124.0" width="14" height="34.5" fill="#004699"/><rect x="123" y="161.5" width="14" height="34.5" fill="#004699"/><line x1="154" y1="130" x2="154" y2="154" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c)"/><line x1="154" y1="190" x2="154" y2="166" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-c)"/><text x="130" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 1: Load</text><text x="130" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Schraube kürzen, bis die Kraft stimmt</text><text x="130" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#004699">29 600 N</text><text x="130" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Fuge zu, noch kein Druck</text>
-<rect x="300" y="121.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="300" y="163.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="366" y="107.0" width="48" height="14" rx="2" fill="#004699"/><rect x="366" y="199.0" width="48" height="14" rx="2" fill="#004699"/><rect x="383" y="121.0" width="14" height="78.0" fill="#004699"/><rect x="375" y="154" width="30" height="12" rx="2" fill="#022541"/><text x="390" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Lock</text><text x="390" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Verkürzung bleibt</text><text x="390" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#004699">45 046 N</text><text x="390" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Spalt 0,47 mm</text><text x="390" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube hält dagegen</text>
-<rect x="560" y="115.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="560" y="169.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="626" y="101.0" width="48" height="14" rx="2" fill="#004699"/><rect x="626" y="205.0" width="48" height="14" rx="2" fill="#004699"/><rect x="643" y="115.0" width="14" height="40.0" fill="#004699"/><rect x="643" y="165.0" width="14" height="40.0" fill="#004699"/><line x1="674" y1="157" x2="674" y2="134" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><line x1="674" y1="163" x2="674" y2="186" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><text x="650" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Load</text><text x="650" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Kraft bleibt</text><text x="650" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#E53009">29 600 N</text><text x="650" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Spalt 1,4 mm</text><text x="650" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube gibt nach</text>
+<rect x="300" y="121.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="300" y="163.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="366" y="107.0" width="48" height="14" rx="2" fill="#004699"/><rect x="366" y="199.0" width="48" height="14" rx="2" fill="#004699"/><rect x="383" y="121.0" width="14" height="78.0" fill="#004699"/><rect x="375" y="154" width="30" height="12" rx="2" fill="#022541"/><text x="390" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Lock</text><text x="390" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Verkürzung bleibt</text><text x="390" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#004699">Kraft steigt</text><text x="390" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Fuge geht wenig auf</text><text x="390" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube hält dagegen</text>
+<rect x="560" y="115.0" width="180" height="36" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/><rect x="560" y="169.0" width="180" height="36" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/><rect x="626" y="101.0" width="48" height="14" rx="2" fill="#004699"/><rect x="626" y="205.0" width="48" height="14" rx="2" fill="#004699"/><rect x="643" y="115.0" width="14" height="40.0" fill="#004699"/><rect x="643" y="165.0" width="14" height="40.0" fill="#004699"/><line x1="674" y1="157" x2="674" y2="134" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><line x1="674" y1="163" x2="674" y2="186" stroke="#E53009" stroke-width="3" marker-end="url(#p5ll-r)"/><text x="650" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#022541">Schritt 2 mit Load</text><text x="650" y="58" text-anchor="middle" font-size="16" fill="#2E3639">Kraft bleibt</text><text x="650" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#E53009">Kraft bleibt</text><text x="650" y="292" text-anchor="middle" font-size="16" fill="#2E3639">Fuge geht weit auf</text><text x="650" y="313" text-anchor="middle" font-size="16" fill="#2E3639">Die Schraube gibt nach</text>
 </g></svg>
 <figcaption>Schritt 2 jeweils mit 4 MPa Innendruck. Prinzipbild, der Spalt ist stark überhöht.</figcaption>
 </figure>
 <!-- loadlock-schalter:ende -->
+
+**Warum in Schritt 2 `Lock`?**
+
+<!-- loadlock-feder:start -->
+<figure style="text-align:center;">
+<svg viewBox="0 0 860 400" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links Load wie ein Gewicht: Geht die Fuge auf, bleibt die Kraft gleich. Rechts Lock wie eine gespannte Feder: Geht die Fuge auf, wird die Feder weiter gedehnt und die Kraft steigt.">
+<defs><marker id="p5lf-pE53009" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker><marker id="p5lf-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5lf-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="16" fill="#2E3639">
+<line x1="430" y1="20" x2="430" y2="380" stroke="#E2E8EC" stroke-width="1.5"/>
+<text x="215.0" y="44.0" text-anchor="middle" font-size="20" font-weight="700" fill="#022541">Load: wie ein Gewicht</text>
+<text x="215.0" y="68.0" text-anchor="middle" font-size="16" fill="#2E3639">Die Kraft ist vorgegeben</text>
+<text x="24.0" y="108.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">angezogen</text>
+<rect x="85" y="146" width="150" height="24" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="85" y="170" width="150" height="24" fill="#DDE3E7" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="135,146 185,146 175,112 145,112" fill="#022541"/>
+<rect x="153" y="104" width="14" height="8" rx="2" fill="#022541"/>
+<text x="285.0" y="176.0" text-anchor="start" font-size="20" font-weight="700" fill="#022541">Kraft</text>
+<text x="24.0" y="220.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">Fuge will aufgehen</text>
+<rect x="85" y="274" width="150" height="24" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="85" y="320" width="150" height="24" fill="#DDE3E7" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="135,274 185,274 175,240 145,240" fill="#022541"/>
+<rect x="153" y="232" width="14" height="8" rx="2" fill="#022541"/>
+<text x="285.0" y="315.0" text-anchor="start" font-size="20" font-weight="700" fill="#E53009">Kraft bleibt</text>
+<text x="645.0" y="44.0" text-anchor="middle" font-size="20" font-weight="700" fill="#022541">Lock: wie eine gespannte Feder</text>
+<text x="645.0" y="68.0" text-anchor="middle" font-size="16" fill="#2E3639">Die Länge ist vorgegeben</text>
+<text x="454.0" y="108.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">angezogen</text>
+<rect x="515" y="146" width="150" height="24" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="515" y="170" width="150" height="24" fill="#DDE3E7" stroke="#2E3639" stroke-width="1.5"/>
+<path d="M505,140 L693,140 M505,200 L693,200" stroke="#022541" stroke-width="3" fill="none"/>
+<polyline points="681.0,140.0 672.0,143.8 690.0,151.2 672.0,158.8 690.0,166.2 672.0,173.8 690.0,181.2 672.0,188.8 690.0,196.2 681.0,200.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="715.0" y="176.0" text-anchor="start" font-size="20" font-weight="700" fill="#022541">Kraft</text>
+<text x="454.0" y="220.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">Fuge will aufgehen</text>
+<rect x="515" y="274" width="150" height="24" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="515" y="320" width="150" height="24" fill="#DDE3E7" stroke="#2E3639" stroke-width="1.5"/>
+<path d="M505,268 L693,268 M505,350 L693,350" stroke="#022541" stroke-width="3" fill="none"/>
+<polyline points="681.0,268.0 672.0,273.1 690.0,283.4 672.0,293.6 690.0,303.9 672.0,314.1 690.0,324.4 672.0,334.6 690.0,344.9 681.0,350.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="715.0" y="315.0" text-anchor="start" font-size="20" font-weight="700" fill="#009EE3">Kraft steigt</text>
+</g>
+</svg>
+</figure>
+<!-- loadlock-feder:ende -->
+
+- Nach dem Anziehen steht die Mutter fest. Die Schraube ist dann eine gespannte Feder: Wenn die Fuge aufgehen will, dann wird die Feder weiter gedehnt und zieht stärker. Das bildet `Lock` ab.
+- Mit `Load` bliebe die Kraft bei 29 600 N, egal wie weit die Fuge aufgeht: wie ein Gewicht, das auf dem Flansch liegt. Die Steifigkeit der Schraube fehlt dann im Modell.
+- Dasselbe gilt, wenn man die Vorspannkraft als Kraft auf die Auflageflächen von Kopf und Mutter gibt statt mit `Bolt Pretension`.
 
 <div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Zwei Lastschritte anlegen">
 
@@ -138,11 +185,6 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
 
     Kontrolle nach dem Rechnen: Wenn die Vorspannung richtig aufgebracht ist, dann steht bei Zeit 1 an der Schraube die Vorspannkraft von 29 600 N.
 
-!!! info "Neu: Load und Lock"
-    - `Load` (Schritt 1): Sie geben die Kraft vor, Mechanical rechnet die Verkürzung aus (`Adjustment`). In der Werkstatt: anziehen, bis der Drehmomentschlüssel klickt.
-    - `Lock` (Schritt 2): Die Verkürzung bleibt, Mechanical rechnet die Kraft aus (`Working Load`). In der Werkstatt: Die Mutter bleibt stehen, der Druck kommt dazu.
-    - `Working Load` ist die ganze Kraft im Schaft, Vorspannung eingeschlossen. In Schritt 1 zeigt Mechanical dort 0, weil die Kraft vorgegeben und nicht berechnet ist.
-
 ### 3. Innendruck erst in Schritt 2
 
 <div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Last erst im zweiten Lastschritt aufbringen">
@@ -166,13 +208,25 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
 
 `Solve`. Wegen der Reibkontakte ist die Rechnung nichtlinear.
 
-!!! info "Erwartung vor dem Ablesen"
+Fünf Größen, die leicht durcheinandergehen:
+
+| Name | Was es ist | In Mechanical | Hier |
+|---|---|---|---|
+| Vorspannkraft | Kraft in der Schraube nach dem Anziehen | `Preload` | 29 600 N |
+| Verkürzung | so weit schiebt Mechanical die Hälften ineinander | `Adjustment` | 0,075 mm |
+| Betriebskraft | Kraft aus dem Innendruck je Schraube | Handrechnung | 18 400 N bei 4 MPa |
+| Schraubenkraft | ganze Kraft im Schaft, Vorspannung eingeschlossen | `Working Load` | lesen Sie ab |
+| Zusatzkraft | Schraubenkraft minus Vorspannkraft | | rechnen Sie aus |
+
+`Working Load` zeigt in Schritt 1 den Wert 0: Dort ist die Kraft vorgegeben und nicht berechnet.
+
+!!! info "Erwartung nach der Regel aus „Schrauben berechnen“"
+    Wenn die Fuge zu bleibt, dann kommt nur das Kraftverhältnis 0,17 der Betriebskraft in der Schraube an:
+
     | Größe | Erwartung |
     |---|---|
-    | Schraubenkraft nach Schritt 1 | 29 600 N (eingetragen). `Working Load` zeigt dort 0, `Adjustment` 0,075 mm |
-    | Betriebskraft je Schraube bei 4 MPa | 18 400 N |
-    | Schraubenkraft nach Schritt 2 | 29 600 N + 0,17 · 18 400 N = 32 700 N (Kraftverhältnis 0,17) |
-    | Spalt an der Rohrinnenseite | 0, wenn die Fuge zu bliebe („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
+    | Schraubenkraft bei 4 MPa | 29 600 N + 0,17 · 18 400 N = 32 700 N |
+    | Spalt an der Rohrinnenseite | 0 („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft auswerten">
 
@@ -187,6 +241,8 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
 
 <div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="4" data-answer="45046" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 2. Schritt 1 Load mit 29 600 N, Schritt 2 Lock, Druck 0, 0, 4 MPa, alle drei Kontakte Frictional mit 0,12.">
 </div>
+
+Erwartet waren 32 700 N. Woher der Unterschied kommt, zeigen der Spalt, der Test in Abschnitt 5 und die Kurve danach.
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
@@ -318,6 +374,9 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 </svg>
 </figure>
 <!-- schraubenkraft-diagramm:ende -->
+
+- **Die Regel stimmt am Anfang:** Bis etwa 1 MPa bleibt die Schraubenkraft fast bei der Vorspannkraft (29 690 N bei 1 MPa). Die Schraube bekommt wenig ab, wie in [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt).
+- **Danach gilt sie nicht mehr:** Die Fuge geht von der Rohrseite her auf, und die Schraube trägt immer mehr von der Betriebskraft.
 
 !!! tip "Erkenntnis: So sieht nichtlinear aus"
     - Wenn sich mit der Last ändert, wo die Fuge trägt, dann ändert sich die Steifigkeit, und die Kurve knickt: Die Fuge geht von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt immer steiler.
