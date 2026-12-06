@@ -402,7 +402,7 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 <!-- kraftfluss-linear:ende -->
 
 - Die verklebte Fuge trägt fast die ganze Kraft, auf Zug. Die Schraube bekommt 19 N und hätte nichts zu tun.
-- Eine echte Trennfuge kann keinen Zug übertragen: Die Flansche liegen nur aufeinander.
+- Zug könnte die Trennfuge nur übertragen, wenn sie wirklich verklebt wäre. Hier liegen die Flansche nur aufeinander.
 - Wenn die Schraube die Kraft tragen soll, dann braucht die Fuge eine Kontaktart, die abheben kann. Das rechnen Sie jetzt.
 
 </div>
