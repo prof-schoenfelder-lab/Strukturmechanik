@@ -142,6 +142,7 @@ Mit `Share Topology` steht unter `Connections` kein Kontakt. Im Archiv fehlen di
 **Einordnen: Ein Stück**
 
 - Die Flansche sind ein Stück: Die Fuge kann nicht aufgehen.
+- Die größte Vergleichsspannung liegt deshalb an der Rohrinnenwand: Solange die Fuge zu bleibt, trägt das Rohr den Druck wie ein Rohr aus einem Stück.
 - 66 MPa ist Ihr Vergleichswert für die folgenden Rechnungen.
 
 </div>
