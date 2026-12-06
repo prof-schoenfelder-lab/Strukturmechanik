@@ -6,7 +6,7 @@ sektion: Kontakte
 title: Nichtlinearer Kontakt
 order: 90
 kurz: "Die Trennfuge darf aufgehen: Jetzt trägt die Schraube"
-thumb: images/Flanschrohr_Viertel.png
+thumb: images/Kachel_Nichtlinear.excalidraw.png
 typ: uebung
 ---
 

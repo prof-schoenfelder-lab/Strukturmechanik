@@ -6,7 +6,7 @@ sektion: Gelenke
 title: Gelenk, Kurbelarm mit Pedal
 order: 160
 kurz: Zwei Bauteile, die sich gegeneinander drehen können
-thumb: images/Verbindungen.excalidraw.png
+thumb: images/Kachel_Gelenk.excalidraw.png
 typ: uebung
 ---
 

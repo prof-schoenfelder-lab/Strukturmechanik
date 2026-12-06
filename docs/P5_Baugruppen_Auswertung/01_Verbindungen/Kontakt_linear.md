@@ -6,7 +6,7 @@ sektion: Kontakte
 title: Linearer Kontakt
 order: 70
 kurz: "Share Topology aus: Mechanical legt Kontakte von selbst an, alle Bonded"
-thumb: images/Flanschrohr_Viertel.png
+thumb: images/Kachel_Linear.excalidraw.png
 typ: uebung
 ---
 

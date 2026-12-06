@@ -6,7 +6,7 @@ sektion: Schrauben
 title: Schraube als Balken
 order: 150
 kurz: Die Schraube durch einen Balken ersetzen und vergleichen
-thumb: images/Modellklassen.excalidraw.png
+thumb: images/Kachel_Balken.excalidraw.png
 typ: uebung
 ---
 

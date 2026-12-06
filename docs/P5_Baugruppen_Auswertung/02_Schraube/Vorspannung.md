@@ -6,7 +6,7 @@ sektion: Schrauben
 title: Schraube anbinden und vorspannen
 order: 140
 kurz: Schraube vorspannen, dann den Druck aufbringen
-thumb: images/Verspannungsschaubild.excalidraw.png
+thumb: images/Kachel_Vorspannung.excalidraw.png
 typ: uebung
 ---
 
