@@ -17,7 +17,17 @@ Bis Praktikum 4 waren alle Rechnungen linear. Mit der Trennfuge am Flanschrohr h
 
 Linear heißt: Die Steifigkeit des Modells bleibt gleich, egal wie groß die Last ist. Doppelte Last ergibt doppelte Verformung und doppelte Spannung, wie bei [„Ein Stück“](../01_Verbindungen/Flanschrohr_Share_Topology.md#was-heit-linear) geprüft.
 
-Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last.
+Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last. Im [Bild der Feder](../01_Verbindungen/Flanschrohr_Share_Topology.md#was-heit-linear): Die Feder wird unterwegs weicher oder steifer.
+
+Den Test „Last verdoppeln“ haben Sie am Flanschrohr viermal gemacht:
+
+| Rechnung | 4 MPa | 8 MPa | Ergebnis des Tests |
+|---|---|---|---|
+| Ein Stück | 66,2 MPa | 132,4 MPa | doppelt: linear |
+| Alles verklebt | 66,3 MPa | 132,6 MPa | doppelt: linear |
+| Fuge mit Reibung | 37 273 N | 74 547 N | doppelt, obwohl nichtlinear gerechnet: Die Fuge ist von Anfang an offen |
+| Schraube vorgespannt | 45 046 N | 79 326 N | nicht doppelt: Die Fuge geht unterwegs auf |
+
 
 <figure style="text-align:center;">
   <img src="../images/Nichtlinearitaeten.excalidraw.png" alt="Drei Kraft-Weg-Kurven neben der linearen Geraden: Kontakt wird steifer, sobald sich ein Spalt schließt; ein dünnes Blech wird steifer, sobald es sich spannt; ein Werkstoff wird weicher, sobald er fließt" width="900">

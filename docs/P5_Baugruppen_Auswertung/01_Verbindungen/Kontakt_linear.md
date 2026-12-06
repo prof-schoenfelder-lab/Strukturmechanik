@@ -86,8 +86,8 @@ Dieselben fünf Kontaktarten wie bei [Bauteile verbinden](Verbindungen.md#kontak
 <!-- kontaktarten-linear:ende -->
 
 !!! tip "Erkenntnis"
-    - Wenn eine Kontaktart das Abheben zulässt, dann kann von der Last abhängen, wo die Flächen noch aufeinanderliegen. Mechanical muss das erst herausfinden: Die Rechnung ist nichtlinear.
-    - Wenn die Fuge immer zu bleibt, also mit `Bonded` (Verbund) oder `No Separation` (kein Abheben), dann bleibt die Rechnung linear.
+    - Wenn die Fuge immer zu bleibt, also mit `Bonded` (Verbund) oder `No Separation` (kein Abheben), dann bleibt das Modell gleich steif: Die Rechnung bleibt linear.
+    - Wenn eine Kontaktart das Abheben zulässt, dann kann von der Last abhängen, wo die Flächen noch aufeinanderliegen. Damit kann sich die Steifigkeit ändern: Die Rechnung ist nichtlinear.
 
 Sie rechnen jetzt erst den linearen Fall mit `Bonded` (Verbund), dann den nichtlinearen mit `Frictional` (Reibung).
 
@@ -408,6 +408,7 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 | Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar |
 | **Alles verklebt** | **`Bonded` (Verbund)** | **linear** | **0** | **66,3 MPa** | **19 N** |
 
+- Der Test „Last verdoppeln“: Bei Zeit 2 (8 MPa) stehen 132,6 MPa, wieder das Doppelte. Verklebt bleibt die Rechnung linear.
 - Mit Kontakten lässt sich jede Fuge einzeln ändern. Das nutzen Sie jetzt.
 
 </div>

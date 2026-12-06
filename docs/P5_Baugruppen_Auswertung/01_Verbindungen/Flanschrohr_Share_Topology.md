@@ -207,55 +207,56 @@ Verformung ansehen: im wahren Maßstab und überhöht, Klickwege unter [Ergebnis
 
 <!-- linear-last:start -->
 <figure style="text-align:center;">
-<svg viewBox="0 0 860 400" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links: Druck 4 MPa ergibt 66,2 MPa, Druck 8 MPa ergibt 132,4 MPa, beides mal 2. Rechts: Spannung über dem Druck als Gerade durch den Ursprung. Ein gerechneter Punkt legt die Gerade fest. Bei 250 MPa liegt die Streckgrenze, darüber gilt die Gerade nicht mehr. Sie endet auch, wenn die Verformung groß wird oder ein Kontakt aufgeht.">
-<defs><marker id="p5ll-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ll-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
-<g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
-<text x="95" y="40" text-anchor="middle" font-weight="700" fill="#022541">Innendruck</text>
-<text x="305" y="40" text-anchor="middle" font-weight="700" fill="#022541">größte Vergleichsspannung</text>
-<rect x="30" y="60" width="130" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="95" y="82" text-anchor="middle" font-size="14" fill="#7A858B">Last</text><text x="95" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">4 MPa</text>
-<rect x="230" y="60" width="150" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="305" y="82" text-anchor="middle" font-size="14" fill="#7A858B">Ergebnis</text><text x="305" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
-<path d="M168,93 H218" fill="none" stroke="#7A858B" stroke-width="2" marker-end="url(#p5ll-p7A858B)"/>
-<rect x="30" y="230" width="130" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="95" y="252" text-anchor="middle" font-size="14" fill="#7A858B">Last</text><text x="95" y="282" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">8 MPa</text>
-<rect x="230" y="230" width="150" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="305" y="252" text-anchor="middle" font-size="14" fill="#7A858B">Ergebnis</text><text x="305" y="282" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">132,4 MPa</text>
-<path d="M168,263 H218" fill="none" stroke="#7A858B" stroke-width="2" marker-end="url(#p5ll-p7A858B)"/>
-<path d="M95,134 V222" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-p009EE3)"/><text x="107" y="187" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">× 2</text>
-<path d="M305,134 V222" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-p009EE3)"/><text x="317" y="187" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">× 2</text>
-<text x="205" y="336" text-anchor="middle" font-size="16" fill="#2E3639">Gilt für jedes Ergebnis an jeder Stelle,</text>
-<text x="205" y="356" text-anchor="middle" font-size="16" fill="#2E3639">auch für die Verformung.</text>
-<rect x="470" y="30" width="360.0" height="77.8" fill="#E53009" opacity="0.08"/>
-<text x="470.0" y="344.0" text-anchor="middle">0</text>
-<text x="542.0" y="344.0" text-anchor="middle">4</text>
-<text x="614.0" y="344.0" text-anchor="middle">8</text>
-<text x="686.0" y="344.0" text-anchor="middle">12</text>
-<text x="758.0" y="344.0" text-anchor="middle">16</text>
-<text x="830.0" y="344.0" text-anchor="middle">20</text>
-<line x1="470" y1="324.0" x2="830.0" y2="324.0" stroke="#E2E8EC"/>
-<text x="462" y="329.0" text-anchor="end">0</text>
-<line x1="470" y1="237.5" x2="830.0" y2="237.5" stroke="#E2E8EC"/>
-<text x="462" y="242.5" text-anchor="end">100</text>
-<line x1="470" y1="151.1" x2="830.0" y2="151.1" stroke="#E2E8EC"/>
-<text x="462" y="156.1" text-anchor="end">200</text>
-<line x1="470" y1="64.6" x2="830.0" y2="64.6" stroke="#E2E8EC"/>
-<text x="462" y="69.6" text-anchor="end">300</text>
-<path d="M470,30 V324.0 H830.0" fill="none" stroke="#2E3639" stroke-width="1.5"/>
-<text x="650.0" y="368.0" text-anchor="middle" font-weight="600" fill="#022541">Innendruck in MPa</text>
-<text x="422" y="177.0" text-anchor="middle" font-weight="600" fill="#022541" transform="rotate(-90 422 177.0)">größte Vergleichsspannung in MPa</text>
-<line x1="470" y1="107.8" x2="830.0" y2="107.8" stroke="#E53009" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="480" y="99.8" font-weight="700" fill="#E53009">Streckgrenze 250 MPa</text>
-<line x1="470.0" y1="324.0" x2="741.9" y2="107.8" stroke="#009EE3" stroke-width="3"/>
-<line x1="741.9" y1="107.8" x2="839.8" y2="30.0" stroke="#009EE3" stroke-width="3" stroke-dasharray="3 6"/>
-<circle cx="542.0" cy="266.8" r="7" fill="#009EE3"/>
-<circle cx="614.0" cy="209.5" r="6" fill="#fff" stroke="#009EE3" stroke-width="3"/>
-<g fill="#7A858B" font-size="15" font-style="italic">
-<text x="556.0" y="282.8">gerechnet: 4 MPa</text>
-<text x="628.0" y="223.5">8 MPa liegt auf der Geraden</text>
-<text x="727.9" y="61.8" text-anchor="end" fill="#E53009">Der Stahl fließt:</text>
-<text x="727.9" y="79.8" text-anchor="end" fill="#E53009">Die Gerade gilt nicht mehr</text>
-<text x="824.0" y="270.4" text-anchor="end">Sie endet auch, wenn die</text>
-<text x="824.0" y="288.4" text-anchor="end">Verformung groß wird</text>
-<text x="824.0" y="306.4" text-anchor="end">oder ein Kontakt aufgeht</text>
-</g>
-<text x="470" y="392" font-size="12" fill="#7A858B">Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026 · P5_Linear_Grafik.py</text>
+<svg viewBox="0 0 860 380" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links: Druck 4 MPa ergibt 66,2 MPa, Druck 8 MPa ergibt 132,4 MPa, beides mal 2. Rechts: Spannung über dem Druck als Gerade durch den Ursprung, mit den Punkten bei 4 und 8 MPa.">
+<defs><marker id="p5ll-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ll-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="16" fill="#2E3639">
+<text x="95.0" y="40.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Innendruck</text>
+<text x="305.0" y="40.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">größte Vergleichsspannung</text>
+<rect x="30" y="60" width="130" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="95.0" y="82.0" text-anchor="middle" font-size="14" fill="#7A858B">Last</text>
+<text x="95.0" y="112.0" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">4 MPa</text>
+<rect x="230" y="60" width="150" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="305.0" y="82.0" text-anchor="middle" font-size="14" fill="#7A858B">Ergebnis</text>
+<text x="305.0" y="112.0" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
+<path d="M168.0,93.0 L216.0,93.0" fill="none" stroke="#7A858B" stroke-width="2" marker-end="url(#p5ll-p7A858B)"/>
+<rect x="30" y="230" width="130" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="95.0" y="252.0" text-anchor="middle" font-size="14" fill="#7A858B">Last</text>
+<text x="95.0" y="282.0" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">8 MPa</text>
+<rect x="230" y="230" width="150" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="305.0" y="252.0" text-anchor="middle" font-size="14" fill="#7A858B">Ergebnis</text>
+<text x="305.0" y="282.0" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">132,4 MPa</text>
+<path d="M168.0,263.0 L216.0,263.0" fill="none" stroke="#7A858B" stroke-width="2" marker-end="url(#p5ll-p7A858B)"/>
+<path d="M95.0,134.0 L95.0,224.0" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-p009EE3)"/>
+<text x="107.0" y="186.0" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">× 2</text>
+<path d="M305.0,134.0 L305.0,224.0" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ll-p009EE3)"/>
+<text x="317.0" y="186.0" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">× 2</text>
+<text x="480.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">0</text>
+<text x="550.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">2</text>
+<text x="620.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">4</text>
+<text x="690.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">6</text>
+<text x="760.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">8</text>
+<text x="830.0" y="324.0" text-anchor="middle" font-size="15" fill="#2E3639">10</text>
+<line x1="480" y1="304.0" x2="830.0" y2="304.0" stroke="#E2E8EC"/>
+<text x="472.0" y="309.0" text-anchor="end" font-size="15" fill="#2E3639">0</text>
+<line x1="480" y1="235.5" x2="830.0" y2="235.5" stroke="#E2E8EC"/>
+<text x="472.0" y="240.5" text-anchor="end" font-size="15" fill="#2E3639">50</text>
+<line x1="480" y1="167.0" x2="830.0" y2="167.0" stroke="#E2E8EC"/>
+<text x="472.0" y="172.0" text-anchor="end" font-size="15" fill="#2E3639">100</text>
+<line x1="480" y1="98.5" x2="830.0" y2="98.5" stroke="#E2E8EC"/>
+<text x="472.0" y="103.5" text-anchor="end" font-size="15" fill="#2E3639">150</text>
+<line x1="480" y1="30.0" x2="830.0" y2="30.0" stroke="#E2E8EC"/>
+<text x="472.0" y="35.0" text-anchor="end" font-size="15" fill="#2E3639">200</text>
+<path d="M480,30 V304.0 H830.0" fill="none" stroke="#2E3639" stroke-width="1.5"/>
+<text x="655.0" y="348.0" text-anchor="middle" font-size="15" font-weight="700" fill="#022541">Innendruck in MPa</text>
+<text x="430" y="167.0" text-anchor="middle" font-size="15" font-weight="700" fill="#022541" transform="rotate(-90 430 167.0)">größte Vergleichsspannung in MPa</text>
+<line x1="480.0" y1="304.0" x2="830.0" y2="77.3" stroke="#009EE3" stroke-width="3"/>
+<circle cx="620.0" cy="213.3" r="7" fill="#009EE3"/>
+<text x="632.0" y="233.3" text-anchor="start" font-size="16" font-weight="700" fill="#022541">66,2</text>
+<circle cx="760.0" cy="122.6" r="7" fill="#009EE3"/>
+<text x="772.0" y="142.6" text-anchor="start" font-size="16" font-weight="700" fill="#022541">132,4</text>
+<text x="494.0" y="46.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">eine Gerade</text>
+<text x="494.0" y="65.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">durch den Ursprung</text>
+<text x="480.0" y="372.0" text-anchor="start" font-size="12" fill="#7A858B">Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026 · P5_Linear_Grafik.py</text>
 </g>
 </svg>
 </figure>
@@ -264,48 +265,148 @@ Verformung ansehen: im wahren Maßstab und überhöht, Klickwege unter [Ergebnis
 !!! tip "Erkenntnis: Das heißt linear"
     - Wenn eine Rechnung linear ist, dann verdoppelt sich mit der Last jedes Ergebnis an jeder Stelle.
     - Wenn eine Rechnung linear ist, dann genügt ein Lastschritt: Jede andere Last liegt auf der Geraden durch den Ursprung.
-    - Die lineare Rechnung nimmt an, dass diese Gerade immer weiter gilt. Das stimmt nur in Grenzen:
-        - Wenn die Spannung die Streckgrenze erreicht (`Structural Steel`: 250 MPa), dann fließt der Stahl.
-        - Wenn die Verformung groß wird gegenüber den Abmessungen des Bauteils, dann ändern sich Form und Hebelarme.
-        - Wenn ein Kontakt aufgehen kann, dann ändert sich, wo die Bauteile tragen. Das ist der nächste Schritt.
-    - Wenn eine dieser Grenzen erreicht ist, dann rechnet die lineare Rechnung trotzdem auf der Geraden weiter, und das Ergebnis stimmt nicht mehr. Mehr dazu: [Nichtlinearitäten](../04_Ausblick/Nichtlinearitaeten.md).
+
+**Warum ist das so? Das Bild der Feder**
+
+Ein lineares Modell verhält sich wie eine Feder, die immer gleich steif ist:
+
+<!-- linear-feder:start -->
+<figure style="text-align:center;">
+<svg viewBox="0 0 860 250" width="860" style="max-width:100%;height:auto" role="img" aria-label="Dieselbe Feder zweimal: Die Kraft F dehnt sie um den Weg u, die doppelte Kraft um den doppelten Weg.">
+<defs><marker id="p5lf-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5lf-pE53009" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="16" fill="#2E3639">
+<line x1="70" y1="40" x2="70" y2="100" stroke="#2E3639" stroke-width="3"/>
+<line x1="70" y1="40" x2="60" y2="50" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="52" x2="60" y2="62" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="64" x2="60" y2="74" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="76" x2="60" y2="86" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="88" x2="60" y2="98" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="70.0,70.0 82.0,70.0 94.6,57.0 119.7,83.0 144.8,57.0 169.9,83.0 195.0,57.0 220.1,83.0 245.2,57.0 270.3,83.0 295.4,57.0 308.0,70.0 320.0,70.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="320.0" y="52" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M350.0,70.0 L420.0,70.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5lf-pE53009)"/>
+<text x="385.0" y="58.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">F</text>
+<line x1="240" y1="44" x2="240" y2="114" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M243.0,108.0 L317.0,108.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5lf-p009EE3)" marker-start="url(#p5lf-p009EE3)"/>
+<text x="280.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">u</text>
+<line x1="70" y1="150" x2="70" y2="210" stroke="#2E3639" stroke-width="3"/>
+<line x1="70" y1="150" x2="60" y2="160" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="162" x2="60" y2="172" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="174" x2="60" y2="184" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="186" x2="60" y2="196" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="70" y1="198" x2="60" y2="208" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="70.0,180.0 82.0,180.0 99.0,167.0 133.0,193.0 167.0,167.0 201.0,193.0 235.0,167.0 269.0,193.0 303.0,167.0 337.0,193.0 371.0,167.0 388.0,180.0 400.0,180.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="400.0" y="162" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M430.0,180.0 L570.0,180.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5lf-pE53009)"/>
+<text x="500.0" y="168.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">2 F</text>
+<line x1="240" y1="154" x2="240" y2="224" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M243.0,218.0 L397.0,218.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5lf-p009EE3)" marker-start="url(#p5lf-p009EE3)"/>
+<text x="320.0" y="240.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">2 u</text>
+<text x="600.0" y="96.0" text-anchor="start" font-size="20" font-weight="700" fill="#022541">Dieselbe Feder:</text>
+<text x="600.0" y="124.0" text-anchor="start" font-size="20" fill="#2E3639">doppelte Kraft,</text>
+<text x="600.0" y="150.0" text-anchor="start" font-size="20" fill="#2E3639">doppelter Weg</text>
+<text x="600.0" y="196.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">Die Steifigkeit bleibt gleich,</text>
+<text x="600.0" y="216.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">egal wie stark man zieht.</text>
+</g>
+</svg>
+</figure>
+<!-- linear-feder:ende -->
+
+$$
+F = k \cdot u
+$$
+
+- $F$: Kraft an der Feder in N
+- $k$: Steifigkeit der Feder in N/mm
+- $u$: Weg, um den sich die Feder dehnt, in mm
+
+Am Bauteil ist die Kraft die Last und der Weg die Verformung. Die Steifigkeit kommt aus Geometrie, Werkstoff und Lagerung.
+
+!!! tip "Erkenntnis: Linear heißt, das Modell bleibt gleich steif"
+    - Wenn die Steifigkeit bei jeder Last dieselbe ist, dann ist die Rechnung linear.
+    - Wenn sich mit der Last etwas am Modell ändert, zum Beispiel weil eine Fuge aufgeht, dann ändert sich die Steifigkeit: Die Rechnung ist nichtlinear, und die Gerade gilt nicht mehr.
+    - Das probieren Sie in den nächsten Schritten aus, immer mit demselben Test: Last verdoppeln.
+
+**Und wenn das Bauteil steifer ist?**
+
+Dieselbe Feder beantwortet auch, was ein steiferer Werkstoff ändert. Es kommt darauf an, was vorgegeben ist:
 
 <!-- linear-steifigkeit:start -->
 <figure style="text-align:center;">
-<svg viewBox="0 0 860 440" width="860" style="max-width:100%;height:auto" role="img" aria-label="Doppelter E-Modul bei gleicher Last: Die Verformung halbiert sich von 0,0329 auf 0,0164 mm, die Spannung bleibt bei 66,2 MPa. Das gilt, wenn die Last ein Druck oder eine Kraft ist. Ist die Last eine vorgegebene Verschiebung, dann bleibt die Verformung gleich und die Spannung verdoppelt sich.">
-<defs><marker id="p5ls-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ls-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5ls-p022541" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#022541"/></marker></defs>
-<g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
-<text x="40" y="26" font-size="17" font-weight="700" fill="#022541">Last ist ein Druck oder eine Kraft (hier: Innendruck 4 MPa)</text>
-<text x="150" y="56" text-anchor="middle" font-weight="700" fill="#022541">E-Modul</text>
-<text x="430" y="56" text-anchor="middle" font-weight="700" fill="#022541">größte Gesamtverformung</text>
-<text x="710" y="56" text-anchor="middle" font-weight="700" fill="#022541">größte Vergleichsspannung</text>
-<rect x="40" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="90" text-anchor="middle" font-size="14" fill="#7A858B">Stahl</text><text x="150" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">200 000 MPa</text>
-<rect x="320" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="90" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0329 mm</text>
-<rect x="600" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="90" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
-<rect x="40" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="234" text-anchor="middle" font-size="14" fill="#7A858B">doppelt so steif</text><text x="150" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">400 000 MPa</text>
-<rect x="320" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="234" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0164 mm</text>
-<rect x="600" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="234" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
-<path d="M150,142 V204" fill="none" stroke="#022541" stroke-width="3" marker-end="url(#p5ls-p022541)"/><text x="162" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#022541">× 2</text>
-<path d="M430,142 V204" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ls-p009EE3)"/><text x="442" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">÷ 2</text>
-<path d="M710,142 V204" fill="none" stroke="#7A858B" stroke-width="3" marker-end="url(#p5ls-p7A858B)"/><text x="722" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#7A858B">bleibt gleich</text>
-<line x1="40" y1="306" x2="820" y2="306" stroke="#E2E8EC"/>
-<text x="40" y="336" font-size="17" font-weight="700" fill="#E53009">Achtung: Ist die Last eine vorgegebene Verschiebung, dann ist es umgekehrt</text>
-<rect x="40" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
-<text x="150" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#022541">× 2</text>
-<rect x="320" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
-<text x="430" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#7A858B">bleibt gleich</text>
-<rect x="600" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
-<text x="710" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#E53009">× 2</text>
-<text x="40" y="432" font-size="12" fill="#7A858B">Zeile „Stahl“: Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026. Zweite Zeile und die Faktoren bei vorgegebener Verschiebung umgerechnet · P5_Linear_Grafik.py</text>
+<svg viewBox="0 0 860 330" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links ist die Kraft vorgegeben: Die doppelt so steife Feder dehnt sich nur halb so weit, die Kraft bleibt gleich. Rechts ist der Weg vorgegeben: Der Weg bleibt gleich, die doppelt so steife Feder braucht die doppelte Kraft.">
+<defs><marker id="p5ls-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ls-pE53009" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="16" fill="#2E3639">
+<rect x="20" y="8" width="400" height="314" rx="8" fill="none" stroke="#E2E8EC"/>
+<text x="220.0" y="36.0" text-anchor="middle" font-size="20" font-weight="700" fill="#022541">Kraft vorgegeben</text>
+<text x="220.0" y="58.0" text-anchor="middle" font-size="15" fill="#7A858B">Last ist eine Kraft oder ein Druck</text>
+<line x1="50" y1="82" x2="50" y2="142" stroke="#2E3639" stroke-width="3"/>
+<line x1="50" y1="82" x2="40" y2="92" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="94" x2="40" y2="104" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="106" x2="40" y2="116" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="118" x2="40" y2="128" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="130" x2="40" y2="140" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="50.0,112.0 62.0,112.0 71.2,99.0 89.7,125.0 108.1,99.0 126.6,125.0 145.0,99.0 163.4,125.0 181.9,99.0 200.3,125.0 218.8,99.0 228.0,112.0 240.0,112.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="240.0" y="94" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M270.0,112.0 L340.0,112.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5ls-pE53009)"/>
+<text x="305.0" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">F</text>
+<line x1="160" y1="86" x2="160" y2="156" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M163.0,150.0 L237.0,150.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5ls-p009EE3)" marker-start="url(#p5ls-p009EE3)"/>
+<text x="200.0" y="172.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">u</text>
+<text x="54.0" y="76.0" text-anchor="start" font-size="14" font-style="italic" fill="#7A858B">Feder</text>
+<line x1="50" y1="184" x2="50" y2="244" stroke="#2E3639" stroke-width="3"/>
+<line x1="50" y1="184" x2="40" y2="194" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="196" x2="40" y2="206" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="208" x2="40" y2="218" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="220" x2="40" y2="230" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="50" y1="232" x2="40" y2="242" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="50.0,214.0 62.0,214.0 69.0,201.0 83.0,227.0 97.0,201.0 111.0,227.0 125.0,201.0 139.0,227.0 153.0,201.0 167.0,227.0 181.0,201.0 188.0,214.0 200.0,214.0" fill="none" stroke="#022541" stroke-width="5" stroke-linejoin="round"/>
+<rect x="200.0" y="196" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M230.0,214.0 L300.0,214.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5ls-pE53009)"/>
+<text x="265.0" y="202.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">F</text>
+<line x1="160" y1="188" x2="160" y2="258" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M163.0,252.0 L197.0,252.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5ls-p009EE3)" marker-start="url(#p5ls-p009EE3)"/>
+<text x="180.0" y="274.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">u / 2</text>
+<text x="54.0" y="178.0" text-anchor="start" font-size="14" font-style="italic" fill="#7A858B">doppelt so steif</text>
+<text x="220.0" y="304.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Weg halb so groß, Kraft gleich</text>
+<rect x="450" y="8" width="400" height="314" rx="8" fill="none" stroke="#E2E8EC"/>
+<text x="650.0" y="36.0" text-anchor="middle" font-size="20" font-weight="700" fill="#022541">Weg vorgegeben</text>
+<text x="650.0" y="58.0" text-anchor="middle" font-size="15" fill="#7A858B">Last ist eine Verschiebung</text>
+<line x1="480" y1="82" x2="480" y2="142" stroke="#2E3639" stroke-width="3"/>
+<line x1="480" y1="82" x2="470" y2="92" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="94" x2="470" y2="104" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="106" x2="470" y2="116" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="118" x2="470" y2="128" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="130" x2="470" y2="140" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="480.0,112.0 492.0,112.0 501.2,99.0 519.7,125.0 538.1,99.0 556.6,125.0 575.0,99.0 593.4,125.0 611.9,99.0 630.3,125.0 648.8,99.0 658.0,112.0 670.0,112.0" fill="none" stroke="#022541" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="670.0" y="94" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M700.0,112.0 L760.0,112.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5ls-pE53009)"/>
+<text x="730.0" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">F</text>
+<line x1="590" y1="86" x2="590" y2="156" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M593.0,150.0 L667.0,150.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5ls-p009EE3)" marker-start="url(#p5ls-p009EE3)"/>
+<text x="630.0" y="172.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">u</text>
+<text x="484.0" y="76.0" text-anchor="start" font-size="14" font-style="italic" fill="#7A858B">Feder</text>
+<line x1="480" y1="184" x2="480" y2="244" stroke="#2E3639" stroke-width="3"/>
+<line x1="480" y1="184" x2="470" y2="194" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="196" x2="470" y2="206" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="208" x2="470" y2="218" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="220" x2="470" y2="230" stroke="#2E3639" stroke-width="1.2"/>
+<line x1="480" y1="232" x2="470" y2="242" stroke="#2E3639" stroke-width="1.2"/>
+<polyline points="480.0,214.0 492.0,214.0 501.2,201.0 519.7,227.0 538.1,201.0 556.6,227.0 575.0,201.0 593.4,227.0 611.9,201.0 630.3,227.0 648.8,201.0 658.0,214.0 670.0,214.0" fill="none" stroke="#022541" stroke-width="5" stroke-linejoin="round"/>
+<rect x="670.0" y="196" width="26" height="36" rx="3" fill="#F2F6F9" stroke="#022541" stroke-width="1.5"/>
+<path d="M700.0,214.0 L820.0,214.0" fill="none" stroke="#E53009" stroke-width="3.5" marker-end="url(#p5ls-pE53009)"/>
+<text x="760.0" y="202.0" text-anchor="middle" font-size="20" font-weight="700" fill="#E53009">2 F</text>
+<line x1="590" y1="188" x2="590" y2="258" stroke="#7A858B" stroke-dasharray="4 4"/>
+<path d="M593.0,252.0 L667.0,252.0" fill="none" stroke="#009EE3" stroke-width="2.5" marker-end="url(#p5ls-p009EE3)" marker-start="url(#p5ls-p009EE3)"/>
+<text x="630.0" y="274.0" text-anchor="middle" font-size="20" font-weight="700" fill="#009EE3">u</text>
+<text x="484.0" y="178.0" text-anchor="start" font-size="14" font-style="italic" fill="#7A858B">doppelt so steif</text>
+<text x="650.0" y="304.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Weg gleich, Kraft doppelt so groß</text>
 </g>
 </svg>
 </figure>
 <!-- linear-steifigkeit:ende -->
 
-!!! tip "Erkenntnis: Auch die Steifigkeit wirkt linear"
-    - Wenn die Last eine Kraft oder ein Druck ist und der E-Modul doppelt so groß, dann ist die Verformung halb so groß.
-    - Wenn die Last eine Kraft oder ein Druck ist und alle Bauteile denselben Werkstoff haben, dann ändert der E-Modul die Spannung nicht.
-    - Wenn die Last eine vorgegebene Verschiebung ist (`Displacement`), dann ist es umgekehrt: Die Verformung bleibt, und die Spannung verdoppelt sich mit dem E-Modul.
+!!! tip "Erkenntnis: Was ein steiferes Bauteil ändert"
+    - Wenn die Last eine Kraft oder ein Druck ist und der E-Modul doppelt so groß, dann ist die Verformung halb so groß. Die Spannung bleibt gleich, solange alle Bauteile denselben Werkstoff haben.
+    - Wenn die Last eine vorgegebene Verschiebung ist (`Displacement`), dann bleibt die Verformung gleich, und die Spannung ist doppelt so groß.
 
 </div>
 

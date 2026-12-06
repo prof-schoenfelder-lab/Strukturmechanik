@@ -194,9 +194,54 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
     | Spalt an der Rohrinnenseite | 0 (wenn die Fuge zu bliebe) | 0,47 mm („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
     | größte Vergleichsspannung an der Rohrinnenwand | | 207 MPa |
 
-### Die Schraubenkraft über dem Druck
+### 5. Der Test: Druck verdoppeln
 
-Was passiert zwischen 0 und 8 MPa? Dieselbe Rechnung mit 8 MPa, den Druck in acht Teilschritten aufgebracht:
+Derselbe Test wie bei „Ein Stück“ und „Fuge mit Reibung“: Was passiert mit der Schraubenkraft, wenn der Druck von 4 auf 8 MPa steigt? Schätzen Sie erst, dann rechnen Sie.
+
+<div class="steps" markdown="1" data-kategorie="Belastung" data-titel="Dritten Lastschritt mit doppeltem Druck anlegen">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Dritten Lastschritt anlegen</p>
+    <p><code>Strukturbaum → Analysis Settings</code>, dann <code>Detailfenster → Step Controls → Number Of Steps: 3</code></p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Druck in Schritt 3</p>
+    <p>Den Innendruck auswählen, im Fenster <code>Tabular Data</code>: Zeit 3 = 8 MPa. Zeit 2 bleibt bei 4 MPa.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Vorspannung in Schritt 3</p>
+    <p>Die <code>Bolt Pretension</code> auswählen: In Schritt 3 muss unter <code>Define By</code> wieder <code>Lock</code> stehen.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Rechnen und ablesen</p>
+    <p><code>Solve</code>, dann im Probe <code>Bolt Pretension</code> den Wert <code>Working Load</code> bei Zeit 2 und Zeit 3 ablesen.</p>
+  </div>
+
+</div>
+
+Die folgenden Seiten lesen weiter bei Zeit 2 (4 MPa) ab, der dritte Schritt stört dort nicht.
+
+<div class="wd-reihe" markdown="1">
+<div class="wd-links" markdown="1">
+
+### Die Schraubenkraft in N bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="4" data-answer="45046" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 2. Schritt 1 Load mit 29 600 N, Schritt 2 Lock, Druck 0, 0, 4 MPa, alle drei Kontakte Frictional mit 0,12.">
+</div>
+
+### Die Schraubenkraft in N bei 8 MPa (Zeit 3)
+
+<div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="8" data-answer="79326" data-tolerance="2400" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 3. In Schritt 3 steht die Vorspannung auf Lock und der Druck auf 8 MPa.">
+</div>
+
+</div>
+<div class="wertediagramm" data-diagramm="p5vs" data-fest="0:29600" data-x-titel="Innendruck in MPa" data-y-titel="Schraubenkraft in N" data-x-max="10" data-y-max="100000" data-frage="Wo landet der Punkt|bei 8 MPa?" data-gerade="wenn es gerade|weiterginge" data-erkenntnis="Keine Gerade:|Der Punkt liegt darüber"></div>
+</div>
+
+Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 
 <!-- schraubenkraft-diagramm:start -->
 <figure style="text-align:center;">
@@ -263,7 +308,9 @@ Was passiert zwischen 0 und 8 MPa? Dieselbe Rechnung mit 8 MPa, den Druck in ach
 <!-- schraubenkraft-diagramm:ende -->
 
 !!! tip "Erkenntnis: So sieht nichtlinear aus"
-    - Wenn sich mit der Last ändert, wo die Fuge trägt, dann knickt die Kurve: Die Fuge geht von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt immer steiler.
+    - Wenn sich mit der Last ändert, wo die Fuge trägt, dann ändert sich die Steifigkeit, und die Kurve knickt: Die Fuge geht von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt immer steiler.
+    - Der Test zeigt es: Von 0 auf 4 MPa steigt die Schraubenkraft um 15 446 N, von 4 auf 8 MPa um 34 280 N. Doppelte Last heißt hier nicht doppeltes Ergebnis.
+    - Wenn eine Rechnung nichtlinear ist, dann lässt sich nicht von einer Last auf eine andere umrechnen: Jede Last muss gerechnet werden.
     - Ohne Vorspannung ist die Fuge von Anfang an offen. Die Rechnung ist auch dort nichtlinear, das Ergebnis wächst aber gleichmäßig mit der Last.
     - Die Handrechnung trifft nur den Anfang: Sie kennt den Hebel am Flansch nicht.
 

@@ -153,15 +153,28 @@ Von den drei Kontakten ändern Sie nur die Trennfuge:
 
 </div>
 
+<div class="wd-reihe" markdown="1">
+<div class="wd-links" markdown="1">
+
 ### Die Schraubenkraft in N bei einem Druck von 4 MPa
 
-<div class="numeric-question" data-answer="37273" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Nur die Trennfuge steht auf Frictional mit 0,12, Kopf und Mutter bleiben Bonded. Abgelesen wird der Betrag des Anteils in y an der Force Reaction des Kontakts Kopf an Flansch bei Zeit 1 (4 MPa).">
+<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="4" data-answer="37273" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Nur die Trennfuge steht auf Frictional mit 0,12, Kopf und Mutter bleiben Bonded. Abgelesen wird der Betrag des Anteils in y an der Force Reaction des Kontakts Kopf an Flansch bei Zeit 1 (4 MPa).">
+</div>
+
+### Der Test: die Schraubenkraft in N bei 8 MPa (Zeit 2)
+
+Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen Sie erst, dann lesen Sie ab.
+
+<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="8" data-answer="74547" data-tolerance="3000" data-points="5" data-attempts="5" data-hints="Dieselbe Force Reaction am Kontakt Kopf an Flansch, im Fenster Tabular Data die Zeile für Zeit 2, Anteil in y als Betrag.">
+</div>
+
+</div>
+<div class="wertediagramm" data-diagramm="p5nl" data-x-titel="Innendruck in MPa" data-y-titel="Schraubenkraft in N" data-x-max="10" data-y-max="100000" data-frage="Wo landet der Punkt|bei 8 MPa?" data-erkenntnis="Wieder eine Gerade|durch den Ursprung"></div>
 </div>
 
 !!! info "Ihre erste nichtlineare Rechnung"
     - Wo die Fuge Druck überträgt und wo sie aufgeht, steht nicht vorher fest. Mechanical muss es herausfinden: Die Rechnung ist nichtlinear.
     - Mechanical bringt die Last deshalb in Teilschritten (`Substeps`) auf und wiederholt jeden, bis das Gleichgewicht stimmt.
-    - Kontakt ist eine von drei Ursachen. Die anderen beiden, Fließen und große Verformungen, kommen im [Ausblick](../04_Ausblick/Nichtlinearitaeten.md).
 
 ### Lastschritt oder Teilschritt?
 
@@ -367,6 +380,10 @@ Lastschritte (`Steps`) kennen Sie von oben: Die legen Sie an. Teilschritte (`Sub
 | Alles verklebt | `Bonded` (Verbund) | linear | 0 | 66,3 MPa | 19 N |
 | **Fuge mit Reibung** | **`Frictional` (Reibung), 0,12** | **nichtlinear** | **0,49 mm** | **215 MPa** | **37 273 N** |
 
-- Nichtlinear gerechnet, trotzdem verdoppelt sich hier alles mit der Last (bei 8 MPa: 74 547 N), weil die Fuge von Anfang an offen ist. Wie es aussieht, wenn sie erst zu ist und dann aufgeht: [Schraube vorgespannt](../02_Schraube/Vorspannung.md#die-schraubenkraft-uber-dem-druck).
+!!! tip "Erkenntnis: Nichtlinear gerechnet, trotzdem eine Gerade"
+    - Der Test zeigt wieder den Faktor 2: 37 273 N bei 4 MPa, 74 547 N bei 8 MPa.
+    - Der Grund: Die Fuge ist von der ersten Last an offen. Danach ändert sich nicht mehr, wo sie trägt, also bleibt die Steifigkeit gleich.
+    - Im Bild der Feder: Gegenüber „Alles verklebt“ ist es eine weichere Feder, aber es bleibt dieselbe.
+    - Wenn sich erst unterwegs ändert, wo die Fuge trägt, dann gibt es keine Gerade mehr. Das rechnen Sie bei [Schraube vorgespannt](../02_Schraube/Vorspannung.md#5-der-test-druck-verdoppeln).
 
 </div>

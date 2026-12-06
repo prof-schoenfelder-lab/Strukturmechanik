@@ -7,6 +7,10 @@
  *
  * Ein Punkt ist hohl, solange der Wert nur eingetippt ist, und gefüllt, sobald die Frage richtig beantwortet ist.
  * Sind mindestens zwei Punkte richtig, dann erscheint die Gerade durch den Ursprung.
+ *
+ * Mit data-fest="x:y;x:y" stehen bekannte Punkte von Anfang an im Bild (z. B. die Vorspannkraft bei 0 MPa).
+ * Dann zeigt das Diagramm den Verlauf statt der Ursprungsgeraden: gestrichelt die Gerade durch die ersten beiden
+ * Punkte („wenn es gerade weiterginge“, Text aus data-gerade), darüber der Linienzug durch alle Punkte.
  */
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
@@ -70,7 +74,14 @@
 
     function zeichnen() {
       while (lage.firstChild) lage.removeChild(lage.firstChild);
-      var fest = [], offen = null;
+      var fest = [], offen = null, vor = [];
+      (box.dataset.fest || '').split(';').forEach(function (s) {
+        var a = s.split(':'), x = zahl(a[0]), y = zahl(a[1]);
+        if (x === null || y === null) return;
+        vor.push([x, y]);
+        lage.appendChild(el('circle', { cx: X(x), cy: Y(y), r: 6, fill: DUNKEL }));
+        lage.appendChild(el('text', { x: X(x) + 10, y: Y(y) + 16, 'font-weight': 700, fill: DUNKEL }, text(y)));
+      });
       fragen.forEach(function (q) {
         var qid = q.dataset.qid, x = zahl(q.dataset.diagrammX), feld = q.querySelector('.numeric-answer-input');
         var ok = geloest(qid), wert = feld ? zahl(feld.value) : null;
@@ -82,7 +93,23 @@
         lage.appendChild(el('circle', { cx: X(x), cy: Y(wert), r: 6, fill: ok ? CYAN : '#fff', stroke: ok ? CYAN : GRAU, 'stroke-width': 2 }));
         lage.appendChild(el('text', { x: X(x) + 10, y: Y(wert) + 16, 'font-weight': 700, fill: ok ? DUNKEL : GRAU }, text(wert)));
       });
-      if (fest.length >= 2) {                                  // Gerade durch den Ursprung
+      if (vor.length) {                                        // Verlauf mit festen Punkten
+        var pkt = vor.concat(fest).sort(function (a, b) { return a[0] - b[0]; });
+        if (pkt.length >= 2) {
+          var st = (pkt[1][1] - pkt[0][1]) / (pkt[1][0] - pkt[0][0]);
+          lage.insertBefore(el('line', { x1: X(pkt[0][0]), y1: Y(pkt[0][1]), x2: X(xmax), y2: Y(pkt[0][1] + st * (xmax - pkt[0][0])),
+            stroke: GRAU, 'stroke-width': 2, 'stroke-dasharray': '7 5' }), lage.firstChild);
+          if (box.dataset.gerade) notiz(box.dataset.gerade.split('|'), B - R - 6, Y(pkt[0][1] + st * (xmax - pkt[0][0])) + 40, 'end');
+        }
+        if (pkt.length >= 3) {
+          lage.insertBefore(el('polyline', { points: pkt.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' '), fill: 'none',
+            stroke: CYAN, 'stroke-width': 2.5 }), lage.firstChild);
+          if (box.dataset.erkenntnis) notiz(box.dataset.erkenntnis.split('|'), L + 14, O + 18, 'start');
+        } else if (offen !== null && box.dataset.frage) {
+          lage.appendChild(el('line', { x1: X(offen), y1: Y(0), x2: X(offen), y2: O, stroke: GRAU, 'stroke-dasharray': '3 4' }));
+          notiz(box.dataset.frage.split('|'), X(offen) - 8, O + 18, 'end');
+        }
+      } else if (fest.length >= 2) {                           // Gerade durch den Ursprung
         var sxy = 0, sxx = 0;
         fest.forEach(function (p) { sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
         var m = sxy / sxx, xe = Math.min(xmax, ymax / m);
