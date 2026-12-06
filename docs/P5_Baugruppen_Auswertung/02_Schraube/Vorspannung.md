@@ -166,17 +166,43 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
 
 `Solve`. Wegen der Reibkontakte ist die Rechnung nichtlinear.
 
-<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft und Kontaktdruck auswerten">
+!!! info "Erwartung vor dem Ablesen"
+    | Größe | Erwartung |
+    |---|---|
+    | Schraubenkraft nach Schritt 1 | 29 600 N (eingetragen). `Working Load` zeigt dort 0, `Adjustment` 0,075 mm |
+    | Betriebskraft je Schraube bei 4 MPa | 18 400 N |
+    | Schraubenkraft nach Schritt 2 | 29 600 N + 0,17 · 18 400 N = 32 700 N (Kraftverhältnis 0,17) |
+    | Spalt an der Rohrinnenseite | 0, wenn die Fuge zu bliebe („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft auswerten">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schraubenkraft</p>
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Bolt Pretension</code>. <code>Working Load</code> zeigt in Schritt 2 die Kraft in der Schraube. In Schritt 1 steht dort 0, das ist kein Fehler: Dort gilt <code>Adjustment</code>.</p>
   </div>
 
+</div>
+
+### Die Schraubenkraft in N bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="4" data-answer="45046" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 2. Schritt 1 Load mit 29 600 N, Schritt 2 Lock, Druck 0, 0, 4 MPa, alle drei Kontakte Frictional mit 0,12.">
+</div>
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
+
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spalt</p>
     <p>Wie bei „Fuge mit Reibung“: in <code>Directional Deformation</code> mit <code>Orientation: Y Axis</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite mit <code>Probe</code> ablesen, an der Symmetrieebene quer zum Rohr (z = 0), bei Zeit 2. Der Spalt ist die Differenz.</p>
   </div>
+
+</div>
+
+### Der Spalt an der Rohrinnenseite in mm bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation in y bei Zeit 2 (4 MPa), die beiden Eckpunkte der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0. Der Spalt ist die Differenz der beiden Werte.">
+</div>
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Druck in der Trennfuge ansehen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Druck in der Trennfuge</p>
@@ -184,15 +210,6 @@ Für jeden Lastschritt legen Sie fest, was festgehalten wird:
   </div>
 
 </div>
-
-!!! check "Kontrolle"
-    | Größe | Erwartung | ANSYS |
-    |---|---|---|
-    | Schraubenkraft nach Schritt 1 | 29 600 N (eingetragen) | `Working Load` zeigt 0, `Adjustment` 0,075 mm |
-    | Betriebskraft je Schraube bei 4 MPa | 18 400 N | |
-    | Schraubenkraft nach Schritt 2 | 29 600 N + 0,17 · 18 400 N = 32 700 N (Kraftverhältnis 0,17) | 45 046 N |
-    | Spalt an der Rohrinnenseite | 0 (wenn die Fuge zu bliebe) | 0,47 mm („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
-    | größte Vergleichsspannung an der Rohrinnenwand | | 207 MPa |
 
 ### 5. Der Test: Druck verdoppeln
 
@@ -217,7 +234,7 @@ Derselbe Test wie bei „Ein Stück“ und „Fuge mit Reibung“: Was passiert 
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Rechnen und ablesen</p>
-    <p><code>Solve</code>, dann im Probe <code>Bolt Pretension</code> den Wert <code>Working Load</code> bei Zeit 2 und Zeit 3 ablesen.</p>
+    <p><code>Solve</code>, dann im Probe <code>Bolt Pretension</code> den Wert <code>Working Load</code> bei Zeit 3 ablesen. Zeit 2 zeigt weiter den Wert von oben.</p>
   </div>
 
 </div>
@@ -226,11 +243,6 @@ Die folgenden Seiten lesen weiter bei Zeit 2 (4 MPa) ab, der dritte Schritt stö
 
 <div class="wd-reihe" markdown="1">
 <div class="wd-links" markdown="1">
-
-### Die Schraubenkraft in N bei 4 MPa (Zeit 2)
-
-<div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="4" data-answer="45046" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 2. Schritt 1 Load mit 29 600 N, Schritt 2 Lock, Druck 0, 0, 4 MPa, alle drei Kontakte Frictional mit 0,12.">
-</div>
 
 ### Die Schraubenkraft in N bei 8 MPa (Zeit 3)
 
@@ -380,7 +392,7 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 Die Kurve dazu steht oben im Diagramm.
 
 - Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es das [Kraftverhältnis](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
-- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N statt der erwarteten 32 700 N, der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm).
+- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N statt der erwarteten 32 700 N, der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist 207 MPa.
 - Die Vorspannkraft von 29 600 N reicht an diesem Flansch also nicht, um die Fuge bei 4 MPa geschlossen zu halten.
 - Der Grund ist der Hebel aus „Fuge mit Reibung“: Die Last greift neben der Schraube an. Die Flansche drücken nur noch außen neben der Bohrung aufeinander und kippen um diese Zone. Das Verspannungsschaubild gilt für eine Last in der Schraubenachse.
 - 45 046 N auf dem Spannungsquerschnitt von 58 mm² sind 777 MPa Nennspannung, mehr als die Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.

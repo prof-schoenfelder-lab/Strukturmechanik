@@ -314,16 +314,11 @@ Der Druck auf die untere Halbschale kommt nicht dazu: Er ist die Gegenkraft und 
 
 Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 
-<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Kraft an einem Kontakt messen">
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Kraft an der Trennfuge messen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Kraft an der Trennfuge</p>
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Force Reaction</code>, <code>Detailfenster → Location Method: Contact Region</code>, den Kontakt der Trennfuge wählen (<code>Bonded - SYS\Schale_oben To SYS\Schale_unten</code>).</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Kraft an der Schraube</p>
-    <p>Eine zweite <code>Force Reaction</code> anlegen, diesmal mit dem Kontakt zwischen Kopf und oberem Flansch (<code>Bonded - SYS\Schale_oben To SYS\Schraube</code>).</p>
   </div>
 
   <div class="step">
@@ -336,6 +331,20 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 ### Die Kraft an der Trennfuge quer zur Fuge (y) in N bei einem Druck von 4 MPa, als Betrag
 
 <div class="numeric-question" data-answer="18381" data-tolerance="200" data-points="5" data-attempts="5" data-hints="Force Reaction mit Location Method Contact Region, Kontakt Flansch an Flansch. Abgelesen wird in Tabular Data die Zeile für Zeit 1, Spalte Y, ohne Vorzeichen.">
+</div>
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Kraft an der Schraube messen">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Kraft an der Schraube</p>
+    <p>Eine zweite <code>Force Reaction</code> anlegen, diesmal mit dem Kontakt zwischen Kopf und oberem Flansch (<code>Bonded - SYS\Schale_oben To SYS\Schraube</code>).</p>
+  </div>
+
+</div>
+
+### Die Kraft an der Schraube quer zur Fuge (y) in N bei einem Druck von 4 MPa, als Betrag
+
+<div class="numeric-question" data-answer="19.5" data-tolerance="3" data-points="5" data-attempts="5" data-hints="Zweite Force Reaction, Kontakt zwischen Kopf und oberem Flansch. Abgelesen wird wie an der Trennfuge: Zeit 1, Spalte Y, ohne Vorzeichen.">
 </div>
 
 <div class="solution-images" markdown="1">
