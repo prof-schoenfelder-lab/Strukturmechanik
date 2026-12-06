@@ -106,6 +106,19 @@ Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit 
   </div>
 </div>
 
+!!! info "Zusatz: Schraube in einer Gewindebohrung"
+    Hier sitzt die Schraube in einer Durchgangsbohrung mit Mutter. Wenn sie stattdessen in ein Gewinde im Bauteil geschraubt ist, dann ändert sich nur die Seite der Mutter. Das Gewinde selbst wird nicht modelliert.
+
+    | | Durchgangsbohrung mit Mutter | Gewindebohrung |
+    |---|---|---|
+    | Volumenschraube | Mutter liegt auf dem Flansch auf | Mantelfläche des Schafts über die Einschraubtiefe mit `Bonded` (Verbund) an die Wand der Bohrung |
+    | Balken | Mutterseite: Auflagefläche der Mutter | Mutterseite: Wand der Gewindebohrung |
+    | Vorspannung | auf den Schaft | auf den freien Teil des Schafts, nicht auf die verklebte Fläche |
+
+    - Dafür wird der Schaft an der Fuge geteilt: Der eingeschraubte Teil bekommt den Kontakt, der freie Teil die Vorspannung.
+    - Stirnfläche des Schafts und Grund der Bohrung bekommen keinen Kontakt.
+    - Wenn die `Bolt Pretension` auf einer Fläche mit `Bonded` (Verbund) liegt, dann kann der Kontakt die Vorspannung blockieren.
+
 ## Welcher Weg passt?
 
 Jetzt kennen Sie `Share Topology`, Kontakt und Verbindung. Zum Nachschlagen:
