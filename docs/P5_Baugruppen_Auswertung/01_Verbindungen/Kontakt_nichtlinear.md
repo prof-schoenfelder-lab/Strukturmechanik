@@ -119,7 +119,7 @@ Von den drei Kontakten ändern Sie nur die Trennfuge:
 </figure>
 
 !!! warning "Die Rechenzeit steigt"
-    Wenn ein Kontakt nichtlinear ist, dann rechnet Mechanical jeden Lastschritt in mehreren Durchläufen statt in einem. Die Rechnung dauert dadurch ein Mehrfaches der linearen. Im Pool sind es für dieses Modell mit zwei Lastschritten auf vier Kernen etwa zweieinhalb Minuten.
+    Wenn ein Kontakt nichtlinear ist, dann rechnet Mechanical jeden Lastschritt in mehreren Durchläufen statt in einem. Die Rechnung dauert dadurch ein Mehrfaches der linearen. Im Pool sind es für dieses Modell mit zwei Lastschritten auf vier Kernen etwa zweieinhalb Minuten. Was in den Durchläufen passiert, steht unten bei [Warum mehrere Durchläufe?](#warum-mehrere-durchlaufe).
 
 <div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Trennfuge auf Reibung stellen">
 
@@ -177,6 +177,86 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
     - Mechanical bringt die Last deshalb in Teilschritten (`Substeps`) auf und wiederholt jeden, bis das Gleichgewicht stimmt.
 
 ### Lastschritt oder Teilschritt?
+
+### Warum mehrere Durchläufe?
+
+Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichung einmal. Bei der Fuge mit Reibung hängt die Steifigkeit davon ab, wo die Fuge trägt. Das zeigt aber erst das Ergebnis. Mechanical tastet sich deshalb heran:
+
+<!-- nl-durchlauf:start -->
+<figure style="text-align:center;">
+<svg viewBox="0 0 860 500" width="860" style="max-width:100%;height:auto" role="img" aria-label="Oben linear: Die Steifigkeit steht fest, die Gleichung wird einmal gelöst. Unten nichtlinear, Fuge mit Reibung: Durchlauf 1 nimmt die Fuge überall zu an, das Ergebnis verlangt innen Zug in der Fuge, das kann sie nicht. Durchlauf 2 nimmt die Fuge innen offen an, die Kräfte passen noch nicht. Im letzten Durchlauf trägt die Fuge nur außen und die Kräfte sind im Gleichgewicht.">
+<defs><marker id="p5du-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5du-pE53009" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker><marker id="p5du-p022541" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#022541"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif" font-size="16" fill="#2E3639">
+<text x="20.0" y="34.0" text-anchor="start" font-size="19" font-weight="700" fill="#022541">Linear</text>
+<text x="20.0" y="56.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">1 Durchlauf</text>
+<rect x="170" y="16" width="230" height="54" rx="5" fill="#F2F6F9" stroke="#E2E8EC" stroke-width="1.5"/>
+<text x="285.0" y="49.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Steifigkeit steht fest</text>
+<path d="M404.0,43.0 L446.0,43.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
+<rect x="450" y="16" width="190" height="54" rx="5" fill="#E5F5FC" stroke="#009EE3" stroke-width="1.5"/>
+<text x="545.0" y="49.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Gleichung lösen</text>
+<path d="M644.0,43.0 L686.0,43.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
+<polyline points="703,44 710,52 723,35" fill="none" stroke="#00964E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732.0" y="50.0" text-anchor="start" font-size="18" font-weight="700" fill="#00964E">fertig</text>
+<line x1="20" y1="92" x2="840" y2="92" stroke="#E2E8EC" stroke-width="1.5"/>
+<text x="20.0" y="126.0" text-anchor="start" font-size="19" font-weight="700" fill="#022541">Nichtlinear: Fuge mit Reibung</text>
+<text x="840.0" y="126.0" text-anchor="end" font-size="16" font-style="italic" fill="#7A858B">Die Steifigkeit hängt davon ab, wo die Fuge trägt</text>
+<rect x="20" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#E2E8EC" stroke-width="1.5"/>
+<text x="145.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Durchlauf 1</text>
+<text x="145.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge überall zu</text>
+<polygon points="55,298 235,298 235,268 81,268 81,232 55,232" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="55,298 235,298 235,328 81,328 81,364 55,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="160" y="258" width="10" height="80" fill="#022541"/>
+<rect x="150" y="256" width="30" height="10" rx="2" fill="#022541"/><rect x="150" y="330" width="30" height="10" rx="2" fill="#022541"/>
+<line x1="55" y1="298" x2="233" y2="298" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
+<path d="M69.0,295.0 L69.0,276.0" fill="none" stroke="#E53009" stroke-width="2.5" marker-end="url(#p5du-pE53009)"/>
+<path d="M69.0,301.0 L69.0,320.0" fill="none" stroke="#E53009" stroke-width="2.5" marker-end="url(#p5du-pE53009)"/>
+<path d="M99.0,295.0 L99.0,276.0" fill="none" stroke="#E53009" stroke-width="2.5" marker-end="url(#p5du-pE53009)"/>
+<path d="M99.0,301.0 L99.0,320.0" fill="none" stroke="#E53009" stroke-width="2.5" marker-end="url(#p5du-pE53009)"/>
+<text x="89.0" y="362.0" text-anchor="start" font-size="15" font-style="italic" fill="#7A858B">innen</text>
+<text x="239.0" y="348.0" text-anchor="end" font-size="15" font-style="italic" fill="#7A858B">außen</text>
+<line x1="36" y1="378" x2="254" y2="378" stroke="#E2E8EC"/>
+<path d="M44,402 L60,418 M44,418 L60,402" stroke="#E53009" stroke-width="4" stroke-linecap="round"/>
+<text x="74.0" y="405.0" text-anchor="start" font-size="16" font-weight="700" fill="#E53009">Die Fuge müsste innen</text>
+<text x="74.0" y="425.0" text-anchor="start" font-size="16" font-weight="700" fill="#E53009">Zug übertragen</text>
+<path d="M275.0,296.0 L300.0,296.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
+<rect x="305" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#E2E8EC" stroke-width="1.5"/>
+<text x="430.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Durchlauf 2</text>
+<text x="430.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge innen offen</text>
+<polygon points="340,290 520,298 520,268 366,261 366,224 340,224" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="340,298 520,298 520,328 366,328 366,364 340,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="445" y="258" width="10" height="80" fill="#022541"/>
+<rect x="435" y="252" width="30" height="10" rx="2" fill="#022541"/><rect x="435" y="330" width="30" height="10" rx="2" fill="#022541"/>
+<line x1="410" y1="298" x2="518" y2="298" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
+<text x="374.0" y="362.0" text-anchor="start" font-size="15" font-style="italic" fill="#7A858B">innen</text>
+<text x="524.0" y="348.0" text-anchor="end" font-size="15" font-style="italic" fill="#7A858B">außen</text>
+<line x1="321" y1="378" x2="539" y2="378" stroke="#E2E8EC"/>
+<path d="M329,402 L345,418 M329,418 L345,402" stroke="#E53009" stroke-width="4" stroke-linecap="round"/>
+<text x="359.0" y="405.0" text-anchor="start" font-size="16" font-weight="700" fill="#E53009">Die Kräfte passen</text>
+<text x="359.0" y="425.0" text-anchor="start" font-size="16" font-weight="700" fill="#E53009">noch nicht</text>
+<path d="M560.0,296.0 L585.0,296.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
+<rect x="590" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#00964E" stroke-width="1.5"/>
+<text x="715.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">letzter Durchlauf</text>
+<text x="715.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge trägt nur außen</text>
+<polygon points="625,278 805,298 805,268 651,251 651,212 625,212" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="625,298 805,298 805,328 651,328 651,364 625,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="730" y="258" width="10" height="80" fill="#022541"/>
+<rect x="720" y="248" width="30" height="10" rx="2" fill="#022541"/><rect x="720" y="330" width="30" height="10" rx="2" fill="#022541"/>
+<line x1="769" y1="298" x2="803" y2="298" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
+<text x="659.0" y="362.0" text-anchor="start" font-size="15" font-style="italic" fill="#7A858B">innen</text>
+<text x="809.0" y="348.0" text-anchor="end" font-size="15" font-style="italic" fill="#7A858B">außen</text>
+<line x1="606" y1="378" x2="824" y2="378" stroke="#E2E8EC"/>
+<polyline points="613,410 620,418 633,401" fill="none" stroke="#00964E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="644.0" y="405.0" text-anchor="start" font-size="16" font-weight="700" fill="#00964E">Die Kräfte sind</text>
+<text x="644.0" y="425.0" text-anchor="start" font-size="16" font-weight="700" fill="#00964E">im Gleichgewicht</text>
+<text x="572.0" y="286.0" text-anchor="middle" font-size="22" font-weight="700" fill="#022541">…</text>
+<text x="430.0" y="480.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Jeder Durchlauf: Steifigkeit neu aufstellen, Gleichung lösen, prüfen</text>
+</g>
+</svg>
+</figure>
+<!-- nl-durchlauf:ende -->
+
+- Jeder Durchlauf (Iteration) kostet etwa so viel wie eine ganze lineare Rechnung. Daher die längere Rechenzeit.
+- Wie viele es waren, zeigt `Strukturbaum → Solution Information`, `Detailfenster → Solution Output: Force Convergence`: ein Punkt je Durchlauf.
 
 Lastschritte (`Steps`) kennen Sie von oben: Die legen Sie an. Teilschritte (`Substeps`) sind neu: Die bildet Mechanical innerhalb eines Lastschritts.
 
