@@ -380,7 +380,7 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 </g>
 <polygon class="p5kl-es" points="176,60 204,60 204,150 450,150 450,230 204,230 204,320 176,320" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
 <rect x="318" y="142" width="16" height="96" fill="#004699"/>
-<g class="p5kl-es" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="170" text-anchor="start">Ein Körper: keine Fuge,</text><text x="472" y="189" text-anchor="start">an der sich messen ließe</text><path d="M468,176 Q440,180 376,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kl-pn)"/></g>
+<g class="p5kl-es" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="170" text-anchor="start">Kraftfluss wie verklebt,</text><text x="472" y="189" text-anchor="start">nur ohne Fläche zum Messen</text><path d="M468,176 Q440,180 376,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kl-pn)"/></g>
 <line class="p5kl-vk" x1="178" y1="190" x2="316" y2="190" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
 <line class="p5kl-vk" x1="336" y1="190" x2="448" y2="190" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
 <g class="p5kl-vk" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="150" text-anchor="start">Fuge verklebt:</text><text x="472" y="169" text-anchor="start">Sie trägt 18 381 N</text><path d="M486,176 Q472,186 454,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kl-pn)"/></g>
@@ -398,14 +398,14 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 </svg>
 <p class="sg-text">
 <span class="p5kl-vk"><strong>Alles verklebt:</strong> Fuge 18 381 N + Schraube 19 N = 18 400 N. Die FE-Rechnung bestätigt die Handrechnung. Größte Spannung: 66,3 MPa.</span>
-<span class="p5kl-es"><strong>Ein Stück:</strong> Die Spannung ist fast dieselbe (66,2 MPa), aber wer die Kraft trägt, lässt sich nicht ablesen.</span>
+<span class="p5kl-es"><strong>Ein Stück:</strong> Die Spannung ist fast dieselbe (66,2 MPa), die Kraft verteilt sich also praktisch gleich. Ablesen lässt sie sich nur nicht: Ohne Kontakt fehlt die Fläche für die <code>Force Reaction</code>.</span>
 </p>
 </div>
 <!-- kraftfluss-linear:ende -->
 
 | Rechnung | Trennfuge | Rechnung | Spalt innen | Spannung Rohrinnenwand | Schraubenkraft |
 |---|---|---|---|---|---|
-| Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar |
+| Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar (kein Kontakt) |
 | **Alles verklebt** | **`Bonded` (Verbund)** | **linear** | **0** | **66,3 MPa** | **19 N** |
 
 - Der Test „Last verdoppeln“: Bei Zeit 2 (8 MPa) stehen 132,6 MPa, wieder das Doppelte. Verklebt bleibt die Rechnung linear.
