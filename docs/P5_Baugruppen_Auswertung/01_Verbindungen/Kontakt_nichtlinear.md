@@ -139,7 +139,8 @@ Von den drei Kontakten ändern Sie nur die Trennfuge:
 
 ### Warum dauert diese Rechnung länger?
 
-Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichung einmal. Bei der Fuge mit Reibung hängt die Steifigkeit davon ab, wo die Fuge trägt. Das zeigt aber erst das Ergebnis. Mechanical tastet sich deshalb heran:
+- **Linear:** Die Steifigkeit aller Elemente steht in einer großen Tabelle, der Steifigkeitsmatrix. Sie hängt nur von Geometrie, Werkstoff und Lagerung ab und ist vor dem Rechnen bekannt. Mechanical löst das Gleichungssystem einmal.
+- **Nichtlinear:** Die Steifigkeitsmatrix hängt vom Zustand ab, hier davon, wo die Fuge trägt. Diesen Zustand kennt Mechanical vorher nicht. Es stellt die Matrix für den Zustand auf, der gerade vorliegt, löst und prüft, ob die Kräfte damit im Gleichgewicht sind. Wenn nicht, folgt der nächste Durchlauf mit dem neuen Zustand.
 
 <!-- nl-durchlauf:start -->
 <figure style="text-align:center;">
@@ -149,7 +150,7 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 <text x="20.0" y="34.0" text-anchor="start" font-size="19" font-weight="700" fill="#022541">Linear</text>
 <text x="20.0" y="56.0" text-anchor="start" font-size="16" font-style="italic" fill="#7A858B">1 Durchlauf</text>
 <rect x="170" y="16" width="230" height="54" rx="5" fill="#F2F6F9" stroke="#E2E8EC" stroke-width="1.5"/>
-<text x="285.0" y="49.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Steifigkeit steht fest</text>
+<text x="285.0" y="49.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Steifigkeitsmatrix ist bekannt</text>
 <path d="M404.0,43.0 L446.0,43.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
 <rect x="450" y="16" width="190" height="54" rx="5" fill="#E5F5FC" stroke="#009EE3" stroke-width="1.5"/>
 <text x="545.0" y="49.0" text-anchor="middle" font-size="16" font-weight="700" fill="#022541">Gleichung lösen</text>
@@ -158,10 +159,10 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 <text x="732.0" y="50.0" text-anchor="start" font-size="18" font-weight="700" fill="#00964E">fertig</text>
 <line x1="20" y1="92" x2="840" y2="92" stroke="#E2E8EC" stroke-width="1.5"/>
 <text x="20.0" y="126.0" text-anchor="start" font-size="19" font-weight="700" fill="#022541">Nichtlinear: Fuge mit Reibung</text>
-<text x="840.0" y="126.0" text-anchor="end" font-size="16" font-style="italic" fill="#7A858B">Die Steifigkeit hängt davon ab, wo die Fuge trägt</text>
+<text x="840.0" y="126.0" text-anchor="end" font-size="16" font-style="italic" fill="#7A858B">Die Steifigkeitsmatrix hängt vom Zustand der Fuge ab</text>
 <rect x="20" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#E2E8EC" stroke-width="1.5"/>
 <text x="145.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Durchlauf 1</text>
-<text x="145.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge überall zu</text>
+<text x="145.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Zustand: Fuge überall zu</text>
 <polygon points="55,298 235,298 235,268 81,268 81,232 55,232" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <polygon points="55,298 235,298 235,328 81,328 81,364 55,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <rect x="160" y="258" width="10" height="80" fill="#022541"/>
@@ -180,7 +181,7 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 <path d="M275.0,296.0 L300.0,296.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
 <rect x="305" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#E2E8EC" stroke-width="1.5"/>
 <text x="430.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Durchlauf 2</text>
-<text x="430.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge innen offen</text>
+<text x="430.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Zustand: Fuge innen offen</text>
 <polygon points="340,290 520,298 520,268 366,261 366,224 340,224" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <polygon points="340,298 520,298 520,328 366,328 366,364 340,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <rect x="445" y="258" width="10" height="80" fill="#022541"/>
@@ -195,7 +196,7 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 <path d="M560.0,296.0 L585.0,296.0" fill="none" stroke="#022541" stroke-width="2.5" marker-end="url(#p5du-p022541)"/>
 <rect x="590" y="146" width="250" height="300" rx="6" fill="#fff" stroke="#00964E" stroke-width="1.5"/>
 <text x="715.0" y="172.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">letzter Durchlauf</text>
-<text x="715.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Annahme: Fuge trägt nur außen</text>
+<text x="715.0" y="198.0" text-anchor="middle" font-size="16" fill="#2E3639">Zustand: Fuge trägt nur außen</text>
 <polygon points="625,278 805,298 805,268 651,251 651,212 625,212" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <polygon points="625,298 805,298 805,328 651,328 651,364 625,364" fill="#F2F6F9" stroke="#2E3639" stroke-width="1.5"/>
 <rect x="730" y="258" width="10" height="80" fill="#022541"/>
@@ -208,7 +209,7 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 <text x="644.0" y="405.0" text-anchor="start" font-size="16" font-weight="700" fill="#00964E">Die Kräfte sind</text>
 <text x="644.0" y="425.0" text-anchor="start" font-size="16" font-weight="700" fill="#00964E">im Gleichgewicht</text>
 <text x="572.0" y="286.0" text-anchor="middle" font-size="22" font-weight="700" fill="#022541">…</text>
-<text x="430.0" y="480.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Jeder Durchlauf: Steifigkeit neu aufstellen, Gleichung lösen, prüfen</text>
+<text x="430.0" y="480.0" text-anchor="middle" font-size="18" font-weight="700" fill="#022541">Jeder Durchlauf: Steifigkeitsmatrix für diesen Zustand aufstellen, lösen, prüfen</text>
 </g>
 </svg>
 </figure>
@@ -308,24 +309,11 @@ Lastschritte (`Steps`) kennen Sie von oben: Die legen Sie an. Teilschritte (`Sub
 - Die Zahl der Teilschritte wählt Mechanical selbst (`Analysis Settings → Auto Time Stepping: Program Controlled`). Sie lässt sich dort auch vorgeben.
 - Im Fenster `Tabular Data` steht nach dem Lösen eine Zeile je Teilschritt, zum Beispiel bei Zeit 0,2, 0,4, 0,7 und 1.
 
-<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft, Spannung und Spalt ablesen">
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft ablesen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schraubenkraft ablesen</p>
     <p>Die <code>Force Reaction</code> an der Schraube haben Sie schon angelegt. Nach dem Rechnen zeigt sie den neuen Wert, wieder der Anteil quer zur Fuge (y).</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spannung nur an der Rohrinnenwand auswerten</p>
-    <p>Eine zweite <code>Equivalent Stress</code> anlegen und auf die Rohrinnenwand beschränken: <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. Die Auswahl liegt schon im Archiv. Über das ganze Modell liegt das Maximum sonst an der verklebten Schraube (über 1000 MPa am Übergang vom Schaft zum Kopf, abhängig vom Netz) und sagt nichts über das Rohr.</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
-    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verformung in y: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Orientation: Y Axis</code>, dann auswerten.</p>
-    <p>In diesem Ergebnis mit <code>Reiter Result → Probe</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite anklicken, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende. Der Spalt ist die Differenz der beiden Werte.</p>
-    <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
-    <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
   </div>
 
 </div>
@@ -347,6 +335,37 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 
 </div>
 <div class="wertediagramm" data-diagramm="p5nl" data-x-titel="Innendruck in MPa" data-y-titel="Schraubenkraft in N" data-x-max="10" data-y-max="100000" data-frage="Wo landet der Punkt|bei 8 MPa?" data-erkenntnis="Wieder eine Gerade|durch den Ursprung"></div>
+</div>
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spannung an der Rohrinnenwand auswerten">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spannung nur an der Rohrinnenwand auswerten</p>
+    <p>Eine zweite <code>Equivalent Stress</code> anlegen und auf die Rohrinnenwand beschränken: <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. Die Auswahl liegt schon im Archiv. Über das ganze Modell liegt das Maximum sonst an der verklebten Schraube (über 1000 MPa am Übergang vom Schaft zum Kopf, abhängig vom Netz) und sagt nichts über das Rohr.</p>
+  </div>
+
+</div>
+
+### Die größte Vergleichsspannung an der Rohrinnenwand in MPa bei einem Druck von 4 MPa
+
+<div class="numeric-question" data-answer="215.3" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Maximum.">
+</div>
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
+    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verformung in y: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Orientation: Y Axis</code>, dann auswerten.</p>
+    <p>In diesem Ergebnis mit <code>Reiter Result → Probe</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite anklicken, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende. Der Spalt ist die Differenz der beiden Werte.</p>
+    <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
+    <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
+  </div>
+
+</div>
+
+### Der Spalt an der Rohrinnenseite in mm bei einem Druck von 4 MPa
+
+<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation in y bei Zeit 1 (4 MPa). Mit Probe die beiden Eckpunkte der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0 anklicken. Der Spalt ist die Differenz der beiden Werte.">
 </div>
 
 ### Welche der Rechnungen ist nichtlinear?
