@@ -244,6 +244,21 @@ Rechnen Sie jetzt. Die zwei Lastschritte bleiben: Abgelesen wird bei Zeit 1 (4 M
 <div class="numeric-question" data-answer="66.3" data-tolerance="1.3" data-points="5" data-attempts="5" data-hints="Share Topology auf None, Geometrie neu eingelesen und neu vernetzt? Alle drei Kontakte stehen auf Bonded. Abgelesen wird in Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Maximum.">
 </div>
 
+<div class="solution-images" markdown="1">
+
+**Einordnen: Ein Stück oder alles verklebt?**
+
+| Rechnung | Trennfuge | Spannung Rohrinnenwand bei 4 MPa | bei 8 MPa |
+|---|---|---|---|
+| Ein Stück | keine, ein Körper | 66,2 MPa | 132,4 MPa |
+| **Alles verklebt** | **`Bonded` (Verbund)** | **66,3 MPa** | **132,6 MPa** |
+
+- Beide Modelle rechnen dasselbe: Eine verklebte Fuge verhält sich wie durchgehendes Material.
+- Der Test „Last verdoppeln“ geht in beiden auf. Verklebt bleibt die Rechnung linear.
+- Neu ist nur: Jede Fuge ist jetzt ein eigener Kontakt. Sie lässt sich einzeln auswerten und einzeln ändern.
+
+</div>
+
 ## Wer trägt die Kraft: Fuge oder Schraube?
 
 Der Innendruck drückt die Halbschalen auseinander. Wie groß ist diese Kraft je Schraube?
@@ -325,7 +340,7 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 
 <div class="solution-images" markdown="1">
 
-**Einordnen: Alles verklebt**
+**Einordnen: Wer trägt die Kraft?**
 
 <!-- kraftfluss-linear:start -->
 <div class="sg p5kl">
@@ -347,24 +362,12 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 .sg-text{margin:.2em 0 0;min-height:3em}
 .sg-text>span{display:none}
 .p5kl{max-width:860px}
-#p5kl-es:checked~.sg-schalter label[for=p5kl-es]{background:#009EE3;color:#fff;border-color:#009EE3}
-#p5kl-vk:checked~.sg-schalter label[for=p5kl-vk]{background:#009EE3;color:#fff;border-color:#009EE3}
-#p5kl-vk:focus-visible~.sg-schalter label[for=p5kl-vk]{outline:2px solid #009EE3}
-#p5kl-vk:checked~.sg-schalter .p5kl-h0{visibility:visible}
-#p5kl-vk:checked~.sg-schalter label[for=p5kl-es]{animation:sg-puls 1.6s infinite;border-color:#009EE3}
-.p5kl .p5kl-es{display:none}
-#p5kl-es:checked~svg .p5kl-es,#p5kl-es:checked~.sg-text .p5kl-es{display:inline}
-.p5kl .p5kl-vk{display:none}
-#p5kl-vk:checked~svg .p5kl-vk,#p5kl-vk:checked~.sg-text .p5kl-vk{display:inline}
-#p5kl-es:checked~svg{--ff:0}
-#p5kl-vk:checked~svg{--ff:0.9191}
+.p5kl .sg-schalter{display:none}
+.p5kl svg{--ff:0.9191}
 </style>
-<input type="radio" name="p5kl-es" id="p5kl-es">
-<input type="radio" name="p5kl-es" id="p5kl-vk" checked>
 <div class="sg-schalter">
-<span class="sg-gruppe"><span class="sg-gtitel">Verbindung</span><label for="p5kl-es"><span class="sg-los l p5kl-h0">Zum Vergleich: ein Stück<svg viewBox="0 0 34 30" width="34" height="30"><path d="M3,8 Q24,6 23,22" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round"/><path d="M18,19 L23,27 L28,19 z" fill="#7A858B"/></svg></span>Share Topology (ein Stück)</label><label for="p5kl-vk">Bonded (Verbund)</label></span>
 </div>
-<svg class="sg-bild" viewBox="0 0 860 380" width="860" role="img" aria-label="Schnitt durch Rohrwand und Flansch mit Schraube, daneben ein Balken für die Kraft an Fuge und Schraube. Alles verklebt: Die Fuge trägt 18 381 N, an der Schraube kommen 19 N an, zusammen 18 400 N wie in der Handrechnung. Ein Stück: ein Körper ohne Fuge, die Kraft lässt sich nicht messen.">
+<svg class="sg-bild" viewBox="0 0 860 380" width="860" role="img" aria-label="Schnitt durch Rohrwand und Flansch mit Schraube, daneben ein Balken für die Kraft an Fuge und Schraube. Alles verklebt: Die Fuge trägt 18 381 N, an der Schraube kommen 19 N an, zusammen 18 400 N wie in der Handrechnung.">
 <defs><marker id="p5kl-pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5kl-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
 <g font-family="Source Sans Pro, sans-serif">
 <g style="transform-origin:450px 190px;transform:rotate(calc(var(--kw,0) * 1deg));transition:transform .6s">
@@ -378,9 +381,6 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 <rect x="298" y="230" width="56" height="18" rx="2" fill="#004699"/>
 <line x1="190" y1="326" x2="190" y2="362" stroke="#E53009" stroke-width="3" marker-end="url(#p5kl-pr)"/>
 </g>
-<polygon class="p5kl-es" points="176,60 204,60 204,150 450,150 450,230 204,230 204,320 176,320" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
-<rect x="318" y="142" width="16" height="96" fill="#004699"/>
-<g class="p5kl-es" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="170" text-anchor="start">Kraftfluss wie verklebt,</text><text x="472" y="189" text-anchor="start">nur ohne Fläche zum Messen</text><path d="M468,176 Q440,180 376,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kl-pn)"/></g>
 <line class="p5kl-vk" x1="178" y1="190" x2="316" y2="190" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
 <line class="p5kl-vk" x1="336" y1="190" x2="448" y2="190" stroke="#00964E" stroke-width="5" stroke-linecap="round"/>
 <g class="p5kl-vk" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="150" text-anchor="start">Fuge verklebt:</text><text x="472" y="169" text-anchor="start">Sie trägt 18 381 N</text><path d="M486,176 Q472,186 454,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kl-pn)"/></g>
@@ -393,23 +393,17 @@ Jetzt messen Sie, wo diese Kraft in der FE-Rechnung ankommt:
 <text x="690" y="340" text-anchor="middle" font-size="16" font-weight="600" fill="#022541">Kraft an Fuge</text>
 <text x="690" y="358" text-anchor="middle" font-size="16" font-weight="600" fill="#022541">und Schraube</text>
 <g class="p5kl-vk" text-anchor="middle" font-size="17" font-weight="700"><text x="690" y="201.1" fill="#fff">Fuge</text><text x="690" y="223.1" fill="#fff">18 381 N</text><text x="690" y="78.0" fill="#004699">+ Schraube 19 N</text></g>
-<text class="p5kl-es" x="690" y="308" text-anchor="middle" font-size="16" font-style="italic" fill="#7A858B">nicht messbar</text>
 </g>
 </svg>
 <p class="sg-text">
-<span class="p5kl-vk"><strong>Alles verklebt:</strong> Fuge 18 381 N + Schraube 19 N = 18 400 N. Die FE-Rechnung bestätigt die Handrechnung. Größte Spannung: 66,3 MPa.</span>
-<span class="p5kl-es"><strong>Ein Stück:</strong> Die Spannung ist fast dieselbe (66,2 MPa), die Kraft verteilt sich also praktisch gleich. Ablesen lässt sie sich nur nicht: Ohne Kontakt fehlt die Fläche für die <code>Force Reaction</code>.</span>
+<span class="p5kl-t">Fuge 18 381 N + Schraube 19 N = 18 400 N. Die FE-Rechnung bestätigt die Handrechnung.</span>
 </p>
 </div>
 <!-- kraftfluss-linear:ende -->
 
-| Rechnung | Trennfuge | Rechnung | Spalt innen | Spannung Rohrinnenwand | Schraubenkraft |
-|---|---|---|---|---|---|
-| Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar (kein Kontakt) |
-| **Alles verklebt** | **`Bonded` (Verbund)** | **linear** | **0** | **66,3 MPa** | **19 N** |
-
-- Der Test „Last verdoppeln“: Bei Zeit 2 (8 MPa) stehen 132,6 MPa, wieder das Doppelte. Verklebt bleibt die Rechnung linear.
-- Mit Kontakten lässt sich jede Fuge einzeln ändern. Das nutzen Sie jetzt.
+- Die verklebte Fuge trägt fast die ganze Kraft, auf Zug. Die Schraube bekommt 19 N und hätte nichts zu tun.
+- Eine echte Trennfuge kann keinen Zug übertragen: Die Flansche liegen nur aufeinander.
+- Wenn die Schraube die Kraft tragen soll, dann braucht die Fuge eine Kontaktart, die abheben kann. Das rechnen Sie jetzt.
 
 </div>
 
