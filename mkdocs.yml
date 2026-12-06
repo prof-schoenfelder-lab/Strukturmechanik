@@ -286,10 +286,10 @@ nav:
                       - Bilder speichern: P5_Baugruppen_Auswertung/03_Auswertung/Bilder.md
                       - Duktil oder spröde: P5_Baugruppen_Auswertung/03_Auswertung/Festigkeit.md
               - Ausblick:
-                      - Nichtlinearitäten: P5_Baugruppen_Auswertung/04_Ausblick/Nichtlinearitaeten.md
                       - Zusatz, Knicken und Beulen: P5_Baugruppen_Auswertung/04_Ausblick/Beulen.md
                       - Meldungen lesen: P5_Baugruppen_Auswertung/04_Ausblick/Alltag.md
                       - Übersicht reale FEM: P5_Baugruppen_Auswertung/04_Ausblick/Herausforderungen.md
+                      - Nichtlinearitäten: P5_Baugruppen_Auswertung/04_Ausblick/Nichtlinearitaeten.md
               - Zusammenfassung: P5_Baugruppen_Auswertung/Zusammenfassung.md
       # <<< AUTO-NAV
       - HILFE:

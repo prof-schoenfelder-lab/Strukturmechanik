@@ -4,7 +4,7 @@ hide:
   - toc
 sektion: Ausblick
 title: Nichtlinearitäten
-order: 300
+order: 340
 kurz: "Zusammenfassung: linear, nichtlinear und wie es im Master weitergeht"
 thumb: images/Nichtlinearitaeten.excalidraw.png
 ---
@@ -152,4 +152,4 @@ Diese Veranstaltung endet mit der ersten nichtlinearen Rechnung. Von den drei Ur
 | Werkstoff | nur als Warnzeichen: Spannung über der Streckgrenze | Plastizität: Der Werkstoff fließt und bleibt verformt |
 | Geometrie | nur als Warnzeichen und in [Knicken und Beulen](Beulen.md) | große Verformungen: Die Form ändert sich so stark, dass sie die Steifigkeit ändert |
 
-Im Masterstudium geht es in der Spezialisierung Computational Mechanics genau mit diesen Themen weiter.
+Im Masterstudium geht es in der Spezialisierung Computational Mechanics genau mit diesen Themen weiter: Der Kurs heißt „Nichtlineare Strukturmechanik“.
