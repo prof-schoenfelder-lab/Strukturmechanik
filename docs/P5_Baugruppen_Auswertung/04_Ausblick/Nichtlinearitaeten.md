@@ -30,7 +30,7 @@ Nichtlinear heißt: Die Steifigkeit ändert sich mit der Last.
 |---|---|---|---|
 | Kontakt | Eine Fuge geht auf oder zu, ein Bauteil legt sich an | Trennfuge am Flanschrohr ab [„Fuge mit Reibung“](../01_Verbindungen/Kontakt_nichtlinear.md) | Kontaktart, die abheben kann ([Kontaktarten](../01_Verbindungen/Verbindungen.md#kontaktarten)) |
 | Geometrie | Die Verformung ist so groß, dass sie die Steifigkeit ändert | Angelrute, dünnes Blech, Rohr nach dem Knicken ([Knicken und Beulen](Beulen.md)) | `Analysis Settings → Large Deflection` |
-| Werkstoff | Spannung und Dehnung sind nicht mehr proportional | Fließen: Eine Büroklammer bleibt verbogen. Schraube am Flanschrohr bei [„Schraube vorgespannt“](../02_Schraube/Vorspannung.md): Nennspannung 724 MPa über der Dehngrenze von 640 MPa | Werkstoffmodell in den `Engineering Data` |
+| Werkstoff | Spannung und Dehnung sind nicht mehr proportional | Fließen: Eine Büroklammer bleibt verbogen. Schraube am Flanschrohr bei [„Schraube vorgespannt“](../02_Schraube/Vorspannung.md): Nennspannung 777 MPa über der Dehngrenze von 640 MPa | Werkstoffmodell in den `Engineering Data` |
 
 ## Was sich dann ändert
 

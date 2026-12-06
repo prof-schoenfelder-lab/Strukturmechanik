@@ -207,7 +207,7 @@ Verformung ansehen: im wahren Maßstab und überhöht, Klickwege unter [Ergebnis
 
 <!-- linear-last:start -->
 <figure style="text-align:center;">
-<svg viewBox="0 0 860 400" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links: Druck 4 MPa ergibt 66,2 MPa, Druck 8 MPa ergibt 132,4 MPa, beides mal 2. Rechts: Spannung über dem Druck als Gerade durch den Ursprung. Ein gerechneter Punkt legt die Gerade fest. Bei 250 MPa liegt die Streckgrenze, darüber gilt die Gerade nicht mehr.">
+<svg viewBox="0 0 860 400" width="860" style="max-width:100%;height:auto" role="img" aria-label="Links: Druck 4 MPa ergibt 66,2 MPa, Druck 8 MPa ergibt 132,4 MPa, beides mal 2. Rechts: Spannung über dem Druck als Gerade durch den Ursprung. Ein gerechneter Punkt legt die Gerade fest. Bei 250 MPa liegt die Streckgrenze, darüber gilt die Gerade nicht mehr. Sie endet auch, wenn die Verformung groß wird oder ein Kontakt aufgeht.">
 <defs><marker id="p5ll-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ll-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
 <g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
 <text x="95" y="40" text-anchor="middle" font-weight="700" fill="#022541">Innendruck</text>
@@ -251,6 +251,9 @@ Verformung ansehen: im wahren Maßstab und überhöht, Klickwege unter [Ergebnis
 <text x="628.0" y="223.5">8 MPa liegt auf der Geraden</text>
 <text x="727.9" y="61.8" text-anchor="end" fill="#E53009">Der Stahl fließt:</text>
 <text x="727.9" y="79.8" text-anchor="end" fill="#E53009">Die Gerade gilt nicht mehr</text>
+<text x="824.0" y="270.4" text-anchor="end">Sie endet auch, wenn die</text>
+<text x="824.0" y="288.4" text-anchor="end">Verformung groß wird</text>
+<text x="824.0" y="306.4" text-anchor="end">oder ein Kontakt aufgeht</text>
 </g>
 <text x="470" y="392" font-size="12" fill="#7A858B">Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026 · P5_Linear_Grafik.py</text>
 </g>
@@ -261,35 +264,48 @@ Verformung ansehen: im wahren Maßstab und überhöht, Klickwege unter [Ergebnis
 !!! tip "Erkenntnis: Das heißt linear"
     - Wenn eine Rechnung linear ist, dann verdoppelt sich mit der Last jedes Ergebnis an jeder Stelle.
     - Wenn eine Rechnung linear ist, dann genügt ein Lastschritt: Jede andere Last liegt auf der Geraden durch den Ursprung.
-    - Die lineare Rechnung nimmt an, dass diese Gerade immer weiter gilt. Wenn die Spannung die Streckgrenze erreicht (`Structural Steel`: 250 MPa), dann fließt der Stahl, und die lineare Rechnung stimmt nicht mehr. Sie rechnet trotzdem auf der Geraden weiter.
-    - Fließen ist eine von drei Grenzen. Die anderen sind große Verformungen und Kontakt, der aufgehen kann: [Nichtlinearitäten](../04_Ausblick/Nichtlinearitaeten.md). Ob die Rechnung mit Kontakten linear bleibt, ist der nächste Schritt.
+    - Die lineare Rechnung nimmt an, dass diese Gerade immer weiter gilt. Das stimmt nur in Grenzen:
+        - Wenn die Spannung die Streckgrenze erreicht (`Structural Steel`: 250 MPa), dann fließt der Stahl.
+        - Wenn die Verformung groß wird gegenüber den Abmessungen des Bauteils, dann ändern sich Form und Hebelarme.
+        - Wenn ein Kontakt aufgehen kann, dann ändert sich, wo die Bauteile tragen. Das ist der nächste Schritt.
+    - Wenn eine dieser Grenzen erreicht ist, dann rechnet die lineare Rechnung trotzdem auf der Geraden weiter, und das Ergebnis stimmt nicht mehr. Mehr dazu: [Nichtlinearitäten](../04_Ausblick/Nichtlinearitaeten.md).
 
 <!-- linear-steifigkeit:start -->
 <figure style="text-align:center;">
-<svg viewBox="0 0 860 300" width="860" style="max-width:100%;height:auto" role="img" aria-label="Doppelter E-Modul bei gleicher Last: Die Verformung halbiert sich von 0,0329 auf 0,0164 mm, die Spannung bleibt bei 66,2 MPa.">
+<svg viewBox="0 0 860 440" width="860" style="max-width:100%;height:auto" role="img" aria-label="Doppelter E-Modul bei gleicher Last: Die Verformung halbiert sich von 0,0329 auf 0,0164 mm, die Spannung bleibt bei 66,2 MPa. Das gilt, wenn die Last ein Druck oder eine Kraft ist. Ist die Last eine vorgegebene Verschiebung, dann bleibt die Verformung gleich und die Spannung verdoppelt sich.">
 <defs><marker id="p5ls-p009EE3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#009EE3"/></marker><marker id="p5ls-p7A858B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5ls-p022541" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#022541"/></marker></defs>
 <g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
-<text x="150" y="34" text-anchor="middle" font-weight="700" fill="#022541">E-Modul</text>
-<text x="430" y="34" text-anchor="middle" font-weight="700" fill="#022541">größte Gesamtverformung</text>
-<text x="710" y="34" text-anchor="middle" font-weight="700" fill="#022541">größte Vergleichsspannung</text>
-<rect x="40" y="52" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="74" text-anchor="middle" font-size="14" fill="#7A858B">Stahl</text><text x="150" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">200 000 MPa</text>
-<rect x="320" y="52" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="74" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0329 mm</text>
-<rect x="600" y="52" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="74" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
-<rect x="40" y="196" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="218" text-anchor="middle" font-size="14" fill="#7A858B">doppelt so steif</text><text x="150" y="248" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">400 000 MPa</text>
-<rect x="320" y="196" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="218" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="248" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0164 mm</text>
-<rect x="600" y="196" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="218" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="248" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
-<path d="M150,126 V188" fill="none" stroke="#022541" stroke-width="3" marker-end="url(#p5ls-p022541)"/><text x="162" y="166" text-anchor="start" font-size="22" font-weight="700" fill="#022541">× 2</text>
-<path d="M430,126 V188" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ls-p009EE3)"/><text x="442" y="166" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">÷ 2</text>
-<path d="M710,126 V188" fill="none" stroke="#7A858B" stroke-width="3" marker-end="url(#p5ls-p7A858B)"/><text x="722" y="166" text-anchor="start" font-size="22" font-weight="700" fill="#7A858B">bleibt gleich</text>
-<text x="40" y="292" font-size="12" fill="#7A858B">Zeile „Stahl“: Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026. Zweite Zeile umgerechnet · P5_Linear_Grafik.py</text>
+<text x="40" y="26" font-size="17" font-weight="700" fill="#022541">Last ist ein Druck oder eine Kraft (hier: Innendruck 4 MPa)</text>
+<text x="150" y="56" text-anchor="middle" font-weight="700" fill="#022541">E-Modul</text>
+<text x="430" y="56" text-anchor="middle" font-weight="700" fill="#022541">größte Gesamtverformung</text>
+<text x="710" y="56" text-anchor="middle" font-weight="700" fill="#022541">größte Vergleichsspannung</text>
+<rect x="40" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="90" text-anchor="middle" font-size="14" fill="#7A858B">Stahl</text><text x="150" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">200 000 MPa</text>
+<rect x="320" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="90" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0329 mm</text>
+<rect x="600" y="68" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="90" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="120" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
+<rect x="40" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="150" y="234" text-anchor="middle" font-size="14" fill="#7A858B">doppelt so steif</text><text x="150" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#022541">400 000 MPa</text>
+<rect x="320" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="430" y="234" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="430" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">0,0164 mm</text>
+<rect x="600" y="212" width="220" height="66" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/><text x="710" y="234" text-anchor="middle" font-size="14" fill="#7A858B">bei 4 MPa</text><text x="710" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#009EE3">66,2 MPa</text>
+<path d="M150,142 V204" fill="none" stroke="#022541" stroke-width="3" marker-end="url(#p5ls-p022541)"/><text x="162" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#022541">× 2</text>
+<path d="M430,142 V204" fill="none" stroke="#009EE3" stroke-width="3" marker-end="url(#p5ls-p009EE3)"/><text x="442" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#009EE3">÷ 2</text>
+<path d="M710,142 V204" fill="none" stroke="#7A858B" stroke-width="3" marker-end="url(#p5ls-p7A858B)"/><text x="722" y="182" text-anchor="start" font-size="22" font-weight="700" fill="#7A858B">bleibt gleich</text>
+<line x1="40" y1="306" x2="820" y2="306" stroke="#E2E8EC"/>
+<text x="40" y="336" font-size="17" font-weight="700" fill="#E53009">Achtung: Ist die Last eine vorgegebene Verschiebung, dann ist es umgekehrt</text>
+<rect x="40" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="150" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#022541">× 2</text>
+<rect x="320" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="430" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#7A858B">bleibt gleich</text>
+<rect x="600" y="352" width="220" height="44" rx="6" fill="#F2F6F9" stroke="#E2E8EC"/>
+<text x="710" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#E53009">× 2</text>
+<text x="40" y="432" font-size="12" fill="#7A858B">Zeile „Stahl“: Modell „Ein Stück“, Prüflauf 3 im Pool, 04.12.2026. Zweite Zeile und die Faktoren bei vorgegebener Verschiebung umgerechnet · P5_Linear_Grafik.py</text>
 </g>
 </svg>
 </figure>
 <!-- linear-steifigkeit:ende -->
 
 !!! tip "Erkenntnis: Auch die Steifigkeit wirkt linear"
-    - Wenn der E-Modul doppelt so groß ist, dann ist die Verformung halb so groß.
+    - Wenn die Last eine Kraft oder ein Druck ist und der E-Modul doppelt so groß, dann ist die Verformung halb so groß.
     - Wenn die Last eine Kraft oder ein Druck ist und alle Bauteile denselben Werkstoff haben, dann ändert der E-Modul die Spannung nicht.
+    - Wenn die Last eine vorgegebene Verschiebung ist (`Displacement`), dann ist es umgekehrt: Die Verformung bleibt, und die Spannung verdoppelt sich mit dem E-Modul.
 
 </div>
 
