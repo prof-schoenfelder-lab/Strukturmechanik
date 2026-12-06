@@ -118,9 +118,6 @@ Von den drei Kontakten ändern Sie nur die Trennfuge:
 </svg>
 </figure>
 
-!!! warning "Die Rechenzeit steigt"
-    Wenn ein Kontakt nichtlinear ist, dann rechnet Mechanical jeden Lastschritt in mehreren Durchläufen statt in einem. Die Rechnung dauert dadurch ein Mehrfaches der linearen. Im Pool sind es für dieses Modell mit zwei Lastschritten auf vier Kernen etwa zweieinhalb Minuten. Was in den Durchläufen passiert, steht unten bei [Warum mehrere Durchläufe?](#warum-mehrere-durchlaufe).
-
 <div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Trennfuge auf Reibung stellen">
 
   <div class="step">
@@ -129,56 +126,18 @@ Von den drei Kontakten ändern Sie nur die Trennfuge:
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Auf vier Kernen rechnen</p>
+    <p class="step-title" role="heading" aria-level="2">Vier Kerne einstellen</p>
     <p><code>Reiter Home → Solve → Cores: 4</code>. Nicht mehr, sonst reichen die Lizenzen im Pool nicht für alle.</p>
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Schraubenkraft ablesen</p>
-    <p>Die <code>Force Reaction</code> an der Schraube haben Sie schon angelegt. Nach dem Rechnen zeigt sie den neuen Wert, wieder der Anteil quer zur Fuge (y).</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spannung nur an der Rohrinnenwand auswerten</p>
-    <p>Eine zweite <code>Equivalent Stress</code> anlegen und auf die Rohrinnenwand beschränken: <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. Die Auswahl liegt schon im Archiv. Über das ganze Modell liegt das Maximum sonst an der verklebten Schraube (über 1000 MPa am Übergang vom Schaft zum Kopf, abhängig vom Netz) und sagt nichts über das Rohr.</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
-    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verformung in y: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Orientation: Y Axis</code>, dann auswerten.</p>
-    <p>In diesem Ergebnis mit <code>Reiter Result → Probe</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite anklicken, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende. Der Spalt ist die Differenz der beiden Werte.</p>
-    <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
-    <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
+    <p class="step-title" role="heading" aria-level="2">Rechnen</p>
+    <p><code>Reiter Home → Solve</code>. Im Pool dauert die Rechnung mit zwei Lastschritten auf vier Kernen etwa zweieinhalb Minuten, ein Mehrfaches der linearen.</p>
   </div>
 
 </div>
 
-<div class="wd-reihe" markdown="1">
-<div class="wd-links" markdown="1">
-
-### Die Schraubenkraft in N bei einem Druck von 4 MPa
-
-<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="4" data-answer="37273" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Nur die Trennfuge steht auf Frictional mit 0,12, Kopf und Mutter bleiben Bonded. Abgelesen wird der Betrag des Anteils in y an der Force Reaction des Kontakts Kopf an Flansch bei Zeit 1 (4 MPa).">
-</div>
-
-### Der Test: die Schraubenkraft in N bei 8 MPa (Zeit 2)
-
-Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen Sie erst, dann lesen Sie ab.
-
-<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="8" data-answer="74547" data-tolerance="3000" data-points="5" data-attempts="5" data-hints="Dieselbe Force Reaction am Kontakt Kopf an Flansch, im Fenster Tabular Data die Zeile für Zeit 2, Anteil in y als Betrag.">
-</div>
-
-</div>
-<div class="wertediagramm" data-diagramm="p5nl" data-x-titel="Innendruck in MPa" data-y-titel="Schraubenkraft in N" data-x-max="10" data-y-max="100000" data-frage="Wo landet der Punkt|bei 8 MPa?" data-erkenntnis="Wieder eine Gerade|durch den Ursprung"></div>
-</div>
-
-!!! info "Ihre erste nichtlineare Rechnung"
-    - Wo die Fuge Druck überträgt und wo sie aufgeht, steht nicht vorher fest. Mechanical muss es herausfinden: Die Rechnung ist nichtlinear.
-    - Mechanical bringt die Last deshalb in Teilschritten (`Substeps`) auf und wiederholt jeden, bis das Gleichgewicht stimmt.
-
-### Lastschritt oder Teilschritt?
-
-### Warum mehrere Durchläufe?
+### Warum dauert diese Rechnung länger?
 
 Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichung einmal. Bei der Fuge mit Reibung hängt die Steifigkeit davon ab, wo die Fuge trägt. Das zeigt aber erst das Ergebnis. Mechanical tastet sich deshalb heran:
 
@@ -255,8 +214,12 @@ Linear steht die Steifigkeit vor dem Rechnen fest: Mechanical löst die Gleichun
 </figure>
 <!-- nl-durchlauf:ende -->
 
-- Jeder Durchlauf (Iteration) kostet etwa so viel wie eine ganze lineare Rechnung. Daher die längere Rechenzeit.
-- Wie viele es waren, zeigt `Strukturbaum → Solution Information`, `Detailfenster → Solution Output: Force Convergence`: ein Punkt je Durchlauf.
+- Jeder Durchlauf (Iteration) kostet etwa so viel wie eine ganze lineare Rechnung.
+- Wie viele es waren, zeigt nach dem Rechnen `Strukturbaum → Solution Information`, `Detailfenster → Solution Output: Force Convergence`: ein Punkt je Durchlauf.
+
+### Lastschritt, Teilschritt, Durchlauf
+
+Mechanical bringt die Last dabei nicht auf einmal auf, sondern in Teilschritten. In jedem Teilschritt laufen die Durchläufe von oben ab.
 
 Lastschritte (`Steps`) kennen Sie von oben: Die legen Sie an. Teilschritte (`Substeps`) sind neu: Die bildet Mechanical innerhalb eines Lastschritts.
 
@@ -344,6 +307,47 @@ Lastschritte (`Steps`) kennen Sie von oben: Die legen Sie an. Teilschritte (`Sub
 
 - Die Zahl der Teilschritte wählt Mechanical selbst (`Analysis Settings → Auto Time Stepping: Program Controlled`). Sie lässt sich dort auch vorgeben.
 - Im Fenster `Tabular Data` steht nach dem Lösen eine Zeile je Teilschritt, zum Beispiel bei Zeit 0,2, 0,4, 0,7 und 1.
+
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft, Spannung und Spalt ablesen">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Schraubenkraft ablesen</p>
+    <p>Die <code>Force Reaction</code> an der Schraube haben Sie schon angelegt. Nach dem Rechnen zeigt sie den neuen Wert, wieder der Anteil quer zur Fuge (y).</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spannung nur an der Rohrinnenwand auswerten</p>
+    <p>Eine zweite <code>Equivalent Stress</code> anlegen und auf die Rohrinnenwand beschränken: <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. Die Auswahl liegt schon im Archiv. Über das ganze Modell liegt das Maximum sonst an der verklebten Schraube (über 1000 MPa am Übergang vom Schaft zum Kopf, abhängig vom Netz) und sagt nichts über das Rohr.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
+    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verformung in y: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Orientation: Y Axis</code>, dann auswerten.</p>
+    <p>In diesem Ergebnis mit <code>Reiter Result → Probe</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite anklicken, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende. Der Spalt ist die Differenz der beiden Werte.</p>
+    <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
+    <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
+  </div>
+
+</div>
+
+<div class="wd-reihe" markdown="1">
+<div class="wd-links" markdown="1">
+
+### Die Schraubenkraft in N bei einem Druck von 4 MPa
+
+<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="4" data-answer="37273" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Nur die Trennfuge steht auf Frictional mit 0,12, Kopf und Mutter bleiben Bonded. Abgelesen wird der Betrag des Anteils in y an der Force Reaction des Kontakts Kopf an Flansch bei Zeit 1 (4 MPa).">
+</div>
+
+### Der Test: die Schraubenkraft in N bei 8 MPa (Zeit 2)
+
+Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen Sie erst, dann lesen Sie ab.
+
+<div class="numeric-question" data-diagramm="p5nl" data-diagramm-x="8" data-answer="74547" data-tolerance="3000" data-points="5" data-attempts="5" data-hints="Dieselbe Force Reaction am Kontakt Kopf an Flansch, im Fenster Tabular Data die Zeile für Zeit 2, Anteil in y als Betrag.">
+</div>
+
+</div>
+<div class="wertediagramm" data-diagramm="p5nl" data-x-titel="Innendruck in MPa" data-y-titel="Schraubenkraft in N" data-x-max="10" data-y-max="100000" data-frage="Wo landet der Punkt|bei 8 MPa?" data-erkenntnis="Wieder eine Gerade|durch den Ursprung"></div>
+</div>
 
 ### Welche der Rechnungen ist nichtlinear?
 
