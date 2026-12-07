@@ -430,7 +430,7 @@ $$
 
 - $\sigma$: Spannung im Schaft in MPa
 - $F_S$: Schraubenkraft in N, `Working Load` bei Zeit 2
-- $A_s$: Spannungsquerschnitt in mm², bei M10 58 mm² (Tabelle in [Schrauben berechnen](Schraube.md))
+- $A_s$: Spannungsquerschnitt in mm². Für die Schraube M10 ist $A_s = 58\ \text{mm}^2$ (Tabelle in [Schrauben berechnen](Schraube.md)).
 - $S$: Sicherheit gegen Fließen, ohne Einheit
 - $R_{p0{,}2}$: Dehngrenze in MPa, bei Festigkeitsklasse 8.8 sind es 640 MPa
 
