@@ -81,11 +81,38 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Beam</code>, den Balken wählen. Der Probe liefert <code>Axial Force</code>, <code>Shear Force</code>, <code>Torque</code> und die Biegemomente an beiden Enden.</p>
   </div>
 
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spannung an der Rohrinnenwand</p>
+    <p>Wie bei „Schraube vorgespannt“: <code>Equivalent Stress</code> mit <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen, Spalte <code>Maximum</code>.</p>
+  </div>
+
 </div>
 
 - Eine Spannung zeigt Mechanical für diesen Balken nicht an. Sie folgt von Hand aus Kraft und Moment.
 
 Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit Balken.
+
+### Die größte Vergleichsspannung an der Rohrinnenwand in MPa bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="64.5" data-tolerance="1.3" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Maximum. Die Volumenschraube ist unterdrückt, der Balken mit Vorspannung trägt.">
+</div>
+
+<div class="solution-images" markdown="1">
+
+**Der letzte Vergleich: Spannung an der Rohrinnenwand bei 4 MPa**
+
+| Rechnung | Trennfuge | Schraube | Spalt innen | Spannung Rohrinnenwand |
+|---|---|---|---|---|
+| Ein Stück | ein Körper | keine | 0 | 66,2 MPa |
+| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 0 | 66,3 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 0,49 mm | 215 MPa |
+| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 0,47 mm | 207 MPa |
+| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **0,12 mm** | **64 MPa** |
+
+- Mit dem Balken bleibt die Fuge viel weiter zu, und die Spannung an der Rohrinnenwand liegt so niedrig wie im Rohr aus einem Stück.
+- Für die Spannung im Rohr ist der Balken hier also kein Ersatz für die Volumenschraube.
+
+</div>
 
 ### Was liefert auch der Balken?
 

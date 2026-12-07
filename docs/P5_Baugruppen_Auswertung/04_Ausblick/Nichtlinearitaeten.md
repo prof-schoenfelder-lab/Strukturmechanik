@@ -152,4 +152,8 @@ Diese Veranstaltung endet mit der ersten nichtlinearen Rechnung. Von den drei Ur
 | Werkstoff | nur als Warnzeichen: Spannung über der Streckgrenze | Plastizität: Der Werkstoff fließt und bleibt verformt |
 | Geometrie | nur als Warnzeichen und in [Knicken und Beulen](Beulen.md) | große Verformungen: Die Form ändert sich so stark, dass sie die Steifigkeit ändert |
 
-Im Masterstudium geht es in der Spezialisierung Computational Mechanics genau mit diesen Themen weiter: Der Kurs heißt „Nichtlineare Strukturmechanik“.
+Im Masterstudium geht es in der Spezialisierung Computational Mechanics genau mit diesen Themen weiter:
+
+- 1. Semester: Theorie der FEM
+- 2. Semester: Nichtlineare Strukturmechanik, mit den drei Ursachen aus der Tabelle oben
+- 3. Semester: Bauteilbewertung, zum Beispiel sprödes Versagen ([Duktil oder spröde](../03_Auswertung/Festigkeit.md))

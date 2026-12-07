@@ -277,6 +277,22 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 <div class="numeric-question" data-answer="206.8" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Maximum. Zeit 1 ist nur die Vorspannung, noch ohne Druck.">
 </div>
 
+<div class="solution-images" markdown="1">
+
+**Einordnen: Spannung an der Rohrinnenwand bei 4 MPa**
+
+| Rechnung | Trennfuge | Spalt innen | Spannung Rohrinnenwand |
+|---|---|---|---|
+| Ein Stück | ein Körper | 0 | 66,2 MPa |
+| Alles verklebt | `Bonded` (Verbund) | 0 | 66,3 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | 0,49 mm | 215 MPa |
+| **Schraube vorgespannt** | **`Frictional` (Reibung), 0,12, vorgespannt** | **0,47 mm** | **207 MPa** |
+
+- Wenn die Fuge aufgeht, dann biegt sich die Rohrwand auf: gut dreimal so viel Spannung wie im Rohr aus einem Stück.
+- Die Vorspannung senkt sie nur um 4 %, weil die Fuge trotzdem aufgeht.
+
+</div>
+
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Druck in der Trennfuge ansehen">
 
   <div class="step">
@@ -467,13 +483,119 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 
 **Was die vorgespannte Schraube zeigt**
 
-Die Kurve dazu steht oben im Diagramm.
+<!-- vorspannung-kippen:start -->
+<div class="sg p5vk">
+<style>
+.sg{margin:1em auto;text-align:center}
+.sg input{position:absolute;opacity:0;pointer-events:none}
+.sg-schalter{display:flex;gap:1.2em;justify-content:center;flex-wrap:wrap;align-items:center;margin:3.2em 0 .4em}
+.sg-schalter label{position:relative;display:inline-flex;align-items:center;gap:.5em;cursor:pointer;padding:.35em .8em;border:1px solid #E2E8EC;border-radius:6px;background:#F2F6F9;color:#022541;font-weight:600;user-select:none}
+.sg-gruppe{display:inline-flex;align-items:center;gap:.35em}
+.sg-gtitel{color:#022541;font-weight:600;margin-right:.2em}
+.sg-knopf{position:relative;width:38px;height:20px;border-radius:10px;background:#BEC3C6;transition:background .2s}
+.sg-knopf::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sg-los{position:absolute;bottom:calc(100% + 6px);white-space:nowrap;color:#7A858B;font-weight:400;font-style:italic;visibility:hidden}
+.sg-los.l{right:40%}
+.sg-los.r{left:40%}
+.sg-los svg{vertical-align:bottom}
+@keyframes sg-puls{0%{box-shadow:0 0 0 0 rgba(0,158,227,.55)}70%{box-shadow:0 0 0 10px rgba(0,158,227,0)}100%{box-shadow:0 0 0 0 rgba(0,158,227,0)}}
+.sg svg.sg-bild{max-width:100%;height:auto}
+.sg-text{margin:.2em 0 0;min-height:3em}
+.sg-text>span{display:none}
+.p5vk{max-width:860px}
+#p5vk-p0:checked~.sg-schalter label[for=p5vk-p0]{background:#009EE3;color:#fff;border-color:#009EE3}
+#p5vk-p1:checked~.sg-schalter label[for=p5vk-p1]{background:#009EE3;color:#fff;border-color:#009EE3}
+#p5vk-p4:checked~.sg-schalter label[for=p5vk-p4]{background:#009EE3;color:#fff;border-color:#009EE3}
+#p5vk-p4:focus-visible~.sg-schalter label[for=p5vk-p4]{outline:2px solid #009EE3}
+#p5vk-p0:checked~.sg-schalter .p5vk-h0{visibility:visible}
+#p5vk-p0:checked~.sg-schalter label[for=p5vk-p1]{animation:sg-puls 1.6s infinite;border-color:#009EE3}
+#p5vk-p1:checked~.sg-schalter .p5vk-h1{visibility:visible}
+#p5vk-p1:checked~.sg-schalter label[for=p5vk-p4]{animation:sg-puls 1.6s infinite;border-color:#009EE3}
+.p5vk .p5vk-p0{display:none}
+#p5vk-p0:checked~svg .p5vk-p0,#p5vk-p0:checked~.sg-text .p5vk-p0{display:inline}
+.p5vk .p5vk-p1{display:none}
+#p5vk-p1:checked~svg .p5vk-p1,#p5vk-p1:checked~.sg-text .p5vk-p1{display:inline}
+.p5vk .p5vk-p4{display:none}
+#p5vk-p4:checked~svg .p5vk-p4,#p5vk-p4:checked~.sg-text .p5vk-p4{display:inline}
+</style>
+<input type="radio" name="p5vk-p0" id="p5vk-p0" checked>
+<input type="radio" name="p5vk-p0" id="p5vk-p1">
+<input type="radio" name="p5vk-p0" id="p5vk-p4">
+<div class="sg-schalter">
+<span class="sg-gruppe"><span class="sg-gtitel">Innendruck</span><label for="p5vk-p0">0 MPa</label><label for="p5vk-p1"><span class="sg-los l p5vk-h0">Zum Ausprobieren hier klicken<svg viewBox="0 0 34 30" width="34" height="30"><path d="M3,8 Q24,6 23,22" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round"/><path d="M18,19 L23,27 L28,19 z" fill="#7A858B"/></svg></span>1 MPa</label><label for="p5vk-p4"><span class="sg-los r p5vk-h1"><svg viewBox="0 0 34 30" width="34" height="30" style="transform:scaleX(-1)"><path d="M3,8 Q24,6 23,22" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round"/><path d="M18,19 L23,27 L28,19 z" fill="#7A858B"/></svg>Jetzt 4 MPa</span>4 MPa</label></span>
+</div>
+<svg class="sg-bild" viewBox="0 0 860 380" width="860" role="img" aria-label="Schnitt durch Rohrwand und Flansch mit vorgespannter Schraube, daneben ein Balken für die Kraft in der Schraube. 0 MPa: Fuge zu, Schraubenkraft 29 600 N. 1 MPa: Schraubenkraft 29 690 N, die Fuge geht innen schon 0,08 mm auf. 4 MPa: Der Flansch kippt um die Zone außen neben der Bohrung, nur dort drückt die Fuge, innen 0,47 mm Spalt, Rohrwand 207 statt 66 MPa. Die Schraubenkraft steigt auf 45 046 N, über die Dehngrenze von 37 120 N.">
+<defs><marker id="p5vk-pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5vk-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
+<g font-family="Source Sans Pro, sans-serif">
+<g class="p5vk-p0">
+<polygon points="176.0,60.0 204.0,60.0 204.0,150.0 338.0,150.0 450.0,150.0 450.0,190.0 338.0,190.0 176.0,190.0" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="298.0,150.0 354.0,150.0 354.0,132.0 298.0,132.0" fill="#004699"/>
+</g>
+<g class="p5vk-p0">
+<polygon points="176.0,320.0 204.0,320.0 204.0,230.0 338.0,230.0 450.0,230.0 450.0,190.0 338.0,190.0 176.0,190.0" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="298.0,230.0 354.0,230.0 354.0,248.0 298.0,248.0" fill="#004699"/>
+</g>
+<g class="p5vk-p1">
+<polygon points="177.1,58.6 205.1,58.8 204.4,148.8 338.0,150.0 450.0,150.0 450.0,190.0 338.0,190.0 176.0,188.6" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="298.4,149.7 354.0,150.0 354.0,132.0 298.5,131.7" fill="#004699"/>
+<line x1="191.2" y1="52.7" x2="191.5" y2="16.7" stroke="#E53009" stroke-width="3" marker-end="url(#p5vk-pr)"/>
+<text x="216" y="40" fill="#E53009" font-size="17" font-weight="600">Betriebskraft 4600 N</text>
+</g>
+<g class="p5vk-p1">
+<polygon points="177.1,321.4 205.1,321.2 204.4,231.2 338.0,230.0 450.0,230.0 450.0,190.0 338.0,190.0 176.0,191.4" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="298.4,230.3 354.0,230.0 354.0,248.0 298.5,248.3" fill="#004699"/>
+<line x1="191.2" y1="327.3" x2="191.5" y2="363.3" stroke="#E53009" stroke-width="3" marker-end="url(#p5vk-pr)"/>
+</g>
+<g class="p5vk-p4">
+<polygon points="183.0,51.7 211.0,53.2 206.3,143.0 338.0,150.0 450.0,150.0 450.0,190.0 338.0,190.0 176.2,181.5" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="300.1,148.0 354.0,150.0 354.0,132.0 301.1,130.0" fill="#004699"/>
+<line x1="197.3" y1="46.4" x2="199.2" y2="10.5" stroke="#E53009" stroke-width="3" marker-end="url(#p5vk-pr)"/>
+<text x="216" y="40" fill="#E53009" font-size="17" font-weight="600">Betriebskraft 18 400 N</text>
+</g>
+<g class="p5vk-p4">
+<polygon points="183.0,328.3 211.0,326.8 206.3,237.0 338.0,230.0 450.0,230.0 450.0,190.0 338.0,190.0 176.2,198.5" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+<polygon points="300.1,232.0 354.0,230.0 354.0,248.0 301.1,250.0" fill="#004699"/>
+<line x1="197.3" y1="333.6" x2="199.2" y2="369.5" stroke="#E53009" stroke-width="3" marker-end="url(#p5vk-pr)"/>
+</g>
+<rect x="318" y="142" width="16" height="96" fill="#004699"/>
+<g class="p5vk-p4"><line x1="338" y1="190" x2="447" y2="190" stroke="#009EE3" stroke-width="6" stroke-linecap="round"/></g>
+<g class="p5vk-p0" fill="#7A858B" font-size="16" font-style="italic"><text x="60" y="196" text-anchor="start">Fuge zu</text><path d="M112,190 Q140,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p1" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="196" text-anchor="start">Fuge geht innen</text><text x="8" y="215" text-anchor="start">schon auf: 0,08 mm</text><path d="M146,190 Q160,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="30" y="196" text-anchor="start">Fuge geht innen</text><text x="30" y="215" text-anchor="start">auf: 0,47 mm</text><path d="M128,190 Q150,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="60" y="92" text-anchor="start">Rohrwand:</text><text x="60" y="111" text-anchor="start">207 MPa</text><text x="60" y="130" text-anchor="start">statt 66 MPa</text><path d="M118,136 Q150,150 170,150" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="468" y="116" text-anchor="start">Flansch kippt um</text><text x="468" y="135" text-anchor="start">die Zone außen</text><text x="468" y="154" text-anchor="start">neben der Bohrung</text><path d="M500,178 Q480,188 368,186" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<text class="p5vk-p4" x="346" y="216" fill="#009EE3" font-size="16" font-weight="600">nur hier Druck</text>
+<line x1="614" y1="330" x2="736" y2="330" stroke="#2E3639" stroke-width="1.5"/>
+<rect x="640" y="176.1" width="70" height="153.9" fill="#004699"/>
+<text class="p5vk-p0" x="675" y="198.1" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">29 600 N</text>
+<text class="p5vk-p1" x="675" y="197.6" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">29 690 N</text>
+<rect class="p5vk-p4" x="640" y="95.8" width="70" height="80.3" fill="#E53009"/>
+<text class="p5vk-p4" x="675" y="117.8" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">45 046 N</text>
+<text class="p5vk-p4" x="675" y="159.8" text-anchor="middle" font-size="15" fill="#fff">+ 15 446 N</text>
+<line x1="614" y1="176.1" x2="736" y2="176.1" stroke="#004699" stroke-width="2"/>
+<text x="742" y="174.1" font-size="15" fill="#004699" font-weight="600">Vorspannkraft</text>
+<text x="742" y="191.1" font-size="15" fill="#004699">29 600 N</text>
+<line x1="614" y1="137.0" x2="736" y2="137.0" stroke="#022541" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="742" y="135.0" font-size="15" fill="#022541" font-weight="600">Dehngrenze</text>
+<text x="742" y="152.0" font-size="15" fill="#022541">37 120 N</text>
+<line x1="614" y1="80.4" x2="736" y2="80.4" stroke="#7A858B" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="742" y="78.4" font-size="15" fill="#7A858B" font-weight="600">Vorspannkraft +</text>
+<text x="742" y="95.4" font-size="15" fill="#7A858B" font-weight="600">Betriebskraft</text>
+<text x="742" y="112.4" font-size="15" fill="#7A858B">48 000 N</text>
+<text x="675" y="350" text-anchor="middle" font-size="16" font-weight="600" fill="#004699">Kraft in der</text>
+<text x="675" y="368" text-anchor="middle" font-size="16" font-weight="600" fill="#004699">Schraube</text>
+</g>
+</svg>
+<p class="sg-text">
+<span class="p5vk-p0"><strong>Nur Vorspannung:</strong> Die Schraube zieht die Flansche mit 29 600 N zusammen.</span>
+<span class="p5vk-p1"><strong>1 MPa:</strong> Die Schraubenkraft bleibt fast gleich, wie erwartet. Innen geht die Fuge aber schon auf.</span>
+<span class="p5vk-p4"><strong>4 MPa:</strong> Von 18 400 N Betriebskraft kommen 15 446 N in der Schraube an, also fast alles. Sie trägt mehr, als die Dehngrenze erlaubt.</span>
+</p>
+</div>
+<!-- vorspannung-kippen:ende -->
 
-- Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
-- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N: Von der Betriebskraft (18 400 N) kommen 15 446 N in der Schraube an, also fast alles. Der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist mit 207 MPa fast so hoch wie ohne Vorspannung (215 MPa).
-- Die Vorspannkraft von 29 600 N reicht an diesem Flansch also nicht, um die Fuge bei 4 MPa geschlossen zu halten.
-- Der Grund ist der Hebel aus „Fuge mit Reibung“: Die Last greift neben der Schraube an. Die Flansche drücken nur noch außen neben der Bohrung aufeinander und kippen um diese Zone. Das Verspannungsschaubild gilt für eine Last in der Schraubenachse.
-- 45 046 N auf dem Spannungsquerschnitt von 58 mm² sind 777 MPa Nennspannung, mehr als die Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.
+- Wenn die Last neben der Schraube angreift, dann kippt der Flansch, und die Fuge geht trotz Vorspannung auf. Das Verspannungsschaubild aus [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt) gilt nur für eine Last in der Schraubenachse.
+- Dehngrenze der Schraube: 640 MPa auf 58 mm² Spannungsquerschnitt sind 37 120 N. Bei 4 MPa trägt sie 45 046 N, so hält die Verbindung nicht.
 - Daraus folgt die Regel: Eine Schraubenverbindung wird so ausgelegt, dass die Fuge im Betrieb nicht klafft.
 
 <figure style="text-align:center;">

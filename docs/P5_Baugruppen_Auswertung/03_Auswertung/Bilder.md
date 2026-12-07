@@ -36,6 +36,11 @@ Ein Bildschirmfoto reicht für eine Notiz. Für einen Bericht oder eine Abschlus
   </div>
 
   <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Schrift größer machen</p>
+    <p><code>Font Magnification Factor</code> erhöhen. In einem Bericht oder einer Abschlussarbeit wird das Bild meist verkleinert, mit der normalen Schrift sind Legende und Werte dann nicht mehr lesbar.</p>
+  </div>
+
+  <div class="step">
     <p class="step-title" role="heading" aria-level="2">Speichern</p>
     <p>Als Dateityp PNG wählen und einen Namen vergeben, der sagt, was das Bild zeigt.</p>
   </div>
@@ -45,12 +50,12 @@ Ein Bildschirmfoto reicht für eine Notiz. Für einen Bericht oder eine Abschlus
 <!-- ENTWURF: Bildschirmfoto des Fensters Image to File Preferences aus 2025 R2 ergänzen. -->
 
 - Mechanical merkt sich die Einstellungen für das nächste Bild.
-- Die Schrift der Legende lässt sich im selben Fenster vergrößern (`Font Magnification Factor`).
 - `Image` im Strukturbaum ist ein festes Bildschirmfoto, so wie in [Praktikum 3](../../P3_Vernetzung/02_ANSYS_Umsetzung/Ergebnis_Tracking.md) benutzt. `Figure` merkt sich nur Ansicht und Skala und zeigt immer das aktuelle Ergebnis.
 
 ## Was auf ein Ergebnisbild gehört
 
 - [ ] Farblegende mit Einheit
+- [ ] Schrift so groß, dass sie im verkleinerten Bild noch lesbar ist
 - [ ] Größter Wert als Zahl, mit Etikett an der Stelle
 - [ ] Bei Verformungen: Ausgangsgeometrie und Maßstab
 - [ ] Eine Ansicht, in der man die Stelle erkennt: erst die Übersicht, dann das Detail

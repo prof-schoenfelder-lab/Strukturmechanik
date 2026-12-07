@@ -48,13 +48,13 @@ Hier noch mal die wichtigsten Kernaussagen des fünften Praktikums:
     <p><strong>1. Grenze:</strong> in der Legende den zweiten Wert von oben doppelklicken und eintippen.</p>
     <p><strong>2. Lokale Maxima:</strong> <code>Rechtsklick Grafikfenster → Create Local Max Probes</code>, jede Spitze erklären.</p>
     <p><strong>3. Vergleich:</strong> gleiche Skala über <code>Rechtsklick Legende → Named Legends</code>.</p>
-    <p><strong>4. Bild:</strong> <code>Reiter Home → Images → Image to File</code>, ohne <code>Current Graphics Display</code>, mit <code>4:1</code> und weißem Hintergrund.</p>
+    <p><strong>4. Bild:</strong> <code>Reiter Home → Images → Image to File</code>, ohne <code>Current Graphics Display</code>, mit <code>4:1</code>, weißem Hintergrund und größerer Schrift (<code>Font Magnification Factor</code>).</p>
   </div>
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Duktil oder spröde</p>
     <p>Wenn der Werkstoff duktil ist (Stahl), dann zählt die Vergleichsspannung nach von Mises gegen die Streckgrenze.</p>
-    <p>Wenn der Werkstoff spröde ist (Grauguss), dann zählt die größte Hauptspannung (<code>Maximum Principal</code>) gegen die Zugfestigkeit. Druck ist für ihn weniger gefährlich.</p>
+    <p>Wenn der Werkstoff spröde ist (Grauguss), dann zählt die 1. Hauptspannung (<code>Maximum Principal</code>), also die Zugspannung, gegen die Zugfestigkeit.</p>
   </div>
 
   <div class="step">
