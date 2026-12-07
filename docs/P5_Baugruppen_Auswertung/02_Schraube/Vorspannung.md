@@ -263,6 +263,20 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 <div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation in y bei Zeit 2 (4 MPa), die beiden Eckpunkte der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0. Der Spalt ist die Differenz der beiden Werte.">
 </div>
 
+<div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spannung an der Rohrinnenwand auswerten">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spannung an der Rohrinnenwand</p>
+    <p>Wie bei „Fuge mit Reibung“: <code>Equivalent Stress</code> mit <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen, Spalte <code>Maximum</code>.</p>
+  </div>
+
+</div>
+
+### Die größte Vergleichsspannung an der Rohrinnenwand in MPa bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="206.8" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Maximum. Zeit 1 ist nur die Vorspannung, noch ohne Druck.">
+</div>
+
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Druck in der Trennfuge ansehen">
 
   <div class="step">
@@ -456,7 +470,7 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 Die Kurve dazu steht oben im Diagramm.
 
 - Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
-- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N: Von der Betriebskraft (18 400 N) kommen 15 446 N in der Schraube an, also fast alles. Der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist 207 MPa.
+- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N: Von der Betriebskraft (18 400 N) kommen 15 446 N in der Schraube an, also fast alles. Der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist mit 207 MPa fast so hoch wie ohne Vorspannung (215 MPa).
 - Die Vorspannkraft von 29 600 N reicht an diesem Flansch also nicht, um die Fuge bei 4 MPa geschlossen zu halten.
 - Der Grund ist der Hebel aus „Fuge mit Reibung“: Die Last greift neben der Schraube an. Die Flansche drücken nur noch außen neben der Bohrung aufeinander und kippen um diese Zone. Das Verspannungsschaubild gilt für eine Last in der Schraubenachse.
 - 45 046 N auf dem Spannungsquerschnitt von 58 mm² sind 777 MPa Nennspannung, mehr als die Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.
