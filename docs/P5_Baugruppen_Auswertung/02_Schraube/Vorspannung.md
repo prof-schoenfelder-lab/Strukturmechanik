@@ -220,12 +220,12 @@ Fünf Größen, die leicht durcheinandergehen:
 
 `Working Load` zeigt in Schritt 1 den Wert 0: Dort ist die Kraft vorgegeben und nicht berechnet.
 
-!!! info "Erwartung nach der Regel aus „Schrauben berechnen“"
-    Wenn die Fuge zu bleibt, dann kommt nur das Kraftverhältnis 0,17 der Betriebskraft in der Schraube an:
+!!! info "Erwartung nach „Schrauben berechnen“"
+    Wenn die Fuge zu bleibt, dann kommt nur ein kleiner Teil der Betriebskraft in der Schraube an:
 
     | Größe | Erwartung |
     |---|---|
-    | Schraubenkraft bei 4 MPa | 29 600 N + 0,17 · 18 400 N = 32 700 N |
+    | Schraubenkraft bei 4 MPa | wenig über 29 600 N |
     | Spalt an der Rohrinnenseite | 0 („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft auswerten">
@@ -242,7 +242,7 @@ Fünf Größen, die leicht durcheinandergehen:
 <div class="numeric-question" data-diagramm="p5vs" data-diagramm-x="4" data-answer="45046" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension, Working Load in der Zeile für Zeit 2. Schritt 1 Load mit 29 600 N, Schritt 2 Lock, Druck 0, 0, 4 MPa, alle drei Kontakte Frictional mit 0,12.">
 </div>
 
-Erwartet waren 32 700 N. Woher der Unterschied kommt, zeigen der Spalt, der Test in Abschnitt 5 und die Kurve danach.
+Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spalt, der Test in Abschnitt 5 und die Kurve danach.
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
@@ -313,7 +313,7 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 
 <!-- schraubenkraft-diagramm:start -->
 <figure style="text-align:center;">
-<svg viewBox="0 0 860 430" width="860" style="max-width:100%;height:auto" role="img" aria-label="Schraubenkraft über dem Innendruck. Vorgespannt: bis 1 MPa 29 600 N, dann immer steiler, bei 8 MPa 79 326 N. Ohne Vorspannung: Gerade durch den Ursprung, 74 547 N bei 8 MPa. Handrechnung mit dem Kraftverhältnis 0,17: flache Gerade von 29 600 auf 35 856 N.">
+<svg viewBox="0 0 860 430" width="860" style="max-width:100%;height:auto" role="img" aria-label="Schraubenkraft über dem Innendruck. Vorgespannt: bis 1 MPa 29 600 N, dann immer steiler, bei 8 MPa 79 326 N. Ohne Vorspannung: Gerade durch den Ursprung, 74 547 N bei 8 MPa. Erwartung, wenn die Fuge zu bleibt: flache Gerade von 29 600 auf 35 856 N.">
 <defs><marker id="p5sk-pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker></defs>
 <g font-family="Source Sans Pro, sans-serif" font-size="15" fill="#2E3639">
 <line x1="96.0" y1="344.0" x2="96.0" y2="24" stroke="#E2E8EC"/>
@@ -364,8 +364,8 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 <text x="626.0" y="30.8" font-weight="700" fill="#009EE3">vorgespannt</text>
 <text x="626.0" y="68.0" font-weight="700" fill="#004699">ohne Vorspannung</text>
 <text x="626.0" y="86.0" font-size="14" fill="#004699">(Fuge mit Reibung)</text>
-<text x="626.0" y="198.4" font-weight="700" fill="#022541">Handrechnung</text>
-<text x="626.0" y="216.4" font-size="14" fill="#022541">(Kraftverhältnis 0,17)</text>
+<text x="626.0" y="198.4" font-weight="700" fill="#022541">Erwartung</text>
+<text x="626.0" y="216.4" font-size="14" fill="#022541">(Fuge bleibt zu)</text>
 <g fill="#7A858B" font-size="16" font-style="italic"><text x="100" y="56">Bis 1 MPa bleibt die Kraft</text><text x="100" y="75">bei der Vorspannkraft</text><path d="M150,84 Q150,150 156.2,215.6" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5sk-pn)"/></g>
 <g fill="#7A858B" font-size="16" font-style="italic"><text x="300" y="300">Fuge innen weit offen: Die Kraft</text><text x="300" y="319">steigt wie ohne Vorspannung</text><path d="M420,282 Q440,250 479.5,108.4" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5sk-pn)"/></g>
 <text x="96" y="408" font-size="12" fill="#7A858B">FE-Rechnung: Schraube vorgespannt und Fuge mit Reibung (Kopf und Mutter Bonded),</text>
@@ -383,7 +383,7 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
     - Der Test zeigt es: Von 0 auf 4 MPa steigt die Schraubenkraft um 15 446 N, von 4 auf 8 MPa um 34 280 N. Doppelte Last heißt hier nicht doppeltes Ergebnis.
     - Wenn eine Rechnung nichtlinear ist, dann lässt sich nicht von einer Last auf eine andere umrechnen: Jede Last muss gerechnet werden.
     - Ohne Vorspannung ist die Fuge von Anfang an offen. Die Rechnung ist auch dort nichtlinear, das Ergebnis wächst aber gleichmäßig mit der Last.
-    - Die Handrechnung trifft nur den Anfang: Sie kennt den Hebel am Flansch nicht.
+    - Die Erwartung aus „Schrauben berechnen“ trifft nur den Anfang: Sie kennt den Hebel am Flansch nicht.
 
 ## Verständnis
 
@@ -397,11 +397,11 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5s1_b" name="p5s1">
-      <label for="p5s1_b">Etwa ein Sechstel, wie nach dem Kraftverhältnis 0,17</label>
+      <label for="p5s1_b">Ein kleiner Teil, wie in „Schrauben berechnen“</label>
     </div>
     <div class="mc-option" data-value="C">
       <input type="checkbox" id="p5s1_c" name="p5s1">
-      <label for="p5s1_c">Der größte Teil, viel mehr als nach dem Kraftverhältnis 0,17</label>
+      <label for="p5s1_c">Der größte Teil, viel mehr als nach „Schrauben berechnen“ erwartet</label>
     </div>
   </div>
 </div>
@@ -450,8 +450,8 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 
 Die Kurve dazu steht oben im Diagramm.
 
-- Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es das [Kraftverhältnis](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
-- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N statt der erwarteten 32 700 N, der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist 207 MPa.
+- Bis etwa 1 MPa bleibt die Schraubenkraft bei der Vorspannkraft, wie es [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt) erwarten lässt. Die Fuge öffnet sich an der Rohrseite aber schon jetzt (0,08 mm bei 1 MPa).
+- Danach geht die Fuge von der Rohrseite her immer weiter auf, und die Schraubenkraft steigt fast so steil wie ohne Vorspannung (rund 8000 N je MPa). Bei 4 MPa sind es 45 046 N: Von der Betriebskraft (18 400 N) kommen 15 446 N in der Schraube an, also fast alles. Der Spalt ist mit 0,47 mm fast so groß wie ohne Vorspannung (0,49 mm). Die größte Vergleichsspannung an der Rohrinnenwand ist 207 MPa.
 - Die Vorspannkraft von 29 600 N reicht an diesem Flansch also nicht, um die Fuge bei 4 MPa geschlossen zu halten.
 - Der Grund ist der Hebel aus „Fuge mit Reibung“: Die Last greift neben der Schraube an. Die Flansche drücken nur noch außen neben der Bohrung aufeinander und kippen um diese Zone. Das Verspannungsschaubild gilt für eine Last in der Schraubenachse.
 - 45 046 N auf dem Spannungsquerschnitt von 58 mm² sind 777 MPa Nennspannung, mehr als die Dehngrenze von 640 MPa: Die Verbindung ist so nicht haltbar.

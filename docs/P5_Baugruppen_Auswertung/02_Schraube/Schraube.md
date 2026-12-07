@@ -5,7 +5,7 @@ hide:
 sektion: Schrauben
 title: Schrauben berechnen
 order: 110
-kurz: Vorspannkraft, Kraftverhältnis und vier Arten, eine Schraube zu modellieren
+kurz: Warum die Schraube wenig abbekommt, Vorspannkraft und vier Arten, eine Schraube zu modellieren
 thumb: images/Modellklassen.excalidraw.png
 ---
 
@@ -168,18 +168,6 @@ Eine Schraube wird beim Anziehen gedehnt und presst die Bauteile zusammen. Diese
     Wenn eine Schraube vorgespannt ist und die Fuge zu bleibt, dann kommt nur ein kleiner Teil der Betriebskraft in der Schraube an. Wenn die Fuge klafft, dann trägt die Schraube alles. Am [Flanschrohr](Vorspannung.md) sehen Sie gleich, was passiert, wenn die Last neben der Schraube angreift.
 
     Wenn die Schraube im Bauteil vorgespannt ist, dann muss die Vorspannkraft mit ihrem wirklichen Wert auch im Modell stehen. Sonst stimmen Schraubenkraft, Spalt und Spannungen in der Rechnung nicht.
-
-Den Anteil, der in der Schraube ankommt, nennt man Kraftverhältnis. Hier ist es 0,17:
-
-$$
-F_{SA} = \Phi \cdot F_A
-$$
-
-- $F_{SA}$: Zusatzkraft in der Schraube in N
-- $\Phi$: Kraftverhältnis, ohne Einheit, hier 0,17
-- $F_A$: Betriebskraft in Richtung der Schraubenachse in N
-
-Mit den Zahlen der Grafik: $F_{SA} = 0{,}17 \cdot 10\,000\ \text{N} = 1700\ \text{N}$. Die Schraubenkraft steigt damit von 29 600 N auf 31 300 N.
 
 ## Wie groß ist die Vorspannkraft?
 
