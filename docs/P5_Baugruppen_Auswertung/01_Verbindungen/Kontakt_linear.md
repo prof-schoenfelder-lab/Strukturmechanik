@@ -233,6 +233,7 @@ Vor dem Rechnen stellen Sie ein, dass Mechanical die Kräfte an den Kontakten sp
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Nodal Forces einschalten</p>
     <p><code>Strukturbaum → Analysis Settings</code>, dann <code>Detailfenster → Output Controls → Nodal Forces: Yes</code>. Ohne diese Einstellung meldet Mechanical später: <code>Probe result needs Nodal Forces</code>.</p>
+    <p>Wenn schon gerechnet ist, dann nach dem Umstellen neu rechnen (<code>Solve</code>). Die Kräfte an den Knoten werden nur beim Rechnen gespeichert, nachträglich auswerten reicht nicht.</p>
   </div>
 
 </div>
