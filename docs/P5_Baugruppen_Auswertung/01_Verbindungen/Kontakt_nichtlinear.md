@@ -354,18 +354,23 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
-    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verformung in y: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Orientation: Y Axis</code>, dann auswerten.</p>
-    <p>In diesem Ergebnis mit <code>Reiter Result → Probe</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite anklicken, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende. Der Spalt ist die Differenz der beiden Werte.</p>
+    <p class="step-title" role="heading" aria-level="2">Eckpunkte wählen</p>
+    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verschiebung in y an den beiden Eckpunkten der Fuge an der Rohrinnenseite, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende.</p>
     <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
     <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Deformation</code>, <code>Detailfenster → Geometry</code>: die beiden Punkte übernehmen (<code>Apply</code>), <code>Result Selection: Y Axis</code>, dann auswerten.</p>
+    <p>Mit <code>Spatial Resolution: Use Maximum</code> zeigt die Probe den oberen Punkt, mit <code>Use Minimum</code> den unteren. Beide Werte bei Zeit 1 ablesen, nach dem Umstellen neu auswerten. Der Spalt ist die Differenz.</p>
   </div>
 
 </div>
 
 ### Der Spalt an der Rohrinnenseite in mm bei einem Druck von 4 MPa
 
-<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation in y bei Zeit 1 (4 MPa). Mit Probe die beiden Eckpunkte der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0 anklicken. Der Spalt ist die Differenz der beiden Werte.">
+<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Probe Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Result Selection Y Axis, Zeit 1 (4 MPa). Use Maximum zeigt den oberen, Use Minimum den unteren Wert. Der Spalt ist die Differenz.">
 </div>
 
 ### Welche der Rechnungen ist nichtlinear?

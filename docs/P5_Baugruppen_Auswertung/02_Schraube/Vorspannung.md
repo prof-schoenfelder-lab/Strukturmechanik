@@ -253,14 +253,14 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spalt</p>
-    <p>Wie bei „Fuge mit Reibung“: in <code>Directional Deformation</code> mit <code>Orientation: Y Axis</code> die beiden Eckpunkte der Fuge an der Rohrinnenseite mit <code>Probe</code> ablesen, an der Symmetrieebene quer zum Rohr (z = 0), bei Zeit 2. Der Spalt ist die Differenz.</p>
+    <p>Wie bei „Fuge mit Reibung“: <code>Rechtsklick Strukturbaum Solution → Insert → Probe → Deformation</code> an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene quer zum Rohr (z = 0), <code>Result Selection: Y Axis</code>. Bei Zeit 2 mit <code>Spatial Resolution: Use Maximum</code> den oberen und mit <code>Use Minimum</code> den unteren Wert ablesen. Der Spalt ist die Differenz.</p>
   </div>
 
 </div>
 
 ### Der Spalt an der Rohrinnenseite in mm bei 4 MPa (Zeit 2)
 
-<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation in y bei Zeit 2 (4 MPa), die beiden Eckpunkte der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0. Der Spalt ist die Differenz der beiden Werte.">
+<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Probe Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Result Selection Y Axis, Zeit 2 (4 MPa). Use Maximum zeigt den oberen, Use Minimum den unteren Wert. Der Spalt ist die Differenz.">
 </div>
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spannung an der Rohrinnenwand auswerten">
