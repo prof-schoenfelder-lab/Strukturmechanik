@@ -40,10 +40,10 @@ Gerechnet wird erst mit Vorspannung. Ohne sie ändert sich gegenüber „Fuge mi
 
 Bisher war die Reihenfolge der Lastschritte egal, jetzt zählt sie: erst anziehen, dann Druck.
 
-| Schritt (`Steps`) | Zeit (`Time`) | Schraube | Innendruck |
+| Schritt (`Steps`) | Zeit (`Time`) | Schraubenvorspannung | Innendruck |
 |---|---|---|---|
-| 1 | 1 | anziehen auf 29 600 N | 0 MPa |
-| 2 | 2 | Mutter bleibt stehen | 4 MPa |
+| 1 | 1 | `Load`: anziehen auf 29 600 N | 0 MPa |
+| 2 | 2 | `Lock`: Mutter bleibt stehen | 4 MPa |
 
 Die Zeit ist das Ende des Schritts, so steht es auch im Fenster `Tabular Data`. Dort gibt es zusätzlich die Startzeile mit Zeit 0.
 
