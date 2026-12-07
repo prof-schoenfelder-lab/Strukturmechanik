@@ -251,7 +251,7 @@
 
   // Fragenkatalog (aus /api/questions, ohne Antworten), 6h im localStorage gecacht.
   // KATALOG_STAND hochzählen, wenn Fragen umziehen oder wegfallen: Dann laden alle Browser den Katalog sofort neu.
-  var KATALOG_STAND = 4;
+  var KATALOG_STAND = 5;
   function cachedCatalog() {
     try {
       var rec = safeJSONParse(localStorage.getItem('ac_qcatalog'));
