@@ -6,7 +6,7 @@ sektion: Ergebnisse prüfen und darstellen
 title: Ergebnisse prüfen
 order: 210
 kurz: Fünf Schritte nach jeder Rechnung, von der Verformung bis zur Bewertung
-thumb: images/Flanschrohr_AutoScale.png
+thumb: images/Rahmen_AutoScale.png
 ---
 
 # :material-clipboard-check-outline: Ergebnisse prüfen
@@ -45,9 +45,9 @@ Ein Farbbild ist noch kein Ergebnis. Nach jeder Rechnung steht dieselbe Reihenfo
 ## Verformung: Ausgangsgeometrie und Maßstab
 
 <figure style="text-align:center;">
-  <img src="../images/Flanschrohr_TrueScale.png" alt="Flanschrohr als ein Stück bei 8 MPa im wahren Maßstab: die Verformung von 0,066 mm ist nicht zu sehen" width="440">
-  <img src="../images/Flanschrohr_AutoScale.png" alt="Dasselbe Ergebnis 130-fach überhöht mit der Ausgangsgeometrie als Drahtgitter: die Halbschale geht oben auseinander, unten am Lager bewegt sie sich nicht" width="440">
-  <figcaption>Flanschrohr, „Ein Stück“ bei 8 MPa: links im wahren Maßstab, rechts 130-fach überhöht mit Ausgangsgeometrie</figcaption>
+  <img src="../images/Rahmen_TrueScale.png" alt="Fahrradrahmen im wahren Maßstab: die Verformung von höchstens 0,37 mm ist nicht zu sehen" width="440">
+  <img src="../images/Rahmen_AutoScale.png" alt="Dasselbe Ergebnis 320-fach überhöht, die Ausgangsgeometrie liegt durchscheinend dahinter: der Rahmen schwenkt nach unten, am stärksten an den Ausfallenden" width="440">
+  <figcaption>Trekkingrahmen aus Praktikum 2, größte Verformung 0,37 mm: links im wahren Maßstab, rechts 320-fach überhöht mit Ausgangsgeometrie</figcaption>
 </figure>
 
 - Mechanical zeigt die Verformung meist überhöht, damit man sie sieht. Die Form stimmt dann, die Größe täuscht.

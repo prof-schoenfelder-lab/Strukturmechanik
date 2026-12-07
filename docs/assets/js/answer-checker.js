@@ -1021,7 +1021,8 @@
     function submit() {
       if (attempts >= attemptsAllowed) { reveal(); return; }
       var raw = input && input.value;
-      if (typeof raw === 'string') raw = raw.trim().replace(',', '.');
+      // Leerzeichen als Tausendertrenner (37 273) entfernen, sonst liest parseFloat nur 37
+      if (typeof raw === 'string') raw = raw.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
       // If nothing was entered (empty string or whitespace) or parsing yields NaN,
       // do NOT count this as an attempt. Prompt the user to enter a number.
       if (!raw) { fb.innerHTML = '<span class="numeric-wrong">Bitte eine Zahl eingeben.</span>'; updateUI(); return; }
