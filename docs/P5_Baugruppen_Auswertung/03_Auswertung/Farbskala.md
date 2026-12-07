@@ -16,8 +16,8 @@ Mechanical spannt die Farbskala vom kleinsten bis zum größten Wert. Wenn eine 
 ## Obere Grenze der Farbskala setzen
 
 <figure style="text-align:center;">
-  <img src="../images/Legende_obere_Grenze.png" alt="Flanschrohr mit vorgespannter Schraube bei 4 MPa, Vergleichsspannung in den Halbschalen: oben reicht die Farbskala bis zur Spitze von 1010 MPa an der Bohrung, das Rohr ist fast ganz blau; unten ist der zweite Legendenwert auf 250 MPa gesetzt, die Spannung an der Innenwand wird sichtbar" width="900">
-  <figcaption>Flanschrohr, „Schraube vorgespannt“ bei 4 MPa: oben die Skala bis zum Maximum, unten mit der Grenze 250 MPa</figcaption>
+  <img src="../images/Legende_obere_Grenze.png" alt="Flanschrohr mit vorgespannter Schraube bei 4 MPa, Vergleichsspannung in den Halbschalen: oben reicht die Farbskala bis zur Spitze von 1010 MPa an der Bohrung, das Rohr ist fast ganz blau; unten ist der zweite Legendenwert auf 250 MPa gesetzt, die Spannung an der Innenwand wird sichtbar. Markiert sind der geänderte zweite Wert, die neu verteilten Werte darunter und das unveränderte Maximum" width="900">
+  <figcaption>Flanschrohr, „Schraube vorgespannt“ bei 4 MPa: oben die Skala bis zum Maximum, unten mit der Grenze 250 MPa. Geändert wird nur der Wert 1, die Werte bei 2 verteilen sich neu, das Maximum bei 3 bleibt.</figcaption>
 </figure>
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Obere Grenze der Farbskala setzen">
