@@ -223,7 +223,7 @@ $$
 |---|---|---|
 | Rohrinnenwand an der Fuge | 209 MPa | 205 MPa |
 | Ring unter dem Kopf | 300 bis 650 MPa | −150 bis −300 MPa |
-| Bohrungsrand an der Fuge | 978 MPa | 1014 MPa |
+| Bohrungsrand an der Fuge | 927 MPa | 960 MPa |
 
 <figure style="text-align:center;">
   <img src="../images/Stufe5_Mises.png" alt="Vergleichsspannung um die Bohrung, Blick auf die Kopfauflage: der Ring unter dem Kopf ist hoch beansprucht" width="440">
@@ -231,11 +231,11 @@ $$
   <figcaption>Dieselbe Stelle, links die Vergleichsspannung, rechts die 1. Hauptspannung</figcaption>
 </figure>
 
-- Die Spannungen sind fast dieselben wie mit Stahl (Rohrinnenwand 204 MPa). Geändert hat sich die Bewertung.
+- Die Spannungen sind fast dieselben wie mit Stahl (Rohrinnenwand 207 MPa). Geändert hat sich die Bewertung.
 - Unter dem Kopf meldet von Mises hohe Werte. Die 1. Hauptspannung ist dort negativ: Es ist Druck, und davon hält Grauguss 820 MPa aus.
 - An der Rohrinnenwand ist es Zug: 205 MPa gegen 240 MPa Zugfestigkeit, Sicherheit etwa 1,2. Für Stahl wäre dieselbe Stelle unkritisch.
-- Am Bohrungsrand in der Fuge drücken die Flansche aufeinander und biegen sich. Dort liegt die Sicherheit bei 0,24: Ein Flansch aus Grauguss würde von der Bohrung aus reißen.
-- Der weichere Flansch ändert auch die Schraubenkraft: 46 100 N statt 42 000 N mit Stahl.
+- Am Bohrungsrand in der Fuge drücken die Flansche aufeinander und biegen sich. Dort liegt die Sicherheit bei 0,25: Ein Flansch aus Grauguss würde von der Bohrung aus reißen.
+- Der weichere Flansch ändert auch die Schraubenkraft: 46 200 N statt 45 000 N mit Stahl.
 
 <figure style="text-align:center;">
   <img src="../images/Stufe5_Sicherheit.png" alt="Sicherheit gegen Trennbruch für Grauguss: rot unter 1 rund um die Bohrung auf der Fugenseite, orange zwischen 1 und 5 an Flansch und Rohrinnenwand" width="640">
