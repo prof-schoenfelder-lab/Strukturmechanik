@@ -101,13 +101,13 @@ Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit 
 
 **Der letzte Vergleich: Spannung an der Rohrinnenwand bei 4 MPa**
 
-| Rechnung | Trennfuge | Schraube | Spannung Rohrinnenwand |
-|---|---|---|---|
-| Ein Stück | ein Körper | keine | 66,2 MPa |
-| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 66,3 MPa |
-| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 215 MPa |
-| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 207 MPa |
-| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **205 MPa** |
+| Rechnung | Trennfuge | Schraube | Spalt innen | Spannung Rohrinnenwand |
+|---|---|---|---|---|
+| Ein Stück | ein Körper | keine | 0 | 66,2 MPa |
+| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 0 | 66,3 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 0,49 mm | 215 MPa |
+| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 0,47 mm | 207 MPa |
+| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **0,47 mm** | **205 MPa** |
 
 - Mit dem Balken liegt die Spannung an der Rohrinnenwand so hoch wie mit der Volumenschraube: 205 statt 207 MPa.
 - Wenn der Balken an der ganzen Oberseite des Flanschs hängt statt am Ring, dann drückt er die Fuge auch direkt an der Rohrwand zu: nur noch 64 MPa an der Rohrinnenwand.
@@ -162,12 +162,13 @@ Jetzt kennen Sie `Share Topology`, Kontakt und Verbindung. Zum Nachschlagen:
 | Bei 4 MPa | Volumenschraube | Balken |
 |---|---|---|
 | Schraubenkraft | 45 046 N | 47 245 N (+5 %) |
+| Spalt an der Rohrinnenseite | 0,47 mm | 0,47 mm |
 | größte Vergleichsspannung an der Rohrinnenwand | 207 MPa | 205 MPa |
 | Spannung am Loch und unter dem Kopf | ja | nein, der Balken verteilt die Kraft nicht wie ein Kopf |
 | Spannung in der Schraube | Farbbild | nur von Hand aus Kraft und Moment |
 | Rechenzeit | etwa gleich | etwa gleich |
 
-- Wenn der Balken an den Ringflächen unter Kopf und Mutter hängt, dann ist er hier gleichwertig zur Volumenschraube: Schraubenkraft 5 % höher (auf der sicheren Seite), Spannung an der Rohrinnenwand fast gleich.
+- Wenn der Balken an den Ringflächen unter Kopf und Mutter hängt, dann ist er hier gleichwertig zur Volumenschraube: Schraubenkraft 5 % höher (auf der sicheren Seite), Spalt und Spannung an der Rohrinnenwand fast gleich.
 - Wenn die Spannung am Loch, unter dem Kopf oder in der Schraube selbst zählt, dann die Schraube als Volumenkörper modellieren.
 - Bei einer einzelnen Schraube spart der Balken kaum Rechenzeit. Der Vorteil kommt bei vielen Schrauben, und das Netz der Schraube entfällt.
 
