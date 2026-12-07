@@ -57,7 +57,7 @@ Ein Bildschirmfoto reicht für eine Notiz. Für einen Bericht oder eine Abschlus
 - [ ] Farblegende mit Einheit
 - [ ] Schrift so groß, dass sie im verkleinerten Bild noch lesbar ist
 - [ ] Größter Wert als Zahl, mit Etikett an der Stelle
-- [ ] Bei Verformungen: Ausgangsgeometrie und Maßstab
+- [ ] Bei Verformungen: Ausgangsgeometrie und der Faktor der Überhöhung in der Legende (`Rechtsklick Legende → Deformation Scale Factor`)
 - [ ] Eine Ansicht, in der man die Stelle erkennt: erst die Übersicht, dann das Detail
 - [ ] Bei Vergleichen: gleiche Ansicht und gleiche Farbskala
 

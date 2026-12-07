@@ -52,6 +52,7 @@ Ein Farbbild ist noch kein Ergebnis. Nach jeder Rechnung steht dieselbe Reihenfo
 
 - Mechanical zeigt die Verformung meist überhöht, damit man sie sieht. Die Form stimmt dann, die Größe täuscht.
 - Wenn die Verformung im Bild riesig aussieht, dann zuerst den Maßstab ansehen, bevor Sie am Modell suchen.
+- Wenn Sie ein Verformungsbild weitergeben, dann immer mit dem Faktor in der Legende.
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Verformung mit Ausgangsgeometrie und Maßstab ansehen">
 
@@ -63,6 +64,11 @@ Ein Farbbild ist noch kein Ergebnis. Nach jeder Rechnung steht dieselbe Reihenfo
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Maßstab wählen</p>
     <p>Im <code>Reiter Result</code> steht in derselben Gruppe die Auswahl für den Maßstab: <code>1.0 (True Scale)</code> zeigt die wahre Größe, <code>Auto Scale</code> eine Überhöhung, die Mechanical selbst wählt. Ein eigener Faktor lässt sich direkt eintippen.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Faktor in der Legende einblenden</p>
+    <p><code>Rechtsklick Legende → Deformation Scale Factor</code>. Dann steht der Faktor im Bild. Ohne ihn kann niemand beurteilen, wie groß die Verformung wirklich ist.</p>
   </div>
 
   <div class="step">

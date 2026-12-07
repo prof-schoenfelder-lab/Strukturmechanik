@@ -420,6 +420,49 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
     - Ohne Vorspannung ist die Fuge von Anfang an offen. Die Rechnung ist auch dort nichtlinear, das Ergebnis wächst aber gleichmäßig mit der Last.
     - Die Erwartung aus „Schrauben berechnen“ trifft nur den Anfang: Sie kennt den Hebel am Flansch nicht.
 
+### 6. Hält die Schraube?
+
+Zum Schluss wird die Schraube bewertet: aus der Kraft die Spannung im Schaft, dann die Sicherheit gegen die Dehngrenze.
+
+$$
+\sigma = \frac{F_S}{A_s} \qquad S = \frac{R_{p0{,}2}}{\sigma}
+$$
+
+- $\sigma$: Spannung im Schaft in MPa
+- $F_S$: Schraubenkraft in N, `Working Load` bei Zeit 2
+- $A_s$: Spannungsquerschnitt in mm², bei M10 58 mm² (Tabelle in [Schrauben berechnen](Schraube.md))
+- $S$: Sicherheit gegen Fließen, ohne Einheit
+- $R_{p0{,}2}$: Dehngrenze in MPa, bei Festigkeitsklasse 8.8 sind es 640 MPa
+
+Vereinfacht: nur die Längskraft, ohne Biegung im Schaft und ohne Torsion aus dem Anziehen.
+
+### Die Spannung im Schaft in MPa bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="777" data-tolerance="26" data-points="5" data-attempts="5" data-hints="Schraubenkraft bei Zeit 2 durch den Spannungsquerschnitt 58 mm². N je mm² ist dasselbe wie MPa.">
+</div>
+
+### Die Sicherheit der Schraube gegen Fließen bei 4 MPa
+
+<div class="numeric-question" data-answer="0.82" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Dehngrenze 640 MPa geteilt durch die Spannung im Schaft aus der Frage davor.">
+</div>
+
+<div class="solution-images" markdown="1">
+
+**Bewertung der Schraube**
+
+| Zustand | Schraubenkraft | Spannung im Schaft | Sicherheit |
+|---|---|---|---|
+| nur Vorspannung (Zeit 1) | 29 600 N | 510 MPa | 1,25 |
+| **4 MPa (Zeit 2)** | **45 046 N** | **777 MPa** | **0,82** |
+
+- Schon die Vorspannung allein nutzt 80 % der Dehngrenze. Für die Betriebskraft bleibt wenig Reserve.
+- Bei 4 MPa liegt die Sicherheit unter 1: Die Schraube fließt, so hält die Verbindung nicht.
+
+!!! tip "Erkenntnis"
+    Wenn die Fuge aufgeht, dann bekommt die Schraube fast die ganze Betriebskraft zusätzlich zur Vorspannung. Dafür ist sie nicht ausgelegt.
+
+</div>
+
 ## Verständnis
 
 ### Wie viel der Betriebskraft kommt bei 4 MPa in der vorgespannten Schraube an?
@@ -595,7 +638,7 @@ Die ganze Kurve von 0 bis 8 MPa, mit dem Druck in acht Teilschritten gerechnet:
 <!-- vorspannung-kippen:ende -->
 
 - Wenn die Last neben der Schraube angreift, dann kippt der Flansch, und die Fuge geht trotz Vorspannung auf. Das Verspannungsschaubild aus [Schrauben berechnen](Schraube.md#warum-die-schraube-so-wenig-abbekommt) gilt nur für eine Last in der Schraubenachse.
-- Dehngrenze der Schraube: 640 MPa auf 58 mm² Spannungsquerschnitt sind 37 120 N. Bei 4 MPa trägt sie 45 046 N, so hält die Verbindung nicht.
+- Die Dehngrenze im Balken rechts: 640 MPa mal 58 mm² sind 37 120 N. Die Bewertung steht in [Hält die Schraube?](#6-halt-die-schraube).
 - Daraus folgt die Regel: Eine Schraubenverbindung wird so ausgelegt, dass die Fuge im Betrieb nicht klafft.
 
 <figure style="text-align:center;">
