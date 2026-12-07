@@ -131,23 +131,20 @@ $$
 
 Das ergibt 170 Nm.
 
-## Drei Wege, das Pedal anzubinden
+Sie rechnen das Pedal auf drei Wege. Gefragt ist jeweils ein Wert, die anderen stehen zur Kontrolle dabei.
 
-<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Drehgelenk zwischen zwei Körpern (Joint)">
+## A: `Bonded` (Verbund)
+
+<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Kurbelarm mit Pedal: Bonded (Verbund) rechnen">
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">A: Bonded</p>
-    <p>Geometrie einlesen, Lager und Kraft setzen, rechnen. Mechanical hat zwischen Achse und Bohrung beim Import einen Kontakt mit <code>Bonded</code> angelegt.</p>
+    <p class="step-title" role="heading" aria-level="2">Rechnen wie importiert</p>
+    <p>Geometrie einlesen, Lager und Kraft setzen, rechnen. Mechanical hat zwischen Achse und Bohrung beim Import einen Kontakt mit <code>Bonded</code> (Verbund) angelegt.</p>
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">B: Drehgelenk</p>
-    <p>Den Kontakt unterdrücken. <code>Rechtsklick Strukturbaum Connections → Insert → Joint</code>, <code>Detailfenster → Connection Type: Body-Body</code>, <code>Type: Revolute</code>. <code>Reference → Scope</code>: die Bohrung im Kurbelarm, <code>Mobile → Scope</code>: die Mantelfläche der Pedalachse. Im Grafikfenster zeigt Mechanical, welche Bewegung frei bleibt: nur die Drehung um die Achse (<code>RZ</code>).</p>
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">B: Pedal gegen Drehen halten</p>
-    <p>Das Pedal kann sich jetzt frei um seine Achse drehen. Der Fuß hält es: <code>Remote Displacement</code> auf die Oberseite des Pedals, nur <code>Rotation Z: 0</code>, alles andere <code>Free</code>.</p>
+    <p class="step-title" role="heading" aria-level="2">Nur den Kurbelarm auswerten</p>
+    <p><code>Equivalent Stress</code> und <code>Total Deformation</code> einfügen, bei beiden unter <code>Detailfenster → Geometry</code> den Kurbelarm wählen.</p>
   </div>
 
   <div class="step">
@@ -155,9 +152,32 @@ Das ergibt 170 Nm.
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Moment Reaction</code>, <code>Boundary Condition: Fixed Support</code>. Das Biegemoment aus der Handrechnung ist der Anteil um z.</p>
   </div>
 
+</div>
+
+**Zur Kontrolle:** größte Verformung des Kurbelarms 0,430 mm, Moment um z am Tretlager 170,0 Nm wie in der Handrechnung.
+
+### Die größte Vergleichsspannung im Kurbelarm in MPa mit `Bonded` (Verbund)
+
+<div class="numeric-question" data-answer="299" data-tolerance="9" data-points="5" data-attempts="5" data-hints="Equivalent Stress nur auf dem Kurbelarm (Detailfenster → Geometry: Kurbelarm), Netzgröße 3 mm. Das Maximum liegt am Rand der Pedalbohrung.">
+</div>
+
+## B: Drehgelenk
+
+<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Drehgelenk zwischen zwei Körpern (Joint)">
+
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">C: Pedal weglassen</p>
-    <p>Das Pedal unterdrücken und die Kraft als <code>Remote Force</code> auf die Bohrung setzen, Angriffspunkt in der Mitte der Pedaloberseite (x = 170 mm, y = 10 mm, z = 67 mm).</p>
+    <p class="step-title" role="heading" aria-level="2">Drehgelenk einfügen</p>
+    <p>Den Kontakt unterdrücken. <code>Rechtsklick Strukturbaum Connections → Insert → Joint</code>, <code>Detailfenster → Connection Type: Body-Body</code>, <code>Type: Revolute</code>. <code>Reference → Scope</code>: die Bohrung im Kurbelarm, <code>Mobile → Scope</code>: die Mantelfläche der Pedalachse. Im Grafikfenster zeigt Mechanical, welche Bewegung frei bleibt: nur die Drehung um die Achse (<code>RZ</code>).</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Pedal gegen Drehen halten</p>
+    <p>Das Pedal kann sich jetzt frei um seine Achse drehen. Der Fuß hält es: <code>Remote Displacement</code> auf die Oberseite des Pedals, nur <code>Rotation Z: 0</code>, alles andere <code>Free</code>.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Neu rechnen</p>
+    <p>Spannung, Verformung und Moment aus A bleiben im Strukturbaum und werden neu berechnet.</p>
   </div>
 
 </div>
@@ -167,15 +187,41 @@ Das ergibt 170 Nm.
   <figcaption>Das Drehgelenk in Mechanical: Bohrung (Reference) und Achse (Mobile), frei ist nur die Drehung um die Achse</figcaption>
 </figure>
 
+**Zur Kontrolle:** größte Verformung des Kurbelarms 0,427 mm, Moment um z am Tretlager 170,0 Nm.
+
+### Die größte Vergleichsspannung im Kurbelarm in MPa mit Drehgelenk
+
+<div class="numeric-question" data-answer="167" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Kontakt unterdrückt, Joint Revolute zwischen Bohrung (Reference) und Achse (Mobile), Remote Displacement auf der Pedaloberseite mit nur Rotation Z: 0. Das Maximum liegt jetzt am Rand der Tretlagerbohrung.">
+</div>
+
+## C: Pedal weglassen, `Remote Force`
+
+<div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Pedal durch Remote Force ersetzen">
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Pedal unterdrücken</p>
+    <p>Das Pedal unterdrücken und alles, was an ihm hängt: Kraft, Gelenk und <code>Remote Displacement</code>.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Kraft als Remote Force</p>
+    <p><code>Remote Force</code> auf die Bohrung im Kurbelarm, 1000 N nach unten, Angriffspunkt in der Mitte der Pedaloberseite (x = 170 mm, y = 10 mm, z = 67 mm). Dann rechnen.</p>
+  </div>
+
+</div>
+
 `Remote Displacement` und `Remote Force` kennen Sie aus [Praktikum 2](../../P2_Geometrie_Randbedingungen/02_Lagerungen/RemoteDisplacement.md).
 
-| Weg | größte Vergleichsspannung im Kurbelarm | größte Verformung des Kurbelarms | Moment um z am Tretlager |
-|---|---|---|---|
-| A: `Bonded` (Verbund) | | | |
-| B: Drehgelenk | | | |
-| C: `Remote Force` ohne Pedal | | | |
+**Zur Kontrolle:** größte Vergleichsspannung im Kurbelarm 167 MPa, Moment um z am Tretlager 170,0 Nm.
 
-Danach die Kraft nur auf die vordere Hälfte der Pedaloberseite setzen und Weg A und B noch einmal rechnen: Was ändert sich am Moment am Tretlager?
+### Die größte Verformung des Kurbelarms in mm mit `Remote Force`
+
+<div class="numeric-question" data-answer="0.438" data-tolerance="0.01" data-points="5" data-attempts="5" data-hints="Total Deformation nur auf dem Kurbelarm. Das Pedal ist unterdrückt, die Kraft sitzt als Remote Force auf der Bohrung, Angriffspunkt x = 170 mm, y = 10 mm, z = 67 mm.">
+</div>
+
+## Zusatz: Kraft vorn am Pedal
+
+Die Kraft nur auf die vordere Hälfte der Pedaloberseite setzen und Weg A und B noch einmal rechnen: Was ändert sich am Moment am Tretlager?
 
 <div class="solution-images" markdown="1">
 
