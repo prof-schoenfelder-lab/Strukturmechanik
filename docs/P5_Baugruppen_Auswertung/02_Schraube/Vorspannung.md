@@ -35,10 +35,10 @@ Gerechnet wird erst mit Vorspannung. Ohne sie ändert sich gegenüber „Fuge mi
 
 Bisher war die Reihenfolge der Lastschritte egal, jetzt zählt sie: erst anziehen, dann Druck.
 
-| Schritt (`Steps`) | Zeit (`Time`) | Vorspannung | Innendruck |
+| Schritt (`Steps`) | Zeit (`Time`) | Schraube | Innendruck |
 |---|---|---|---|
-| 1 | 1 | `Load` 29 600 N | 0 MPa |
-| 2 | 2 | `Lock` | 4 MPa |
+| 1 | 1 | anziehen auf 29 600 N | 0 MPa |
+| 2 | 2 | Mutter bleibt stehen | 4 MPa |
 
 Die Zeit ist das Ende des Schritts, so steht es auch im Fenster `Tabular Data`. Dort gibt es zusätzlich die Startzeile mit Zeit 0.
 
@@ -69,7 +69,7 @@ So spannt Mechanical vor: Es schneidet den Schaft in der Mitte durch und schiebt
 </figure>
 <!-- vorspannung-schnitt:ende -->
 
-Für jeden Lastschritt legen Sie fest, was Mechanical im Schnitt festhält:
+Für jeden Lastschritt legen Sie fest, was Mechanical im Schnitt festhält. Die beiden Möglichkeiten heißen `Load` und `Lock`:
 
 | | festgehalten | stellt sich ein | in der Werkstatt |
 |---|---|---|---|
