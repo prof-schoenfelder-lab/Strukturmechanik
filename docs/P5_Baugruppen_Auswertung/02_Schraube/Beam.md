@@ -27,6 +27,12 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
 <div class="steps" markdown="1" data-kategorie="Verbindungen" data-titel="Schraube durch einen Balken ersetzen (Beam)">
 
   <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Ringflächen abteilen (Imprint)</p>
+    <p>Die Schraube ist noch im Modell. <code>Rechtsklick Geometry → Edit Geometry in SpaceClaim</code>, dann <code>Reiter Prepare → Imprint</code>. SpaceClaim markiert die Kanten, an denen Kopf und Mutter auf den Flanschen aufliegen. Mit dem grünen Haken (<code>Complete</code>) übernehmen und SpaceClaim schließen.</p>
+    <p>In Mechanical <code>Reiter Home → Update Geometry from Source</code>, dann neu vernetzen. Jetzt hat jeder Flansch unter Kopf und Mutter eine eigene Ringfläche.</p>
+  </div>
+
+  <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schraube unterdrücken</p>
     <p>Den Körper der Schraube unter <code>Geometry</code> auswählen, <code>Rechtsklick → Suppress Body</code>. Ihre Kontakte und die <code>Bolt Pretension</code> werden damit ebenfalls unterdrückt.</p>
   </div>
@@ -49,7 +55,8 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
 </div>
 
 - Der Radius 4,3 mm ergibt den Spannungsquerschnitt der M10 von 58 mm². Der Schaft der Volumenschraube ist dagegen glatt und 10 mm dick (78,5 mm²).
-- Die Ringflächen sind in der Geometrie schon abgeteilt. Sie sind so groß wie Kopf und Mutter. Würde man den Lochrand nehmen, dann käme die Kraft an der falschen Stelle in den Flansch.
+- Die Ringflächen sind so groß wie die Auflage von Kopf und Mutter. Wenn `Imprint` fehlt, dann gibt es sie nicht, und der Balken hängt an der ganzen Oberseite des Flanschs. Das Ergebnis ist dann falsch (Vergleich unten).
+- Würde man den Lochrand nehmen, dann käme die Kraft an der falschen Stelle in den Flansch.
 
 ## 2. Balken vorspannen
 
