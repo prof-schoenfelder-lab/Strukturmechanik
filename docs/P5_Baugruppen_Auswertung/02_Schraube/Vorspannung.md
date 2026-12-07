@@ -31,6 +31,11 @@ Gerechnet wird erst mit Vorspannung. Ohne sie ändert sich gegenüber „Fuge mi
 
 ## Schraube vorgespannt: erst anziehen, dann Druck
 
+!!! info "Neu: Randbedingung `Bolt Pretension` (Schraubenvorspannung)"
+    - Sie bringt die Vorspannkraft in die Schraube, wie das Anziehen in der Werkstatt.
+    - Sie steht im Strukturbaum unter `Static Structural` wie Lasten und Lager und sitzt auf der Mantelfläche des Schafts.
+    - Nach dem Rechnen zeigt ein `Probe` `Bolt Pretension` die Kraft in der Schraube.
+
 ### 1. Zwei Lastschritte anlegen
 
 Bisher war die Reihenfolge der Lastschritte egal, jetzt zählt sie: erst anziehen, dann Druck.
@@ -42,7 +47,7 @@ Bisher war die Reihenfolge der Lastschritte egal, jetzt zählt sie: erst anziehe
 
 Die Zeit ist das Ende des Schritts, so steht es auch im Fenster `Tabular Data`. Dort gibt es zusätzlich die Startzeile mit Zeit 0.
 
-So spannt Mechanical vor: Es schneidet den Schaft in der Mitte durch und schiebt die beiden Hälften ein Stück ineinander. Die Schraube wird dadurch kürzer und zieht die Flansche zusammen: Die Vorspannung ist im Modell eine Verkürzung der Schraube.
+So spannt die Schraubenvorspannung vor: Mechanical schneidet den Schaft in der Mitte durch und schiebt die beiden Hälften ein Stück ineinander. Die Schraube wird dadurch kürzer und zieht die Flansche zusammen: Die Vorspannung ist im Modell eine Verkürzung der Schraube.
 
 <!-- vorspannung-schnitt:start -->
 <figure style="text-align:center;margin:1em auto">
