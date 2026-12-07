@@ -23,7 +23,8 @@
     if (text !== undefined) e.textContent = text;
     return e;
   }
-  function zahl(s) { var v = parseFloat(String(s || '').replace(',', '.')); return isFinite(v) ? v : null; }
+  // Leerzeichen als Tausendertrenner (79 326) entfernen wie in answer-checker.js, sonst liest parseFloat nur 79
+  function zahl(s) { var v = parseFloat(String(s || '').replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return isFinite(v) ? v : null; }
   function text(v) { return String(v).replace('.', ','); }
   function geloest(qid) {
     try {
