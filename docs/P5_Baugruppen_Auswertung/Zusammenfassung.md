@@ -77,3 +77,16 @@ In diesem Praktikum kamen mehrere Bauteile zusammen. Am Flanschrohr haben Sie au
   </div>
 
 </div>
+
+## Zum Schluss: Knotenpunkt
+
+Zum Ausprobieren und Spielen: In [Knotenpunkt](https://fing-spool.htwk-leipzig.de/knotenpunkt/) bauen Sie ein Tragwerk aus Stäben, die FEM rechnet es sofort. Gerechnet wird als Fachwerk mit Gelenken oder als Rahmen mit steifen Knoten, derselbe Unterschied wie Drehgelenk und Verbund am Kurbelarm.
+
+<figure style="text-align:center;">
+  <a href="https://fing-spool.htwk-leipzig.de/knotenpunkt/"><img src="../04_Ausblick/images/Knotenpunkt.png" alt="Knotenpunkt: ein Tor aus zwei Stützen und einem Riegel, seitliche Kraft 4,5 kN, rechts Werte wie Masse und Profile, Schalter Fachwerk oder Rahmen, Knopf Abgeben und rechnen" width="800"></a>
+  <figcaption>Knotenpunkt: Das Tor ist als Fachwerk noch verschieblich, es fehlt eine Diagonale</figcaption>
+</figure>
+
+- Gewertet wird die Masse, wenn das Tragwerk hält: Je leichter, desto besser.
+- Wenn Ihr Tragwerk hält, dann erzeugt der Knopf „Kommilitonen herausfordern“ einen Link. Wer ihn öffnet, baut dasselbe Bauteil nach denselben Regeln und sieht am Ende, wer gewonnen hat.
+- Erreichbar im HTWK-Netz oder über VPN.
