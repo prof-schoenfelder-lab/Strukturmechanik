@@ -12,7 +12,7 @@ typ: uebung
 
 # :material-rotate-3d-variant: Gelenk: Kurbelarm mit Pedal
 
-<!-- ENTWURF: Werte aus ANSYS 2025 R2 (Journal, 04.12.). Die Klickwege für Joint und Moment Reaction sind nicht von Hand im Pool geprüft (Detailfenster des Gelenks belegt: Body-Body, Revolute, Scope je 1 Face). -->
+<!-- ENTWURF: Werte aus ANSYS 2025 R2 (Journal, 04.12.), Spannung in der Pedalbohrung von Felix im Archiv abgelesen (07.12.). Die Klickwege für Joint und Moment Reaction sind nicht von Hand im Pool geprüft (Detailfenster des Gelenks belegt: Body-Body, Revolute, Scope je 1 Face). -->
 
 Am Flanschrohr ging es um Flächen, die aufeinander drücken, und um die Schraube, die sie zusammenhält. Ein Pedal sitzt anders am Kurbelarm: Es überträgt die Trittkraft, kann sich aber um seine Achse drehen. Dafür gibt es das Gelenk (`Joint`). Die Grafik zeigt das Beispiel dieser Seite.
 
@@ -143,8 +143,8 @@ Sie rechnen das Pedal auf drei Wege. Gefragt ist jeweils ein Wert, die anderen s
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Nur den Kurbelarm auswerten</p>
-    <p><code>Equivalent Stress</code> und <code>Total Deformation</code> einfügen, bei beiden unter <code>Detailfenster → Geometry</code> den Kurbelarm wählen.</p>
+    <p class="step-title" role="heading" aria-level="2">In der Pedalbohrung auswerten</p>
+    <p><code>Equivalent Stress</code> einfügen, unter <code>Detailfenster → Geometry</code> die Bohrung im Kurbelarm am Pedal wählen (eine Fläche). <code>Total Deformation</code> einfügen, unter <code>Detailfenster → Geometry</code> den Kurbelarm wählen.</p>
   </div>
 
   <div class="step">
@@ -156,9 +156,9 @@ Sie rechnen das Pedal auf drei Wege. Gefragt ist jeweils ein Wert, die anderen s
 
 **Zur Kontrolle:** größte Verformung des Kurbelarms 0,430 mm, Moment um z am Tretlager 170,0 Nm wie in der Handrechnung.
 
-### Die größte Vergleichsspannung im Kurbelarm in MPa mit `Bonded` (Verbund)
+### Die größte Vergleichsspannung in der Pedalbohrung in MPa mit `Bonded` (Verbund)
 
-<div class="numeric-question" data-answer="299" data-tolerance="9" data-points="5" data-attempts="5" data-hints="Equivalent Stress nur auf dem Kurbelarm (Detailfenster → Geometry: Kurbelarm), Netzgröße 3 mm. Das Maximum liegt am Rand der Pedalbohrung.">
+<div class="numeric-question" data-answer="299" data-tolerance="9" data-points="5" data-attempts="5" data-hints="Equivalent Stress nur auf der Bohrung im Kurbelarm am Pedal (Detailfenster → Geometry: die Bohrungsfläche), Netzgröße 3 mm. Das Maximum liegt am Rand der Bohrung.">
 </div>
 
 ## B: Drehgelenk
@@ -189,9 +189,9 @@ Sie rechnen das Pedal auf drei Wege. Gefragt ist jeweils ein Wert, die anderen s
 
 **Zur Kontrolle:** größte Verformung des Kurbelarms 0,427 mm, Moment um z am Tretlager 170,0 Nm.
 
-### Die größte Vergleichsspannung im Kurbelarm in MPa mit Drehgelenk
+### Die größte Vergleichsspannung in der Pedalbohrung in MPa mit Drehgelenk
 
-<div class="numeric-question" data-answer="167" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Kontakt unterdrückt, Joint Revolute zwischen Bohrung (Reference) und Achse (Mobile), Remote Displacement auf der Pedaloberseite mit nur Rotation Z: 0. Das Maximum liegt jetzt am Rand der Tretlagerbohrung.">
+<div class="numeric-question" data-answer="140" data-tolerance="4" data-points="5" data-attempts="5" data-hints="Kontakt unterdrückt, Joint Revolute zwischen Bohrung (Reference) und Achse (Mobile), Remote Displacement auf der Pedaloberseite mit nur Rotation Z: 0. Equivalent Stress nur auf der Bohrung im Kurbelarm am Pedal: Auf dem ganzen Kurbelarm springt das Maximum an die Tretlagerbohrung.">
 </div>
 
 ## C: Pedal weglassen, `Remote Force`
@@ -212,7 +212,7 @@ Sie rechnen das Pedal auf drei Wege. Gefragt ist jeweils ein Wert, die anderen s
 
 `Remote Displacement` und `Remote Force` kennen Sie aus [Praktikum 2](../../P2_Geometrie_Randbedingungen/02_Lagerungen/RemoteDisplacement.md).
 
-**Zur Kontrolle:** größte Vergleichsspannung im Kurbelarm 167 MPa, Moment um z am Tretlager 170,0 Nm.
+**Zur Kontrolle:** größte Vergleichsspannung in der Pedalbohrung 129 MPa, Moment um z am Tretlager 170,0 Nm.
 
 ### Die größte Verformung des Kurbelarms in mm mit `Remote Force`
 
@@ -227,29 +227,35 @@ Die Kraft nur auf die vordere Hälfte der Pedaloberseite setzen und Weg A und B 
 
 **Was das Beispiel zeigt**
 
-| Weg | größte Vergleichsspannung im Kurbelarm | größte Verformung des Kurbelarms | Moment um z am Tretlager |
+| Weg | größte Vergleichsspannung in der Pedalbohrung | größte Verformung des Kurbelarms | Moment um z am Tretlager |
 |---|---|---|---|
 | A: `Bonded` (Verbund) | 299 MPa | 0,430 mm | 170,0 Nm |
-| B: Drehgelenk | 167 MPa | 0,427 mm | 170,0 Nm |
-| C: `Remote Force` ohne Pedal | 167 MPa | 0,438 mm | 170,0 Nm |
-| A, Kraft vorn | 363 MPa | 0,499 mm | 192,5 Nm |
-| B, Kraft vorn | 167 MPa | 0,427 mm | 170,0 Nm |
+| B: Drehgelenk | 140 MPa | 0,427 mm | 170,0 Nm |
+| C: `Remote Force` ohne Pedal | 129 MPa | 0,438 mm | 170,0 Nm |
 
 <figure style="text-align:center;">
-  <img src="../images/Gelenk_Vergleich.png" alt="Balkendiagramm: größte Vergleichsspannung im Kurbelarm mit Bonded 299 MPa, mit Drehgelenk und mit Remote Force 167 MPa; bei Kraft vorn mit Verbund 363 MPa und 192,5 Nm am Tretlager, mit Drehgelenk 167 MPa und 170 Nm" width="900">
+  <img src="../images/Gelenk_Vergleich.png" alt="Balkendiagramm: Vergleichsspannung in der Pedalbohrung mit Bonded 299 MPa, mit Drehgelenk 140 MPa, mit Remote Force 129 MPa; Moment am Tretlager bei mittiger Kraft immer 170 Nm, bei Kraft vorn mit Verbund 192,5 Nm, mit Drehgelenk 170 Nm" width="900">
 </figure>
 
 - Bei mittiger Kraft liefern alle drei Wege das Moment aus der Handrechnung, 170 Nm.
-- Drehgelenk und `Remote Force` ergeben im Kurbelarm dieselbe Spannung. Wenn nur der Kurbelarm interessiert, dann reicht die `Remote Force`, und das Pedal kann wegbleiben.
-- Mit `Bonded` (Verbund) ist die größte Spannung im Kurbelarm fast doppelt so hoch und liegt an einer anderen Stelle: am Rand der Pedalbohrung. Mit Drehgelenk liegt das Maximum am Rand der Tretlagerbohrung, also am Lager.
+- Mit `Bonded` (Verbund) ist die Spannung in der Pedalbohrung gut doppelt so hoch wie mit Drehgelenk: 299 statt 140 MPa.
+- Drehgelenk und `Remote Force` liegen nah beieinander, aber nicht gleich: 140 und 129 MPa. Das Gelenk koppelt die Bohrung starr (`Behavior: Rigid`), die `Remote Force` verformbar (`Behavior: Deformable`), beides Voreinstellung.
+- Wenn das Pedal selbst nicht interessiert, dann kann es mit der `Remote Force` wegbleiben. In der Bohrung liegt die Spannung dann 8 % unter dem Drehgelenk.
 
 <figure style="text-align:center;">
   <img src="../images/Gelenk_A_Verbund.png" alt="Vergleichsspannung im Kurbelarm mit Bonded: Maximum 299 MPa am Rand der Pedalbohrung" width="440">
-  <img src="../images/Gelenk_B_Drehgelenk.png" alt="Vergleichsspannung im Kurbelarm mit Drehgelenk: Maximum 167 MPa am Rand der Tretlagerbohrung" width="440">
-  <figcaption>Links <code>Bonded</code> (Maximum 299 MPa an der Pedalbohrung), rechts Drehgelenk von der anderen Seite (Maximum 167 MPa an der Tretlagerbohrung). Die Legenden sind verschieden.</figcaption>
+  <img src="../images/Gelenk_B_Drehgelenk.png" alt="Vergleichsspannung auf dem ganzen Kurbelarm mit Drehgelenk: Maximum 167 MPa am Rand der Tretlagerbohrung" width="440">
+  <figcaption>Ausgewertet auf dem ganzen Kurbelarm: links <code>Bonded</code> (Maximum 299 MPa am Rand der Pedalbohrung), rechts Drehgelenk von der anderen Seite (Maximum 167 MPa am Rand der Tretlagerbohrung). Die Legenden sind verschieden.</figcaption>
 </figure>
 
+- Wenn die Spannung auf dem ganzen Kurbelarm ausgewertet wird, dann springt das Maximum mit Drehgelenk und mit `Remote Force` an den Rand der Tretlagerbohrung (167 MPa). Dort endet der `Fixed Support`: eine Singularität, der Wert sagt nichts über die Verbindung ([Ergebnisse prüfen](../03_Auswertung/Pruefen.md)). Deshalb wird hier in der Pedalbohrung ausgewertet.
+
+| Kraft vorn | Moment um z am Tretlager |
+|---|---|
+| A: `Bonded` (Verbund) | 192,5 Nm |
+| B: Drehgelenk | 170,0 Nm |
+
 - Kraft vorn: Mit `Bonded` (Verbund) wandert das Moment um die Pedalachse in den Kurbelarm, am Tretlager stehen 192,5 Nm. Ein echtes Pedal kann das nicht übertragen. Mit Drehgelenk bleiben es 170 Nm, die fehlenden 22,5 Nm trägt der Halt am Pedal (`Moment Reaction` am `Remote Displacement`).
-- Wenn der Halt fehlt, dann rechnet Mechanical trotzdem und meldet dazu nichts. Die Werte im Kurbelarm bleiben gleich, die Verformung des Pedals ist aber eine andere (4,3 mm statt 1,3 mm) und nicht belastbar.
+- Wenn der Halt fehlt, dann rechnet Mechanical trotzdem und meldet dazu nichts. Verformung und Moment im Kurbelarm bleiben gleich, die Verformung des Pedals ist aber eine andere (4,3 mm statt 1,3 mm) und nicht belastbar.
 
 </div>
