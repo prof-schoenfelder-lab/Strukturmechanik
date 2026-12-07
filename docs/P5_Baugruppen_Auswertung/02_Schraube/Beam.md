@@ -89,11 +89,11 @@ Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit 
 
 ### Was liefert auch der Balken?
 
-<div class="multiple-choice-question" data-correct="A" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Schraubenkraft, Spalt und die Spannung am Loch mit Volumenschraube und mit Balken.">
+<div class="multiple-choice-question" data-correct="A" data-points="5" data-attempts="2" data-hints="Vergleichen Sie Schraubenkraft, Spalt und die Spannung an der Rohrinnenwand mit Volumenschraube und mit Balken.">
   <div class="mc-options">
     <div class="mc-option" data-value="A">
       <input type="checkbox" id="p5b1_a" name="p5b1">
-      <label for="p5b1_a">Die Schraubenkraft und ob die Fuge aufgeht, mit etwas anderen Zahlen</label>
+      <label for="p5b1_a">Die Schraubenkraft, auf wenige Prozent genau</label>
     </div>
     <div class="mc-option" data-value="B">
       <input type="checkbox" id="p5b1_b" name="p5b1">
@@ -134,15 +134,15 @@ Jetzt kennen Sie `Share Topology`, Kontakt und Verbindung. Zum Nachschlagen:
 
 | Bei 4 MPa | Volumenschraube | Balken |
 |---|---|---|
-| Schraubenkraft | 42 000 N | 46 600 N (+11 %) |
-| Spalt an der Rohrinnenseite | 0,78 mm | 0,59 mm |
-| größte Vergleichsspannung an der Rohrinnenwand | 204 MPa | 220 MPa (+8 %) |
+| Schraubenkraft | 45 046 N | 46 233 N (+3 %) |
+| Spalt an der Rohrinnenseite | 0,47 mm | 0,12 mm |
+| größte Vergleichsspannung an der Rohrinnenwand | 207 MPa | 64 MPa |
 | Spannung am Loch und unter dem Kopf | ja | nein, der Balken verteilt die Kraft nicht wie ein Kopf |
 | Spannung in der Schraube | Farbbild | nur von Hand aus Kraft und Moment |
-| Rechenzeit | 1 min 11 s | 1 min 4 s |
+| Rechenzeit | etwa gleich | etwa gleich |
 
-- Wenn die Kräfte gefragt sind, dann reicht der Balken. Die Zahlen weichen um etwa ein Zehntel ab.
-- Wenn der Flansch nahe der Schraube interessiert, dann die Schraube als Volumenkörper modellieren.
+- Wenn die Schraubenkraft gefragt ist, dann reicht der Balken: Sie weicht um 3 % ab.
+- Wenn zählt, wie weit die Fuge aufgeht oder wie hoch die Spannung in Flansch und Rohr ist, dann die Schraube als Volumenkörper modellieren. Mit dem Balken bleibt die Fuge hier viel weiter zu, und die Spannung an der Rohrinnenwand ist nur ein Drittel.
 - Bei einer einzelnen Schraube spart der Balken kaum Rechenzeit. Der Vorteil kommt bei vielen Schrauben, und das Netz der Schraube entfällt.
 
 </div>
