@@ -351,27 +351,44 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <div class="numeric-question" data-answer="215.3" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Maximum.">
 </div>
 
+<!-- ENTWURF 08.12.2026 (SM-47, Vorschlag Felix): erst Contact Tool, dann die zwei Eckpunkte mit Directional Deformation statt Probe. Werte und Ort des größten Spalts kommen aus Prüflauf 8 (Vault simulation/p5_flanschrohr/pruefung/P5_Pruefung8.md). Klickweg Contact Tool in Mechanical noch nicht geklickt. Neue Zahlenfrage nur HINTER der Spalt-Frage (q3), sonst verschieben sich die Fragen-IDs. -->
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
   <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Wo geht die Fuge auf?</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool → Contact Tool</code>, im <code>Worksheet</code> nur den Kontakt der Trennfuge anhaken. Das <code>Contact Tool</code> bringt ein <code>Status</code> mit. Dazu <code>Rechtsklick Contact Tool → Insert → Gap</code>, dann auswerten.</p>
+    <p><code>Status</code> zeigt, wo die Trennfuge geschlossen ist (<code>Sticking</code>, <code>Sliding</code>) und wo sie aufgeht (<code>Near</code>). <code>Gap</code> zeigt den Spalt zwischen den beiden Flanschflächen an jeder Stelle der Fuge. In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen, Spalte <code>Maximum</code>: der größte Spalt in der ganzen Fuge.</p>
+  </div>
+
+  <div class="step">
     <p class="step-title" role="heading" aria-level="2">Eckpunkte wählen</p>
-    <p>Die Fuge geht in y-Richtung auf, gemessen wird deshalb die Verschiebung in y an den beiden Eckpunkten der Fuge an der Rohrinnenseite, oben und unten. Gemessen wird am Ende in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende.</p>
+    <p>Für den Spalt an einer bestimmten Stelle braucht es die Verschiebung in y an den beiden Eckpunkten der Fuge an der Rohrinnenseite, oben und unten. Gemessen wird in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende.</p>
     <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
     <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spalt messen</p>
-    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Deformation</code>, <code>Detailfenster → Geometry</code>: die beiden Punkte übernehmen (<code>Apply</code>), <code>Result Selection: Y Axis</code>, dann auswerten.</p>
-    <p>Mit <code>Spatial Resolution: Use Maximum</code> zeigt die Probe den oberen Punkt, mit <code>Use Minimum</code> den unteren. Beide Werte bei Zeit 1 ablesen, nach dem Umstellen neu auswerten. Der Spalt ist die Differenz.</p>
+    <p class="step-title" role="heading" aria-level="2">Spalt an den Eckpunkten</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Geometry</code>: die beiden Punkte übernehmen (<code>Apply</code>), <code>Orientation: Y Axis</code>, dann auswerten.</p>
+    <p>In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen: <code>Maximum</code> ist der obere Punkt, <code>Minimum</code> der untere. Der Spalt ist die Differenz.</p>
   </div>
 
 </div>
 
-### Der Spalt an der Rohrinnenseite in mm bei einem Druck von 4 MPa
+### Der Spalt an den Eckpunkten (z = 0) in mm bei einem Druck von 4 MPa
 
-<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Probe Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Result Selection Y Axis, Zeit 1 (4 MPa). Use Maximum zeigt den oberen, Use Minimum den unteren Wert. Der Spalt ist die Differenz.">
+<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Orientation Y Axis. In Tabular Data die Zeile für Zeit 1 (4 MPa): Maximum minus Minimum." data-diagnose="0,658: Das ist nur der obere Punkt (Maximum). Der Spalt ist Maximum minus Minimum. | 0,1655: Das ist nur der untere Punkt (Minimum). Der Spalt ist Maximum minus Minimum.">
 </div>
+
+### Der größte Spalt in der Trennfuge (`Contact Tool`) in mm bei einem Druck von 4 MPa
+
+**ENTWURF: Hier kommt die Zahlenfrage mit dem Wert aus Prüflauf 8 hin (`Gap`, Spalte `Maximum`, Zeit 1).**
+
+<!-- ENTWURF: Kasten formuliert Felix; Werte und Ort aus Prüflauf 8 (CSV Spalt über z). Eventuell Grafik „Spalt entlang der Innenkante“ dazu. -->
+!!! tip "Erkenntnis: Zwei Werte für den Spalt"
+    - Das `Contact Tool` zeigt den größten Spalt in der ganzen Fuge: **[Wert aus Lauf 8]** mm, an der Rohrinnenseite **[Ort aus Lauf 8]**.
+    - Die beiden Eckpunkte zeigen den Spalt an einer Stelle: 0,49 mm bei z = 0.
+    - Wenn der größte Spalt gefragt ist, dann `Contact Tool` mit `Gap`. Wenn der Spalt an einer bestimmten Stelle gefragt ist, dann die Verschiebung der beiden Punkte dort.
 
 ### Welche der Rechnungen ist nichtlinear?
 
