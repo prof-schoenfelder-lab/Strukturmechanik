@@ -105,7 +105,7 @@ Wenn die Summe der Lagerkräfte nicht zu den Lasten passt, dann fehlt eine Last,
 
 !!! tip "Am Flanschrohr"
     - Der Innendruck ist im Gleichgewicht. Die Lagerkraft am Lager „y = 0“ muss deshalb nahezu null sein. Wenn nicht, dann hält das Lager mehr fest als gedacht.
-    - Im wahren Maßstab ist der Spalt in der Fuge kaum zu sehen, überhöht schon. Erst überhöht prüfen, wo die Fuge aufgeht, dann die Größe mit `Probe` an den Eckpunkten ablesen.
+    - Im wahren Maßstab ist der Spalt in der Fuge kaum zu sehen, überhöht schon. Erst überhöht prüfen, wo die Fuge aufgeht, dann die Größe ablesen: den größten Spalt mit dem `Contact Tool` (`Gap`), den Spalt an einer Stelle mit `Directional Deformation` an den beiden Eckpunkten dort.
 
 ## Bewertung: Spannung gegen Streckgrenze
 

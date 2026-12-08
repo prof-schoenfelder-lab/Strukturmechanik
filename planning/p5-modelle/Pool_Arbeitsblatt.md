@@ -52,7 +52,7 @@ Werte direkt hier eintragen (oder Blatt fotografieren). Bilder immer mit `Home �
 - [ ] `Rechtsklick Contacts → Rename Based on Definition` gibt es so? ja / nein
 
 Schraubenkraft ab hier: `Probe → Force Reaction`, `Location Method: Contact Region`, Kontakt „Kopf an Flansch“, y-Komponente.
-Spalt: `Contact Tool` am Kontakt „Fuge“, `Gap` (größter Wert) und `Status`.
+Spalt: `Contact Tool` am Kontakt „Fuge“, `Gap` (Spalt ist negativ: größter Spalt = Betrag des `Minimum`) und `Status`.
 
 **1:** „Fuge“ auf `Frictional`, 0,12. Kopf und Mutter bleiben `Bonded`. Lösen, dann Druck auf 10 MPa, lösen.
 
