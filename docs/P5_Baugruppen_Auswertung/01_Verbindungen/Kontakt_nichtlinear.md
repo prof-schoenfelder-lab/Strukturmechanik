@@ -357,7 +357,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Wo geht die Fuge auf?</p>
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool → Contact Tool</code>, im <code>Worksheet</code> nur den Kontakt der Trennfuge anhaken. Das <code>Contact Tool</code> bringt ein <code>Status</code> mit. Dazu <code>Rechtsklick Contact Tool → Insert → Gap</code>, dann auswerten.</p>
-    <p><code>Status</code> zeigt, wo die Trennfuge geschlossen ist (<code>Sticking</code>, <code>Sliding</code>) und wo sie aufgeht (<code>Near</code>). <code>Gap</code> zeigt den Spalt zwischen den beiden Flanschflächen an jeder Stelle der Fuge. In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen, Spalte <code>Maximum</code>: der größte Spalt in der ganzen Fuge.</p>
+    <p><code>Status</code> zeigt, wo die Trennfuge geschlossen ist (<code>Sticking</code>, <code>Sliding</code>) und wo sie aufgeht (<code>Near</code>). <code>Gap</code> zeigt den Spalt zwischen den beiden Flanschflächen an jeder Stelle der Fuge, als negative Zahl (ein Eindringen wäre positiv). In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen, Spalte <code>Minimum</code>: Ihr Betrag ist der größte Spalt in der ganzen Fuge.</p>
   </div>
 
   <div class="step">
@@ -382,11 +382,11 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 
 ### Der größte Spalt in der Trennfuge (`Contact Tool`) in mm bei einem Druck von 4 MPa
 
-**ENTWURF: Hier kommt die Zahlenfrage mit dem Wert aus Prüflauf 8 hin (`Gap`, Spalte `Maximum`, Zeit 1).**
+**ENTWURF: Hier kommt die Zahlenfrage hin (`Gap`, Zeit 1, Betrag der Spalte `Minimum`). Sollwert für diese Rechnung fehlt noch; im vorgespannten Fall sind es −0,56114 mm.**
 
-<!-- ENTWURF: Kasten formuliert Felix; Werte und Ort aus Prüflauf 8 (CSV Spalt über z). Eventuell Grafik „Spalt entlang der Innenkante“ dazu. -->
+<!-- ENTWURF: Kasten formuliert Felix. Ort bestätigt (Prüflauf 8: Kantenauswertung, dazu Contact Tool im vorgespannten Fall, von Felix nachgeklickt 08.12.). Wert für diese Rechnung fehlt noch. Eventuell Grafik „Spalt entlang der Innenkante“ dazu. -->
 !!! tip "Erkenntnis: Zwei Werte für den Spalt"
-    - Das `Contact Tool` zeigt den größten Spalt in der ganzen Fuge: **[Wert aus Lauf 8]** mm, an der Rohrinnenseite **[Ort aus Lauf 8]**.
+    - Das `Contact Tool` zeigt den größten Spalt in der ganzen Fuge: **[Wert offen]** mm, an der Rohrinnenseite am Rohrende (z = 100 mm).
     - Die beiden Eckpunkte zeigen den Spalt an einer Stelle: 0,49 mm bei z = 0.
     - Wenn der größte Spalt gefragt ist, dann `Contact Tool` mit `Gap`. Wenn der Spalt an einer bestimmten Stelle gefragt ist, dann die Verschiebung der beiden Punkte dort.
 
