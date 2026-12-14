@@ -191,5 +191,48 @@ Die Vorspannkraft steht in Tabellen der Schraubenhersteller, zusammen mit dem An
   <figcaption>Die vier Modellklassen der VDI 2230 Blatt 2. Klasse II und III können die Vorspannung abbilden.</figcaption>
 </figure>
 
+!!! info "Zusatz: Kraft quer zur Schraube"
+    <svg viewBox="0 0 830 300" width="830" style="max-width:100%;height:auto;display:block;margin:.6em auto" role="img" aria-label="Zwei Platten mit einer Schraube, Querkraft zieht die obere Platte nach rechts und die untere nach links. Links haftet die Fuge: Die Reibung in der Fuge trägt die Querkraft, der Schaft hat Spiel in der Bohrung. Rechts rutscht die Fuge: Der Schaft liegt oben und unten an der Bohrung an und trägt die Querkraft.">
+    <defs><marker id="p5qk-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
+    <g font-family="Source Sans Pro, sans-serif">
+    <rect x="193" y="100" width="14" height="120" fill="#004699"/>
+    <rect x="60" y="110" width="129" height="50" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="211" y="110" width="129" height="50" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="60" y="160" width="129" height="50" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="211" y="160" width="129" height="50" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="178" y="95" width="44" height="15" rx="2" fill="#004699"/>
+    <rect x="178" y="210" width="44" height="15" rx="2" fill="#004699"/>
+    <line x1="63" y1="160" x2="186" y2="160" stroke="#009EE3" stroke-width="5" stroke-linecap="round"/>
+    <line x1="214" y1="160" x2="337" y2="160" stroke="#009EE3" stroke-width="5" stroke-linecap="round"/>
+    <line x1="347" y1="135" x2="392" y2="135" stroke="#E53009" stroke-width="3" marker-end="url(#p5qk-pr)"/>
+    <line x1="53" y1="185" x2="8" y2="185" stroke="#E53009" stroke-width="3" marker-end="url(#p5qk-pr)"/>
+    <text x="200" y="40" text-anchor="middle" font-size="19" font-weight="600" fill="#022541">Fuge haftet</text>
+    <path d="M250,74 Q228,76 212,126" fill="none" stroke="#7A858B" stroke-width="1.5"/>
+    <text x="256" y="79" font-size="15" fill="#7A858B">Spiel: Schaft frei</text>
+    <text x="200" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#009EE3">Die Reibung in der Fuge</text>
+    <text x="200" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#009EE3">trägt die Querkraft</text>
+    <rect x="623" y="100" width="14" height="120" fill="#004699"/>
+    <rect x="494" y="110" width="129" height="50" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="645" y="110" width="129" height="50" fill="#E3F3FB" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="486" y="160" width="129" height="50" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="637" y="160" width="129" height="50" fill="#DDE1E3" stroke="#2E3639" stroke-width="1.5"/>
+    <rect x="608" y="95" width="44" height="15" rx="2" fill="#004699"/>
+    <rect x="608" y="210" width="44" height="15" rx="2" fill="#004699"/>
+    <circle cx="623" cy="135" r="7" fill="none" stroke="#E53009" stroke-width="2.5"/>
+    <circle cx="637" cy="185" r="7" fill="none" stroke="#E53009" stroke-width="2.5"/>
+    <line x1="781" y1="135" x2="822" y2="135" stroke="#E53009" stroke-width="3" marker-end="url(#p5qk-pr)"/>
+    <line x1="479" y1="185" x2="438" y2="185" stroke="#E53009" stroke-width="3" marker-end="url(#p5qk-pr)"/>
+    <text x="630" y="40" text-anchor="middle" font-size="19" font-weight="600" fill="#022541">Fuge rutscht</text>
+    <path d="M680,74 Q644,80 629,128" fill="none" stroke="#7A858B" stroke-width="1.5"/>
+    <text x="686" y="79" font-size="15" fill="#7A858B">Schaft liegt an</text>
+    <text x="630" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#E53009">Der Schaft trägt die Querkraft,</text>
+    <text x="630" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#E53009">Kontakt Schaft und Bohrung nötig</text>
+    </g>
+    </svg>
+
+    - Wenn die Schraube vorgespannt ist und die Fuge haftet, dann trägt die Reibung in der Fuge die Querkraft. Der Schaft hat Spiel in der Bohrung und bekommt keine Querkraft ab. Ob die Vorspannkraft dafür reicht, weist man mit der Richtlinie VDI 2230 nach.
+    - Im Modell reichen dafür die Vorspannung und ein Kontakt `Frictional` (Reibung) in der Fuge. Ob die Fuge haftet, zeigt im `Contact Tool` das Ergebnis `Status`: `Sticking` heißt haften, `Sliding` heißt rutschen.
+    - Wenn die Fuge rutscht, dann legt sich der Schaft an die Bohrung an. Erst dann braucht das Modell auch einen Kontakt zwischen Schaft und Bohrung, der das Spiel der Bohrung abbildet (VDI 2230 Blatt 2). Eine Passschraube sitzt ohne Spiel und trägt die Querkraft immer über den Schaft, auch sie braucht diesen Kontakt.
+
 !!! warning "Spannungsspitzen an der Schraube sind kein Nachweis"
     Unter dem Kopf und am Übergang zum Gewinde zeigt das Farbbild hohe Spannungen, die vom Netz abhängen. Wenn eine Schraube nachgewiesen werden soll, dann mit der Schraubenkraft aus der FE-Rechnung und den Formeln der Richtlinie.
