@@ -351,36 +351,26 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <div class="numeric-question" data-answer="215.3" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Maximum.">
 </div>
 
-<!-- ENTWURF 08.12.2026 (SM-47, Vorschlag Felix): erst Contact Tool, dann die zwei Eckpunkte mit Directional Deformation statt Probe. Werte und Ort des größten Spalts kommen aus Prüflauf 8 (Vault simulation/p5_flanschrohr/pruefung/P5_Pruefung8.md). Klickweg Contact Tool in Mechanical noch nicht geklickt. Neue Zahlenfrage nur HINTER der Spalt-Frage (q3), sonst verschieben sich die Fragen-IDs. -->
+<!-- 14.12.2026 (SM-47, Felix: „nur noch Gap“): Spalt nur noch mit dem Contact Tool, Betrag des Gap-Minimums. Sollwert „Fuge mit Reibung“ von Felix im Pool abgelesen (14.12.): Gap Minimum −0,5845 mm bei 4 MPa, −1,169 mm bei 8 MPa. -->
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Wo geht die Fuge auf?</p>
+    <p class="step-title" role="heading" aria-level="2">Contact Tool einfügen</p>
     <p><code>Rechtsklick Strukturbaum Solution → Insert → Contact Tool → Contact Tool</code>, im <code>Worksheet</code> nur den Kontakt der Trennfuge anhaken. Das <code>Contact Tool</code> bringt ein <code>Status</code> mit. Dazu <code>Rechtsklick Contact Tool → Insert → Gap</code>, dann auswerten.</p>
-    <p><code>Status</code> zeigt, wo die Trennfuge geschlossen ist (<code>Sticking</code>, <code>Sliding</code>) und wo sie aufgeht (<code>Near</code>). <code>Gap</code> zeigt den Spalt zwischen den beiden Flanschflächen an jeder Stelle der Fuge, als negative Zahl (ein Eindringen wäre positiv). In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen, Spalte <code>Minimum</code>: Ihr Betrag ist der größte Spalt in der ganzen Fuge.</p>
   </div>
 
   <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Eckpunkte wählen</p>
-    <p>Für den Spalt an einer bestimmten Stelle braucht es die Verschiebung in y an den beiden Eckpunkten der Fuge an der Rohrinnenseite, oben und unten. Gemessen wird in der Symmetrieebene quer zum Rohr (z = 0, im Bild beim Koordinatensystem), nicht am freien Rohrende.</p>
-    <p>Die beiden Punkte liegen aufeinander und lassen sich einzeln schwer treffen. Tipp: <code>Select Mode → Box Select</code> wählen, schräg auf die Ecke schauen und ein kleines Fenster über beide Punkte ziehen.</p>
-    <img src="../images/Spalt_Box_Select.png" alt="Schräger Blick von innen auf das Rohrende in der Symmetrieebene z = 0 mit Koordinatensystem, Auswahl von Punkten im Modus Box Select: Ein kleines Fenster liegt über der Ecke der Fuge an der Rohrinnenseite und erfasst beide Eckpunkte" width="420">
-  </div>
-
-  <div class="step">
-    <p class="step-title" role="heading" aria-level="2">Spalt an den Eckpunkten</p>
-    <p><code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code>, <code>Detailfenster → Geometry</code>: die beiden Punkte übernehmen (<code>Apply</code>), <code>Orientation: Y Axis</code>, dann auswerten.</p>
-    <p>In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen: <code>Maximum</code> ist der obere Punkt, <code>Minimum</code> der untere. Der Spalt ist die Differenz.</p>
+    <p class="step-title" role="heading" aria-level="2">Spalt ablesen</p>
+    <p><code>Status</code> zeigt, wo die Trennfuge geschlossen ist (<code>Sticking</code>, <code>Sliding</code>) und wo sie aufgeht (<code>Near</code>). <code>Gap</code> zeigt den Spalt zwischen den beiden Flanschflächen an jeder Stelle der Fuge als negative Zahl (ein Eindringen wäre positiv), wo die Fuge zu ist, steht 0.</p>
+    <p>In <code>Tabular Data</code> die Zeile für Zeit 1 ablesen, Spalte <code>Minimum</code>: Ihr Betrag ist der größte Spalt in der ganzen Fuge. Er liegt an der Rohrinnenseite am freien Rohrende.</p>
   </div>
 
 </div>
 
-### Der Spalt an den Eckpunkten (z = 0) in mm bei einem Druck von 4 MPa
+### Der größte Spalt in der Trennfuge in mm bei einem Druck von 4 MPa
 
-<div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Orientation Y Axis. In Tabular Data die Zeile für Zeit 1 (4 MPa): Maximum minus Minimum." data-diagnose="0,658: Das ist nur der obere Punkt (Maximum). Der Spalt ist Maximum minus Minimum. | 0,1655: Das ist nur der untere Punkt (Minimum). Der Spalt ist Maximum minus Minimum.">
+<div class="numeric-question" data-answer="0.58" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Contact Tool nur an der Trennfuge, darin Gap. In Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Minimum. Der Wert ist negativ, gefragt ist der Betrag." data-diagnose="0: Das ist das Maximum, dort ist die Fuge zu. Der Spalt steht negativ in der Spalte Minimum. | 0,49: Das ist der Spalt in der Mitte des Rohrs (z = 0), nicht der größte. Gap im Contact Tool, Spalte Minimum, Betrag. | 0,658: Das ist die Verschiebung eines einzelnen Punkts, kein Spalt. Gap im Contact Tool, Spalte Minimum, Betrag.">
 </div>
-
-<!-- NACH PRÜFLAUF 9 (SM-47): hier die Zahlenfrage zum größten Spalt mit dem Contact Tool (Gap, Zeit 1, Betrag der Spalte Minimum, Ort Rohrende z = 100 mm) und den Erkenntnis-Kasten „Zwei Werte für den Spalt“ (formuliert Felix) einfügen. Nur HINTER der Spalt-Frage (q3), sonst verschieben sich die Fragen-IDs. Vor dem Livegang 14.12. herausgenommen, weil der Sollwert noch fehlt. -->
 
 ### Welche der Rechnungen ist nichtlinear?
 
@@ -464,7 +454,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <g class="p5kf-vk" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="244" text-anchor="start">An der Mutter</text><text x="472" y="263" text-anchor="start">dieselben 19 N,</text><text x="472" y="282" text-anchor="start">am anderen Ende</text><path d="M468,256 Q420,262 358,240" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <g class="p5kf-rb"><line x1="420" y1="190" x2="448" y2="190" stroke="#009EE3" stroke-width="6" stroke-linecap="round"/><text x="464" y="216" fill="#009EE3" font-size="17" font-weight="600">Fuge drückt:</text><text x="464" y="236" fill="#009EE3" font-size="17" font-weight="600">18 873 N</text></g>
 <g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="140" text-anchor="start">Der Flansch kippt</text><text x="472" y="159" text-anchor="start">um die Außenkante</text><path d="M486,166 Q474,176 454,187" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
-<g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="172" text-anchor="start">Fuge geht innen auf:</text><text x="8" y="191" text-anchor="start">Spalt 0,49 mm</text><path d="M150,186 Q160,190 173,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
+<g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="172" text-anchor="start">Fuge geht innen auf:</text><text x="8" y="191" text-anchor="start">Spalt bis 0,58 mm</text><path d="M150,186 Q160,190 173,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <circle class="p5kf-rb" cx="180" cy="168" r="7" fill="none" stroke="#E53009" stroke-width="2.5"/>
 <g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="96" text-anchor="start">Rohrwand biegt sich auf:</text><text x="8" y="115" text-anchor="start">215 MPa statt 66 MPa</text><path d="M120,122 Q150,150 170,164" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <text class="p5kf-rb" x="326" y="274" text-anchor="middle" fill="#004699" font-size="17" font-weight="700">37 273 N</text>
@@ -491,11 +481,11 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
   <figcaption>„Fuge mit Reibung“ bei 4 MPa: Die Rohrwand biegt sich an der offenen Fuge auf, die größte Spannung liegt in Höhe der Schraube</figcaption>
 </figure>
 
-| Rechnung | Trennfuge | Rechnung | Spalt innen | Spannung Rohrinnenwand | Schraubenkraft |
+| Rechnung | Trennfuge | Rechnung | größter Spalt | Spannung Rohrinnenwand | Schraubenkraft |
 |---|---|---|---|---|---|
 | Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar |
 | Alles verklebt | `Bonded` (Verbund) | linear | 0 | 66,3 MPa | 19 N |
-| **Fuge mit Reibung** | **`Frictional` (Reibung), 0,12** | **nichtlinear** | **0,49 mm** | **215 MPa** | **37 273 N** |
+| **Fuge mit Reibung** | **`Frictional` (Reibung), 0,12** | **nichtlinear** | **0,58 mm** | **215 MPa** | **37 273 N** |
 
 !!! tip "Erkenntnis: Nichtlinear gerechnet, trotzdem eine Gerade"
     - Der Test zeigt wieder den Faktor 2: 37 273 N bei 4 MPa, 74 547 N bei 8 MPa.
