@@ -231,7 +231,7 @@ Fünf Größen, die leicht durcheinandergehen:
     | Größe | Erwartung |
     |---|---|
     | Schraubenkraft bei 4 MPa | wenig über 29 600 N |
-    | Spalt an der Rohrinnenseite | 0 („Fuge mit Reibung“ ohne Vorspannung: 0,49 mm) |
+    | größter Spalt in der Trennfuge | 0 („Fuge mit Reibung“ ohne Vorspannung: @@Ck@@ mm) |
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft auswerten">
 
@@ -249,20 +249,19 @@ Fünf Größen, die leicht durcheinandergehen:
 
 Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spalt, der Test in Abschnitt 5 und die Kurve danach.
 
+<!-- 14.12.2026 (SM-47, Felix: „nur noch Gap“): Spalt nur noch mit dem Contact Tool. Sollwert aus dem Archiv von Prüflauf 8, von Felix abgelesen (08.12.): Gap Minimum −0,56114 mm bei Zeit 2. Keine neue Zahlenfrage auf dieser Seite: hinter der Spalt-Frage (q1) folgen noch vier Zahlenfragen. -->
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spalt</p>
-    <p>Wie bei „Fuge mit Reibung“: Das <code>Contact Tool</code> mit <code>Status</code> und <code>Gap</code>, im <code>Worksheet</code> nur die Trennfuge, zeigt, wo die Fuge aufgeht.</p>
-    <p>Für den Spalt an den Eckpunkten: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code> an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene quer zum Rohr (z = 0), <code>Orientation: Y Axis</code>. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen: <code>Maximum</code> ist der obere Punkt, <code>Minimum</code> der untere. Der Spalt ist die Differenz.</p>
+    <p>Wie bei „Fuge mit Reibung“: <code>Contact Tool</code> mit <code>Status</code> und <code>Gap</code>, im <code>Worksheet</code> nur die Trennfuge. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen, Spalte <code>Minimum</code>: Ihr Betrag ist der größte Spalt in der ganzen Fuge.</p>
   </div>
 
 </div>
 
-<!-- ENTWURF 08.12.2026 (SM-47): Directional Deformation statt Probe. Keine neue Zahlenfrage zum Contact Tool auf dieser Seite: hinter der Spalt-Frage (q1) folgen noch vier Zahlenfragen, eine neue Frage würde deren IDs verschieben. -->
-### Der Spalt an den Eckpunkten (z = 0) in mm bei 4 MPa (Zeit 2)
+### Der größte Spalt in der Trennfuge in mm bei 4 MPa (Zeit 2)
 
-<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Orientation Y Axis. In Tabular Data die Zeile für Zeit 2 (4 MPa): Maximum minus Minimum." data-diagnose="0,636: Das ist nur der obere Punkt (Maximum). Der Spalt ist Maximum minus Minimum. | 0,169: Das ist nur der untere Punkt (Minimum). Der Spalt ist Maximum minus Minimum.">
+<div class="numeric-question" data-answer="0.56" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Contact Tool nur an der Trennfuge, darin Gap. In Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Minimum. Der Wert ist negativ, gefragt ist der Betrag. Zeit 1 ist nur die Vorspannung." data-diagnose="0: Das ist das Maximum, dort ist die Fuge zu. Der Spalt steht negativ in der Spalte Minimum. | 0,47: Das ist der Spalt in der Mitte des Rohrs (z = 0), nicht der größte. Gap im Contact Tool, Spalte Minimum, Betrag. | 0,636: Das ist die Verschiebung eines einzelnen Punkts, kein Spalt. Gap im Contact Tool, Spalte Minimum, Betrag.">
 </div>
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spannung an der Rohrinnenwand auswerten">
@@ -283,12 +282,12 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 
 **Einordnen: Spannung an der Rohrinnenwand bei 4 MPa**
 
-| Rechnung | Trennfuge | Spalt innen | Spannung Rohrinnenwand |
+| Rechnung | Trennfuge | größter Spalt | Spannung Rohrinnenwand |
 |---|---|---|---|
 | Ein Stück | ein Körper | 0 | 66,2 MPa |
 | Alles verklebt | `Bonded` (Verbund) | 0 | 66,3 MPa |
-| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | 0,49 mm | 215 MPa |
-| **Schraube vorgespannt** | **`Frictional` (Reibung), 0,12, vorgespannt** | **0,47 mm** | **207 MPa** |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | @@Ck@@ mm | 215 MPa |
+| **Schraube vorgespannt** | **`Frictional` (Reibung), 0,12, vorgespannt** | **0,56 mm** | **207 MPa** |
 
 - Wenn die Fuge aufgeht, dann biegt sich die Rohrwand auf: gut dreimal so viel Spannung wie im Rohr aus einem Stück.
 - Die Vorspannung senkt sie nur um 4 %, weil die Fuge trotzdem aufgeht.
@@ -569,7 +568,7 @@ Vereinfacht: nur die Längskraft, ohne Biegung im Schaft und ohne Torsion aus de
 <div class="sg-schalter">
 <span class="sg-gruppe"><span class="sg-gtitel">Innendruck</span><label for="p5vk-p0">0 MPa</label><label for="p5vk-p1"><span class="sg-los l p5vk-h0">Zum Ausprobieren hier klicken<svg viewBox="0 0 34 30" width="34" height="30"><path d="M3,8 Q24,6 23,22" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round"/><path d="M18,19 L23,27 L28,19 z" fill="#7A858B"/></svg></span>1 MPa</label><label for="p5vk-p4"><span class="sg-los r p5vk-h1"><svg viewBox="0 0 34 30" width="34" height="30" style="transform:scaleX(-1)"><path d="M3,8 Q24,6 23,22" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round"/><path d="M18,19 L23,27 L28,19 z" fill="#7A858B"/></svg>Jetzt 4 MPa</span>4 MPa</label></span>
 </div>
-<svg class="sg-bild" viewBox="0 0 860 380" width="860" role="img" aria-label="Schnitt durch Rohrwand und Flansch mit vorgespannter Schraube, daneben ein Balken für die Kraft in der Schraube. 0 MPa: Fuge zu, Schraubenkraft 29 600 N. 1 MPa: Schraubenkraft 29 690 N, die Fuge geht innen schon 0,08 mm auf. 4 MPa: Der Flansch kippt um die Zone außen neben der Bohrung, nur dort drückt die Fuge, innen 0,47 mm Spalt, Rohrwand 207 statt 66 MPa. Die Schraubenkraft steigt auf 45 046 N, über die Dehngrenze von 37 120 N.">
+<svg class="sg-bild" viewBox="0 0 860 380" width="860" role="img" aria-label="Schnitt durch Rohrwand und Flansch mit vorgespannter Schraube, daneben ein Balken für die Kraft in der Schraube. 0 MPa: Fuge zu, Schraubenkraft 29 600 N. 1 MPa: Schraubenkraft 29 690 N, die Fuge geht innen schon auf. 4 MPa: Der Flansch kippt um die Zone außen neben der Bohrung, nur dort drückt die Fuge, innen bis 0,56 mm Spalt, Rohrwand 207 statt 66 MPa. Die Schraubenkraft steigt auf 45 046 N, über die Dehngrenze von 37 120 N.">
 <defs><marker id="p5vk-pn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A858B"/></marker><marker id="p5vk-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E53009"/></marker></defs>
 <g font-family="Source Sans Pro, sans-serif">
 <g class="p5vk-p0">
@@ -605,8 +604,8 @@ Vereinfacht: nur die Längskraft, ohne Biegung im Schaft und ohne Torsion aus de
 <rect x="318" y="142" width="16" height="96" fill="#004699"/>
 <g class="p5vk-p4"><line x1="338" y1="190" x2="447" y2="190" stroke="#009EE3" stroke-width="6" stroke-linecap="round"/></g>
 <g class="p5vk-p0" fill="#7A858B" font-size="16" font-style="italic"><text x="60" y="196" text-anchor="start">Fuge zu</text><path d="M112,190 Q140,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
-<g class="p5vk-p1" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="196" text-anchor="start">Fuge geht innen</text><text x="8" y="215" text-anchor="start">schon auf: 0,08 mm</text><path d="M146,190 Q160,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
-<g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="30" y="196" text-anchor="start">Fuge geht innen</text><text x="30" y="215" text-anchor="start">auf: 0,47 mm</text><path d="M128,190 Q150,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p1" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="196" text-anchor="start">Fuge geht innen</text><text x="8" y="215" text-anchor="start">schon auf</text><path d="M146,190 Q160,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
+<g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="30" y="196" text-anchor="start">Fuge geht innen</text><text x="30" y="215" text-anchor="start">auf: bis 0,56 mm</text><path d="M128,190 Q150,190 172,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
 <g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="60" y="92" text-anchor="start">Rohrwand:</text><text x="60" y="111" text-anchor="start">207 MPa</text><text x="60" y="130" text-anchor="start">statt 66 MPa</text><path d="M118,136 Q150,150 170,150" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
 <g class="p5vk-p4" fill="#7A858B" font-size="16" font-style="italic"><text x="468" y="116" text-anchor="start">Flansch kippt um</text><text x="468" y="135" text-anchor="start">die Zone außen</text><text x="468" y="154" text-anchor="start">neben der Bohrung</text><path d="M500,178 Q480,188 368,186" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5vk-pn)"/></g>
 <text class="p5vk-p4" x="346" y="216" fill="#009EE3" font-size="16" font-weight="600">nur hier Druck</text>
@@ -653,6 +652,6 @@ Vereinfacht: nur die Längskraft, ohne Biegung im Schaft und ohne Torsion aus de
 
 | Fehler | Was man sieht |
 |---|---|
-| in Schritt 2 `Load` statt `Lock` | Die Schraubenkraft bleibt genau bei 29 600 N, der Spalt wächst auf 1,4 mm statt 0,47 mm |
+| in Schritt 2 `Load` statt `Lock` | Die Schraubenkraft bleibt genau bei 29 600 N, der Spalt wird viel größer als mit `Lock` |
 
 </div>
