@@ -231,7 +231,7 @@ Fünf Größen, die leicht durcheinandergehen:
     | Größe | Erwartung |
     |---|---|
     | Schraubenkraft bei 4 MPa | wenig über 29 600 N |
-    | größter Spalt in der Trennfuge | 0 („Fuge mit Reibung“ ohne Vorspannung: @@Ck@@ mm) |
+    | größter Spalt in der Trennfuge | 0 („Fuge mit Reibung“ ohne Vorspannung: 0,58 mm) |
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Schraubenkraft auswerten">
 
@@ -286,7 +286,7 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 |---|---|---|---|
 | Ein Stück | ein Körper | 0 | 66,2 MPa |
 | Alles verklebt | `Bonded` (Verbund) | 0 | 66,3 MPa |
-| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | @@Ck@@ mm | 215 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | 0,58 mm | 215 MPa |
 | **Schraube vorgespannt** | **`Frictional` (Reibung), 0,12, vorgespannt** | **0,56 mm** | **207 MPa** |
 
 - Wenn die Fuge aufgeht, dann biegt sich die Rohrwand auf: gut dreimal so viel Spannung wie im Rohr aus einem Stück.

@@ -351,7 +351,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <div class="numeric-question" data-answer="215.3" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Maximum.">
 </div>
 
-<!-- 14.12.2026 (SM-47, Felix: „nur noch Gap“): Spalt nur noch mit dem Contact Tool, Betrag des Gap-Minimums. Sollwert „Fuge mit Reibung“ von Felix im Pool abgelesen (14.12.). -->
+<!-- 14.12.2026 (SM-47, Felix: „nur noch Gap“): Spalt nur noch mit dem Contact Tool, Betrag des Gap-Minimums. Sollwert „Fuge mit Reibung“ von Felix im Pool abgelesen (14.12.): Gap Minimum −0,5845 mm bei 4 MPa, −1,169 mm bei 8 MPa. -->
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spalt messen">
 
   <div class="step">
@@ -369,7 +369,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 
 ### Der größte Spalt in der Trennfuge in mm bei einem Druck von 4 MPa
 
-<div class="numeric-question" data-answer="@@C@@" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Contact Tool nur an der Trennfuge, darin Gap. In Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Minimum. Der Wert ist negativ, gefragt ist der Betrag." data-diagnose="0: Das ist das Maximum, dort ist die Fuge zu. Der Spalt steht negativ in der Spalte Minimum. | 0,49: Das ist der Spalt in der Mitte des Rohrs (z = 0), nicht der größte. Gap im Contact Tool, Spalte Minimum, Betrag. | 0,658: Das ist die Verschiebung eines einzelnen Punkts, kein Spalt. Gap im Contact Tool, Spalte Minimum, Betrag.">
+<div class="numeric-question" data-answer="0.58" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Contact Tool nur an der Trennfuge, darin Gap. In Tabular Data die Zeile für Zeit 1 (4 MPa), Spalte Minimum. Der Wert ist negativ, gefragt ist der Betrag." data-diagnose="0: Das ist das Maximum, dort ist die Fuge zu. Der Spalt steht negativ in der Spalte Minimum. | 0,49: Das ist der Spalt in der Mitte des Rohrs (z = 0), nicht der größte. Gap im Contact Tool, Spalte Minimum, Betrag. | 0,658: Das ist die Verschiebung eines einzelnen Punkts, kein Spalt. Gap im Contact Tool, Spalte Minimum, Betrag.">
 </div>
 
 ### Welche der Rechnungen ist nichtlinear?
@@ -454,7 +454,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <g class="p5kf-vk" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="244" text-anchor="start">An der Mutter</text><text x="472" y="263" text-anchor="start">dieselben 19 N,</text><text x="472" y="282" text-anchor="start">am anderen Ende</text><path d="M468,256 Q420,262 358,240" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <g class="p5kf-rb"><line x1="420" y1="190" x2="448" y2="190" stroke="#009EE3" stroke-width="6" stroke-linecap="round"/><text x="464" y="216" fill="#009EE3" font-size="17" font-weight="600">Fuge drückt:</text><text x="464" y="236" fill="#009EE3" font-size="17" font-weight="600">18 873 N</text></g>
 <g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="472" y="140" text-anchor="start">Der Flansch kippt</text><text x="472" y="159" text-anchor="start">um die Außenkante</text><path d="M486,166 Q474,176 454,187" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
-<g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="172" text-anchor="start">Fuge geht innen auf:</text><text x="8" y="191" text-anchor="start">Spalt bis @@Ck@@ mm</text><path d="M150,186 Q160,190 173,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
+<g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="172" text-anchor="start">Fuge geht innen auf:</text><text x="8" y="191" text-anchor="start">Spalt bis 0,58 mm</text><path d="M150,186 Q160,190 173,190" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <circle class="p5kf-rb" cx="180" cy="168" r="7" fill="none" stroke="#E53009" stroke-width="2.5"/>
 <g class="p5kf-rb" fill="#7A858B" font-size="16" font-style="italic"><text x="8" y="96" text-anchor="start">Rohrwand biegt sich auf:</text><text x="8" y="115" text-anchor="start">215 MPa statt 66 MPa</text><path d="M120,122 Q150,150 170,164" fill="none" stroke="#7A858B" stroke-width="1.8" stroke-linecap="round" marker-end="url(#p5kf-pn)"/></g>
 <text class="p5kf-rb" x="326" y="274" text-anchor="middle" fill="#004699" font-size="17" font-weight="700">37 273 N</text>
@@ -485,7 +485,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 |---|---|---|---|---|---|
 | Ein Stück | ein Körper | linear | 0 | 66,2 MPa | nicht ablesbar |
 | Alles verklebt | `Bonded` (Verbund) | linear | 0 | 66,3 MPa | 19 N |
-| **Fuge mit Reibung** | **`Frictional` (Reibung), 0,12** | **nichtlinear** | **@@Ck@@ mm** | **215 MPa** | **37 273 N** |
+| **Fuge mit Reibung** | **`Frictional` (Reibung), 0,12** | **nichtlinear** | **0,58 mm** | **215 MPa** | **37 273 N** |
 
 !!! tip "Erkenntnis: Nichtlinear gerechnet, trotzdem eine Gerade"
     - Der Test zeigt wieder den Faktor 2: 37 273 N bei 4 MPa, 74 547 N bei 8 MPa.
