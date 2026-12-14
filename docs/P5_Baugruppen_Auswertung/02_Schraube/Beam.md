@@ -20,7 +20,7 @@ Bisher war die Schraube ein Volumenkörper mit Kontakten (Modellklasse III). In 
     - Hier ersetzt ein Balken (`Beam`) die Schraube. Die Trennfuge behält ihren Kontakt.
     - Weitere Verbindungen unter `Connections`: Gelenk (`Joint`) statt Bolzen und Lager, wie die Dummies in [Praktikum 2](../../P2_Geometrie_Randbedingungen/02_Lagerungen/Uebung-4.md), oder Feder (`Spring`) statt eines Gummilagers.
 
-Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
+Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa bei Zeit 2 und 8 MPa bei Zeit 3.
 
 ## 1. Schraube ersetzen
 
@@ -69,7 +69,7 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Lastschritte wie bei „Schraube vorgespannt“</p>
-    <p>Schritt 1 <code>Load</code> mit 29 600 N, Schritt 2 <code>Lock</code></p>
+    <p>Schritt 1 <code>Load</code> mit 29 600 N, Schritt 2 und 3 <code>Lock</code></p>
   </div>
 
 </div>
@@ -80,7 +80,7 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Schraubenkraft</p>
-    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Bolt Pretension</code>, <code>Working Load</code> bei Zeit 2</p>
+    <p><code>Rechtsklick Strukturbaum Solution → Insert → Probe → Bolt Pretension</code>, <code>Working Load</code> bei Zeit 2 und Zeit 3</p>
   </div>
 
   <div class="step">
@@ -91,6 +91,11 @@ Ausgangspunkt ist das Modell „Schraube vorgespannt“ mit 4 MPa.
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spannung an der Rohrinnenwand</p>
     <p>Wie bei „Schraube vorgespannt“: <code>Equivalent Stress</code> mit <code>Detailfenster → Scoping Method: Named Selection</code>, <code>Named Selection: P5 Innenflaeche</code>. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen, Spalte <code>Maximum</code>.</p>
+  </div>
+
+  <div class="step">
+    <p class="step-title" role="heading" aria-level="2">Spalt</p>
+    <p>Wie bei „Schraube vorgespannt“: <code>Contact Tool</code> mit <code>Gap</code>, im <code>Worksheet</code> nur die Trennfuge. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen, Spalte <code>Minimum</code>: Ihr Betrag ist der größte Spalt in der ganzen Fuge.</p>
   </div>
 
 </div>
@@ -104,17 +109,33 @@ Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit 
 <div class="numeric-question" data-answer="205.4" data-tolerance="5" data-points="5" data-attempts="5" data-hints="Equivalent Stress mit Scoping Method Named Selection, Auswahl P5 Innenflaeche. Abgelesen wird in Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Maximum. Die Volumenschraube ist unterdrückt, der Balken mit Vorspannung trägt.">
 </div>
 
+<!-- 14.12.2026 (SM-16, Felix: „Frage auch noch die Schraubkräfte ab“): drei Fragen hinter q0, damit die Fragen-IDs gleich bleiben. Werte aus Felix' Balkenmodell: Working Load 47 840 N bei Zeit 2 und 85 653 N bei Zeit 3 (14.12., am 07.12. waren es 47 245 N), Gap Minimum −0,56388 mm bei 4 MPa und −1,2546 mm bei 8 MPa (14.12.). -->
+### Die Schraubenkraft in N bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="47840" data-tolerance="1500" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension am Balken, Working Load in der Zeile für Zeit 2 (4 MPa). Schritt 1 Load mit 29 600 N, Schritt 2 Lock." data-diagnose="29600: Das ist die Vorspannkraft aus Schritt 1. Die Schraubenkraft bei 4 MPa steht in der Zeile für Zeit 2.">
+</div>
+
+### Die Schraubenkraft in N bei 8 MPa (Zeit 3)
+
+<div class="numeric-question" data-answer="85653" data-tolerance="2600" data-points="5" data-attempts="5" data-hints="Probe Bolt Pretension am Balken, Working Load in der Zeile für Zeit 3. In Schritt 3 steht die Vorspannung auf Lock und der Druck auf 8 MPa." data-diagnose="47840: Das ist die Zeile für Zeit 2 (4 MPa). Gefragt ist Zeit 3 mit 8 MPa. | 29600: Die Schraubenkraft bleibt bei der Vorspannkraft. In Schritt 3 muss unter Define By Lock stehen, nicht Load.">
+</div>
+
+### Der größte Spalt in der Trennfuge in mm bei 4 MPa (Zeit 2)
+
+<div class="numeric-question" data-answer="0.56" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Contact Tool nur an der Trennfuge, darin Gap. In Tabular Data die Zeile für Zeit 2 (4 MPa), Spalte Minimum. Der Wert ist negativ, gefragt ist der Betrag." data-diagnose="0: Das ist das Maximum, dort ist die Fuge zu. Der Spalt steht negativ in der Spalte Minimum.">
+</div>
+
 <div class="solution-images" markdown="1">
 
-**Der letzte Vergleich: Spannung an der Rohrinnenwand bei 4 MPa**
+**Der letzte Vergleich: Spalt und Spannung an der Rohrinnenwand bei 4 MPa**
 
-| Rechnung | Trennfuge | Schraube | Spannung Rohrinnenwand |
-|---|---|---|---|
-| Ein Stück | ein Körper | keine | 66,2 MPa |
-| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 66,3 MPa |
-| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 215 MPa |
-| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 207 MPa |
-| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **205 MPa** |
+| Rechnung | Trennfuge | Schraube | größter Spalt | Spannung Rohrinnenwand |
+|---|---|---|---|---|
+| Ein Stück | ein Körper | keine | 0 | 66,2 MPa |
+| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 0 | 66,3 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 0,58 mm | 215 MPa |
+| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 0,56 mm | 207 MPa |
+| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **0,56 mm** | **205 MPa** |
 
 - Mit dem Balken liegt die Spannung an der Rohrinnenwand so hoch wie mit der Volumenschraube: 205 statt 207 MPa.
 - Wenn der Balken an der ganzen Oberseite des Flanschs hängt statt am Ring, dann drückt er die Fuge auch direkt an der Rohrwand zu: nur noch 64 MPa an der Rohrinnenwand.
@@ -168,13 +189,14 @@ Jetzt kennen Sie `Share Topology`, Kontakt und Verbindung. Zum Nachschlagen:
 
 | Bei 4 MPa | Volumenschraube | Balken |
 |---|---|---|
-| Schraubenkraft | 45 046 N | 47 245 N (+5 %) |
+| Schraubenkraft | 45 046 N | 47 840 N (+6 %) |
+| größter Spalt in der Trennfuge | 0,56 mm | 0,56 mm |
 | größte Vergleichsspannung an der Rohrinnenwand | 207 MPa | 205 MPa |
 | Spannung am Loch und unter dem Kopf | ja | nein, der Balken verteilt die Kraft nicht wie ein Kopf |
 | Spannung in der Schraube | Farbbild | nur von Hand aus Kraft und Moment |
 | Rechenzeit | etwa gleich | etwa gleich |
 
-- Wenn der Balken an den Ringflächen unter Kopf und Mutter hängt, dann ist er hier gleichwertig zur Volumenschraube: Schraubenkraft 5 % höher (auf der sicheren Seite), Spannung an der Rohrinnenwand fast gleich.
+- Wenn der Balken an den Ringflächen unter Kopf und Mutter hängt, dann ist er hier gleichwertig zur Volumenschraube: Schraubenkraft 6 % höher (auf der sicheren Seite), Spalt und Spannung an der Rohrinnenwand fast gleich.
 - Wenn die Spannung am Loch, unter dem Kopf oder in der Schraube selbst zählt, dann die Schraube als Volumenkörper modellieren.
 - Bei einer einzelnen Schraube spart der Balken kaum Rechenzeit. Der Vorteil kommt bei vielen Schrauben, und das Netz der Schraube entfällt.
 
