@@ -235,4 +235,4 @@ Die Vorspannkraft steht in Tabellen der Schraubenhersteller, zusammen mit dem An
     - Wenn die Fuge rutscht, dann legt sich der Schaft an die Bohrung an. Erst dann braucht das Modell auch einen Kontakt zwischen Schaft und Bohrung, der das Spiel der Bohrung abbildet (VDI 2230 Blatt 2). Eine Passschraube sitzt ohne Spiel und trägt die Querkraft immer über den Schaft, auch sie braucht diesen Kontakt.
 
 !!! warning "Spannungsspitzen an der Schraube sind kein Nachweis"
-    Unter dem Kopf und am Übergang zum Gewinde zeigt das Farbbild hohe Spannungen, die vom Netz abhängen. Wenn eine Schraube nachgewiesen werden soll, dann mit der Schraubenkraft aus der FE-Rechnung und den Formeln der Richtlinie.
+    Unter dem Kopf und an der Mutter zeigt das Farbbild hohe Spannungen, die vom Netz abhängen. Wenn eine Schraube nachgewiesen werden soll, dann mit der Schraubenkraft aus der FE-Rechnung, geteilt durch den Spannungsquerschnitt, und den Formeln der Richtlinie.
