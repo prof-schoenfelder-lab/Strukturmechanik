@@ -127,15 +127,15 @@ Rechnen und die Werte notieren, dazu die Rechenzeit mit Volumenschraube und mit 
 
 <div class="solution-images" markdown="1">
 
-**Der letzte Vergleich: Spalt und Spannung an der Rohrinnenwand bei 4 MPa**
+**Der letzte Vergleich bei 4 MPa: Schraubenkraft, Spalt und Spannung an der Rohrinnenwand**
 
-| Rechnung | Trennfuge | Schraube | größter Spalt | Spannung Rohrinnenwand |
-|---|---|---|---|---|
-| Ein Stück | ein Körper | keine | 0 | 66,2 MPa |
-| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 0 | 66,3 MPa |
-| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 0,58 mm | 215 MPa |
-| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 0,56 mm | 207 MPa |
-| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **0,56 mm** | **205 MPa** |
+| Rechnung | Trennfuge | Schraube | Schraubenkraft | größter Spalt | Spannung Rohrinnenwand |
+|---|---|---|---|---|---|
+| Ein Stück | ein Körper | keine | nicht ablesbar | 0 | 66,2 MPa |
+| Alles verklebt | `Bonded` (Verbund) | Volumenkörper | 19 N | 0 | 66,3 MPa |
+| Fuge mit Reibung | `Frictional` (Reibung), 0,12 | Volumenkörper | 37 273 N | 0,58 mm | 215 MPa |
+| Schraube vorgespannt | `Frictional` (Reibung), 0,12 | Volumenkörper, vorgespannt | 45 046 N | 0,56 mm | 207 MPa |
+| **Schraube als Balken** | **`Frictional` (Reibung), 0,12** | **Balken, vorgespannt** | **47 840 N** | **0,56 mm** | **205 MPa** |
 
 - Mit dem Balken liegt die Spannung an der Rohrinnenwand so hoch wie mit der Volumenschraube: 205 statt 207 MPa.
 - Wenn der Balken an der ganzen Oberseite des Flanschs hängt statt am Ring, dann drückt er die Fuge auch direkt an der Rohrwand zu: nur noch 64 MPa an der Rohrinnenwand.
