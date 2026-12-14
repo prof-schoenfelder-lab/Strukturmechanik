@@ -380,15 +380,7 @@ Derselbe Test wie bei „Ein Stück“: Die Last ist doppelt so groß. Schätzen
 <div class="numeric-question" data-answer="0.49" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Orientation Y Axis. In Tabular Data die Zeile für Zeit 1 (4 MPa): Maximum minus Minimum." data-diagnose="0,658: Das ist nur der obere Punkt (Maximum). Der Spalt ist Maximum minus Minimum. | 0,1655: Das ist nur der untere Punkt (Minimum). Der Spalt ist Maximum minus Minimum.">
 </div>
 
-### Der größte Spalt in der Trennfuge (`Contact Tool`) in mm bei einem Druck von 4 MPa
-
-**ENTWURF: Hier kommt die Zahlenfrage hin (`Gap`, Zeit 1, Betrag der Spalte `Minimum`). Sollwert für diese Rechnung fehlt noch; im vorgespannten Fall sind es −0,56114 mm.**
-
-<!-- ENTWURF: Kasten formuliert Felix. Ort bestätigt (Prüflauf 8: Kantenauswertung, dazu Contact Tool im vorgespannten Fall, von Felix nachgeklickt 08.12.). Wert für diese Rechnung fehlt noch. Eventuell Grafik „Spalt entlang der Innenkante“ dazu. -->
-!!! tip "Erkenntnis: Zwei Werte für den Spalt"
-    - Das `Contact Tool` zeigt den größten Spalt in der ganzen Fuge: **[Wert offen]** mm, an der Rohrinnenseite am Rohrende (z = 100 mm).
-    - Die beiden Eckpunkte zeigen den Spalt an einer Stelle: 0,49 mm bei z = 0.
-    - Wenn der größte Spalt gefragt ist, dann `Contact Tool` mit `Gap`. Wenn der Spalt an einer bestimmten Stelle gefragt ist, dann die Verschiebung der beiden Punkte dort.
+<!-- NACH PRÜFLAUF 9 (SM-47): hier die Zahlenfrage zum größten Spalt mit dem Contact Tool (Gap, Zeit 1, Betrag der Spalte Minimum, Ort Rohrende z = 100 mm) und den Erkenntnis-Kasten „Zwei Werte für den Spalt“ (formuliert Felix) einfügen. Nur HINTER der Spalt-Frage (q3), sonst verschieben sich die Fragen-IDs. Vor dem Livegang 14.12. herausgenommen, weil der Sollwert noch fehlt. -->
 
 ### Welche der Rechnungen ist nichtlinear?
 
