@@ -253,14 +253,16 @@ Erwartet war wenig über 29 600 N. Woher der Unterschied kommt, zeigen der Spal
 
   <div class="step">
     <p class="step-title" role="heading" aria-level="2">Spalt</p>
-    <p>Wie bei „Fuge mit Reibung“: <code>Rechtsklick Strukturbaum Solution → Insert → Probe → Deformation</code> an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene quer zum Rohr (z = 0), <code>Result Selection: Y Axis</code>. Bei Zeit 2 mit <code>Spatial Resolution: Use Maximum</code> den oberen und mit <code>Use Minimum</code> den unteren Wert ablesen. Der Spalt ist die Differenz.</p>
+    <p>Wie bei „Fuge mit Reibung“: Das <code>Contact Tool</code> mit <code>Status</code> und <code>Gap</code>, im <code>Worksheet</code> nur die Trennfuge, zeigt, wo die Fuge aufgeht.</p>
+    <p>Für den Spalt an den Eckpunkten: <code>Rechtsklick Strukturbaum Solution → Insert → Deformation → Directional</code> an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene quer zum Rohr (z = 0), <code>Orientation: Y Axis</code>. In <code>Tabular Data</code> die Zeile für Zeit 2 ablesen: <code>Maximum</code> ist der obere Punkt, <code>Minimum</code> der untere. Der Spalt ist die Differenz.</p>
   </div>
 
 </div>
 
-### Der Spalt an der Rohrinnenseite in mm bei 4 MPa (Zeit 2)
+<!-- ENTWURF 08.12.2026 (SM-47): Directional Deformation statt Probe. Keine neue Zahlenfrage zum Contact Tool auf dieser Seite: hinter der Spalt-Frage (q1) folgen noch vier Zahlenfragen, eine neue Frage würde deren IDs verschieben. -->
+### Der Spalt an den Eckpunkten (z = 0) in mm bei 4 MPa (Zeit 2)
 
-<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Probe Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Result Selection Y Axis, Zeit 2 (4 MPa). Use Maximum zeigt den oberen, Use Minimum den unteren Wert. Der Spalt ist die Differenz.">
+<div class="numeric-question" data-answer="0.47" data-tolerance="0.03" data-points="5" data-attempts="5" data-hints="Directional Deformation an den beiden Eckpunkten der Fuge an der Rohrinnenseite in der Symmetrieebene z = 0, Orientation Y Axis. In Tabular Data die Zeile für Zeit 2 (4 MPa): Maximum minus Minimum." data-diagnose="0,636: Das ist nur der obere Punkt (Maximum). Der Spalt ist Maximum minus Minimum. | 0,169: Das ist nur der untere Punkt (Minimum). Der Spalt ist Maximum minus Minimum.">
 </div>
 
 <div class="steps" markdown="1" data-kategorie="Auswertung" data-titel="Spannung an der Rohrinnenwand auswerten">
