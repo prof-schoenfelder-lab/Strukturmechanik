@@ -15,6 +15,7 @@ Environment variables (see .env.example):
   DB_PATH                                 SQLite file (default: results.db)
   PCNAMES_PATH                            JSON {ip: "Pool-PC 07"} fürs Dashboard
                                           (default: pc-names.json, auto-reload)
+  ANWESEND_PATH                           flüchtige Datei „wer ist gerade wo“ (default: anwesend.db neben DB_PATH)
 """
 
 import base64
@@ -1082,6 +1083,196 @@ def help_request():
     return help_status()
 
 
+# --- Wer ist gerade wo? ---------------------------------------------------------
+# Jede offene Kursseite meldet sich alle 20 s (docs/assets/js/anwesend.js), das Dashboard zählt je Seite.
+# Bewusst nicht in results.db (und damit nicht im Backup), sondern in einer eigenen Datei, die sich
+# alle gunicorn-Prozesse teilen. Je Person steht dort nur die aktuelle Seite, nach ANWESEND_S ist sie weg.
+# 90 s, weil Browser verdeckte Fenster (ANSYS liegt davor) auf eine Meldung pro Minute drosseln.
+ANWESEND_PATH = os.environ.get("ANWESEND_PATH", os.path.join(os.path.dirname(os.path.abspath(DB_PATH)), "anwesend.db"))
+ANWESEND_S = 90
+
+
+def anwesend_db():
+    db = sqlite3.connect(ANWESEND_PATH)
+    os.chmod(ANWESEND_PATH, 0o600)
+    db.execute("CREATE TABLE IF NOT EXISTS anwesend (who TEXT PRIMARY KEY, page TEXT NOT NULL, t REAL NOT NULL)")
+    db.execute("DELETE FROM anwesend WHERE t < ?", (time.time() - ANWESEND_S,))
+    return db
+
+
+@app.post("/api/anwesend")
+def anwesend_melden():
+    page = str((request.get_json(silent=True) or {}).get("page") or "")
+    wurzel = urllib.parse.urlsplit(SITE_URL).path
+    page = page[len(wurzel):] if page.startswith(wurzel) else page.lstrip("/")
+    page = re.sub(r"index\.html$", "", page)
+    who = _help_identity()
+    if not who or not re.fullmatch(r"[\w./-]{0,200}", page):
+        return jsonify({"error": "bad payload"}), 400
+    db = anwesend_db()
+    db.execute("INSERT OR REPLACE INTO anwesend (who, page, t) VALUES (?, ?, ?)", (who, page, time.time()))
+    db.commit()
+    db.close()
+    return "", 204
+
+
+def anwesende():
+    """{Person: Seite} aller, die gerade eine Kursseite offen haben."""
+    try:
+        db = anwesend_db()
+        out = dict(db.execute("SELECT who, page FROM anwesend"))
+        db.commit()
+        db.close()
+        return out
+    except sqlite3.Error:
+        return {}
+
+
+# Kursnavigation im Dashboard: Aufbau und Teilaufgaben aus assets/kursnav.json der Kursseite
+# (scripts/kursnav_hook.py), WO = {Seite: [Leute, davon mit gehobener Hand]}, AUF = {Frage: [Ampel, Text]}.
+# DURCH = {f: Fragen, l: [[Praktikum, Nummern der abgeschlossenen Fragen] je Person]}, siehe durch_liste.
+# ART = {"q": "Frage", …}, damit die Teilaufgaben heißen wie in den Tabellen (short_qid). Ausgeschaltete Spiele fehlen
+# in DURCH.f und zählen hier nicht mit.
+# Vor jedem Seitennamen die Zahl der Leute in einem Feld, das mit der Zahl breiter wird, dahinter nur, was auffällt; der Name ist grün, wenn
+# mindestens 80 % mit der Seite durch sind, mit Haken bei allen (ohne optionale Fragen). Zuerst das meistbesuchte Praktikum mit
+# allen Seiten, dann von den übrigen nur Seiten mit Leuten oder Problemen. Ohne die Datei eine einfache Liste.
+NAV_JS = """
+(function(){
+var WO=%s,ziel=document.getElementById("wo"),AUF=%s,DURCH=%s;
+var ART=%s,GIBT={};DURCH.f.forEach(function(q){GIBT[q]=1});
+var LEUTE=DURCH.l.map(function(x){var o={};x[1].forEach(function(i){o[DURCH.f[i]]=1});return{p:x[0],o:o}});
+var MAX=Object.keys(WO).reduce(function(a,u){return Math.max(a,WO[u][0])},1),JE=Math.min(.75,4.6/Math.max(1,MAX-1));
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function summe(k){return k.u!==undefined?(WO[k.u]||[0])[0]:k.k.reduce(function(a,x){return a+summe(x)},0)}
+function fragen(k){return(k.f||[]).map(function(f){var q=k.u.replace(/\\/$/,"")+":"+f[0];return{q:q,n:f[1],t:f[2],a:AUF[q]}}).filter(function(f){return GIBT[f.q]})}
+function name(f){var m=/:([a-z]+)(\\d+)$/.exec(f.q);return/[a-z]/.test(f.n)?f.n+")":(ART[m[1]]||m[1])+" "+(+m[2]+1)+":"}
+function hakt(f){return f.a&&(f.a[0]==="rot"||f.a[0]==="orange")}
+function wichtig(k){return k.u!==undefined?summe(k)>0||fragen(k).some(hakt):k.k.some(wichtig)}
+function aktiv(k){return k.u!==undefined?fragen(k).filter(function(f){return f.a}).length:k.k.reduce(function(a,x){return a+aktiv(x)},0)}
+function seite(k){
+var n=WO[k.u]||[0,0],fs=fragen(k),z=el("div","wo-s"),hier=LEUTE.filter(function(x){return x.p===k.u.split("/")[0]});
+var pflicht=fs.filter(function(f){return!/optional/i.test(f.t)}),alle=hier.length,fertig=!pflicht.length?0:
+hier.filter(function(x){return pflicht.every(function(f){return x.o[f.q]})}).length;
+var sp=el("div","wo-sp");if(n[0]){var f=el("span","wo-n",n[0]);f.style.width=(1.7+JE*(n[0]-1))+"rem";sp.appendChild(f)}z.appendChild(sp);
+var r=el("div","wo-r"),durch=fertig>0&&fertig===alle,fast=fertig>=0.8*alle&&fertig>0;r.appendChild(el("span","wo-t"+(fast?" durch":n[0]||fs.some(hakt)?"":" leer"),k.t+(durch?" \u2713":"")));
+if(fertig&&!durch)r.appendChild(el("span","wo-f",fertig+"/"+alle+" fertig"));
+if(n[1])r.appendChild(el("span","wo-m hand",n[1]===1?"Hand gehoben":n[1]+" Hände gehoben"));
+fs.filter(hakt).forEach(function(f){var m=el("span","wo-m "+f.a[0]);m.appendChild(el("b","",name(f)));m.appendChild(document.createTextNode(" "+f.a[1]));r.appendChild(m)});
+z.title=fs.map(function(f){return name(f)+" "+f.t.replace(/^[a-z]\\) /,"")+": "+(f.a?f.a[1]:"heute noch keine Eingabe")}).join("\\n");
+z.appendChild(r);return z}
+function kopf(k,cls){var h=el("div",cls);h.appendChild(el("span","",k.t));if(cls==="wo-kopf"&&summe(k))h.appendChild(el("b","",summe(k)+" da"));return h}
+function inhalt(k,in_,alle){k.k.forEach(function(x){
+if(!alle&&!wichtig(x))return;
+if(x.u!==undefined){in_.appendChild(seite(x));return}
+var g=el("div","wo-g");g.appendChild(kopf(x,"wo-h"));inhalt(x,g,alle);in_.appendChild(g)})}
+function zeigen(nav){
+var da={};(function merke(l){l.forEach(function(k){if(k.u!==undefined)da[k.u]=1;else merke(k.k)})})(nav);
+var sonst=nav.filter(function(k){return k.u!==undefined&&summe(k)});
+Object.keys(WO).forEach(function(u){if(!da[u])sonst.push({t:u||"Startseite",u:u})});
+ziel.textContent="";
+function rang(k){return summe(k)*1000+aktiv(k)}
+var teile=nav.filter(function(k){return k.u===undefined}),voll=teile.reduce(function(a,k){return a&&rang(a)>=rang(k)?a:k},null);
+var eins=el("div","wo-k"),zwei=el("div","wo-k");
+teile.forEach(function(k){if(k!==voll&&!wichtig(k))return;
+var d=el("div","wo-p1");d.appendChild(kopf(k,"wo-kopf"));inhalt(k,d,k===voll);(k===voll?eins:zwei).appendChild(d)});
+sonst.forEach(function(k){zwei.appendChild(seite(k))});
+ziel.appendChild(eins);if(zwei.firstChild)ziel.appendChild(zwei)}
+fetch("%sassets/kursnav.json").then(function(r){return r.json()}).then(zeigen).catch(function(){zeigen([])});
+})();"""
+
+
+def haeufigster_wert(vals, breite):
+    """Größte Gruppe von Werten innerhalb von `breite`: (Anzahl, mittlerer Wert)."""
+    vals, beste, i = sorted(vals), [], 0
+    for j in range(len(vals)):
+        while vals[j] - vals[i] > breite:
+            i += 1
+        if j - i + 1 > len(beste):
+            beste = vals[i:j + 1]
+    return len(beste), beste[len(beste) // 2]
+
+
+def aufgaben_ampel(db, answers, today_raw, midnight):
+    """Stand je Frage heute für die Kursnavigation: {Frage ohne Kurspfad: [Ampel, Text]}.
+    Personen zählen nur mit Login, falsche Eingaben auch von Gästen.
+    rot: mindestens zwei haben es versucht, niemand hat es richtig. orange: mindestens zwei und mindestens
+    die Hälfte noch falsch, dreimal derselbe falsche Wert, oder im Mittel zwei falsche Eingaben je Person
+    (mindestens fünf). gruen: gelöst ohne Auffälligkeit. blau: erst eine Person dran."""
+    stand, falsch = {}, {}
+    for r in today_raw:
+        if r["attempts"] > 0 or r["best"] > 0:
+            v = stand.setdefault(r["qid"], [0, 0])
+            v[0] += 1
+            v[1] += r["best"] > 0
+    for r in db.execute("SELECT qid, value FROM wrong_values WHERE created_at > ?", (midnight,)):
+        if "answer" in answers.get(r["qid"], {}):
+            falsch.setdefault(r["qid"], []).append(r["value"])
+    wurzel, out = urllib.parse.urlsplit(SITE_URL).path, {}
+    for qid in set(stand) | set(falsch):
+        q, (dran, richtig), werte = answers[qid], stand.get(qid, (0, 0)), falsch.get(qid, [])
+        offen, n, wert = dran - richtig, 0, None
+        if werte:
+            n, wert = haeufigster_wert(werte, max(2 * q.get("tolerance", 0), 0.002 * abs(q["answer"])))
+        if dran >= 2 and not richtig:
+            ampel = "rot"
+        elif ((offen >= 2 and 2 * offen >= dran) or (n >= 3 and (offen or not dran))
+              or (len(werte) >= 5 and len(werte) >= 2 * dran)):
+            ampel = "orange"
+        else:
+            ampel = "gruen" if richtig else "blau"
+        if not dran:
+            teile = ["nur Gäste"]
+        elif richtig:
+            teile = ["%d von %d richtig" % (richtig, dran)]
+        else:
+            teile = ["noch niemand richtig, %s" % ("1 Person dran" if dran == 1 else "%d Personen dran" % dran)]
+        if werte:
+            teile.append("1 falsche Eingabe" if len(werte) == 1 else "%d falsche Eingaben" % len(werte))
+        if n >= 2:
+            hinweis = diagnose(q, wert)
+            teile.append("%d-mal um %s" % (n, ("%.4g" % wert).replace(".", ",")) + (" (%s)" % hinweis if hinweis else ""))
+        out[qid[len(wurzel):] if qid.startswith(wurzel) else qid] = [ampel, " · ".join(teile)]
+    return out
+
+
+def durch_liste(answers, rows, today_raw, da):
+    """Für „alle durch“: je Person und Praktikum die abgeschlossenen Fragen (gelöst oder Versuche aufgebraucht,
+    auch an früheren Tagen), ohne Pseudonym. Es zählt, wer heute im Praktikum etwas eingegeben und gerade eine
+    Kursseite offen hat; ist von ihnen niemand mehr da, zählen alle heute Aktiven."""
+    wurzel = urllib.parse.urlsplit(SITE_URL).path
+    kurz = {qid: qid[len(wurzel):] if qid.startswith(wurzel) else qid for qid in answers}
+    nr = {qid: i for i, qid in enumerate(kurz)}
+    leute = {(r["pseudonym"], kurz[r["qid"]].split("/")[0]): [] for r in today_raw}
+    mit_leuten = {p for who, p in leute if who in da}
+    leute = {k: v for k, v in leute.items() if k[0] in da or k[1] not in mit_leuten}
+    for r in rows:
+        person = (r["pseudonym"], kurz[r["qid"]].split("/")[0])
+        if person in leute and (r["best"] > 0 or r["attempts"] >= int(answers[r["qid"]].get("attempts", 5))):
+            leute[person].append(nr[r["qid"]])
+    return {"f": list(kurz.values()), "l": sorted([p, f] for (_, p), f in leute.items())}
+
+
+def wo_html(db, answers, rows, today_raw, midnight):
+    """Dashboard: Kursnavigation mit der Zahl der Leute je Seite und der Ampel je Teilaufgabe, keine Namen."""
+    da = anwesende()
+    haende = {r["who"] for r in db.execute("SELECT who FROM help_requests WHERE done_at IS NULL")}
+    wo = {}
+    for who, page in da.items():
+        n = wo.setdefault(page, [0, 0])
+        n[0] += 1
+        n[1] += who in haende
+    ampel = aufgaben_ampel(db, answers, today_raw, midnight)
+    if not da and not ampel:
+        return ('<section class="card"><h2>Wer ist gerade wo, und wo hakt es?</h2>'
+                '<p class="empty">Gerade hat niemand eine Kursseite offen.</p></section>')
+    js = [json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") for x in (wo, ampel, durch_liste(answers, rows, today_raw, da))]
+    return ('<section class="card"><h2>Wer ist gerade wo, und wo hakt es?</h2><div id="wo" class="wo"></div>'
+            '<p class="wo-l"><span class="wo-n">3</span>Leute auf der Seite<span class="wo-t durch">Name</span>fast alle durch, ✓ alle'
+            '<span class="wo-m orange">viele falsch</span><span class="wo-m rot">noch niemand richtig</span></p>'
+            '</section><script>%s</script>'
+            % (NAV_JS % (js[0], js[1], js[2], json.dumps(_QTYP, ensure_ascii=False), SITE_URL)))
+
+
 # --- Hilfe-App fürs Handy -------------------------------------------------------
 # Web-App unter /hilfe/ (zum Home-Bildschirm hinzufügen): nächste Anfrage mit Raum und
 # Platz, Raumkarte, „Erledigt, nächster“. Push bei jeder neuen Anfrage (Web Push,
@@ -1695,7 +1886,7 @@ def wrong_value_rows(db, answers, since):
 
 # --- Dashboard: Darstellung ---------------------------------------------------
 # Aufgaben und Seiten lesbar statt als Pfad; Logos von der öffentlichen Kursseite.
-_QTYP = {"q": "Frage", "mc": "Frage", "det": "Fall", "hs": "Runde"}
+_QTYP = {"q": "Frage", "mc": "Auswahlfrage", "det": "Fall", "hs": "Runde"}
 
 
 def short_page(path):
@@ -1836,6 +2027,30 @@ background:var(--panel);color:var(--text3);font-variant-numeric:tabular-nums;pos
 .seat sup{position:absolute;top:.2rem;right:.3rem;font-size:.72rem;font-weight:800}
 b.hilfe{background:#e5007d;color:#fff}
 b.next{background:var(--accent);color:var(--btn-fg)}
+.wo-raum{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;margin:0 0 1rem}
+.wo-raum>.card{flex:1 1 26rem;margin:0;min-width:0}
+.wo-raum>.raeume{flex:0 1 auto;max-width:100%}
+.wo-raum .rooms{flex-direction:column}
+.wo-raum p.legend{max-width:28rem;margin:.7rem 0 0}
+.wo{font-size:.95rem}
+.wo-k+.wo-k,.wo-p1+.wo-p1{margin-top:1rem}
+.wo-kopf{display:flex;align-items:baseline;gap:.6rem;font-weight:700;color:var(--head);padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+.wo-kopf b{color:var(--accent-ink)}
+.wo-h{margin:.7rem 0 .15rem 6.9rem;font-size:.8rem;font-weight:700;color:var(--text3)}
+.wo-s{display:flex;align-items:flex-start;gap:.6rem;padding:.14rem 0}
+.wo-sp{flex:none;width:6.3rem;display:flex;justify-content:flex-end}
+.wo-n{flex:none;min-width:1.7rem;height:1.4rem;line-height:1.4rem;border-radius:99px;text-align:center;font-size:.85rem;font-weight:700;
+font-variant-numeric:tabular-nums;background:var(--accent);color:var(--btn-fg)}
+.wo-r{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .6rem;min-width:0;line-height:1.4rem}
+.wo-t.leer{color:var(--text3)}
+.wo-t.durch{color:var(--ok);font-weight:600}
+.wo-f{font-size:.82rem;color:var(--text3);font-variant-numeric:tabular-nums}
+.wo-m{font-size:.84rem;line-height:1.35;border-radius:.35rem;padding:.05rem .5rem}
+.wo-m.orange{background:var(--warn-bg);color:var(--warn)}
+.wo-m.rot{background:var(--alarm);color:#fff}
+.wo-m.hand{background:#e5007d;color:#fff}
+.wo-l{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .45rem;font-size:.8rem;color:var(--text3);margin:1rem 0 0}
+.wo-l span+span,.wo-l .wo-t{margin-left:.6rem}
 p.front{font-size:.76rem;color:var(--text3);margin:.5rem 0 0;text-align:center}
 p.legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1927,7 +2142,7 @@ def pool_status(db):
         idle = now_ts - r["updated_at"]
         if pk and ptotal and psolved >= ptotal:
             skey, status = "done", '<b class="done">Praktikum fertig</b>'
-        elif r["best"] <= 0 and r["attempts"] >= allowed:
+        elif r["best"] <= 0 and 1 < allowed <= r["attempts"]:  # ein falscher Klick bei nur einem Versuch ist kein Aufgeben
             skey, status = "alarm", '<b class="alarm">aufgegeben, Hilfe anbieten</b>'
         elif r["best"] <= 0 and r["attempts"] >= 3:
             skey, status = "warn", '<b class="warn">hängt, %d. Versuch</b>' % r["attempts"]
@@ -2071,9 +2286,9 @@ def dashboard():
         for qid, d in sorted(hot.items(), key=lambda kv: -kv[1]["n"])[:8])
     hot_html = ""
     if hot_rows:
-        hot_html = ('<div class="card"><h3>Brennpunkt heute: meistbearbeitete Aufgaben</h3>'
+        hot_html = ('<details class="card" id="d-brennpunkt"><summary>Brennpunkt heute: meistbearbeitete Aufgaben</summary>'
                     '<div class="tablewrap"><table><tr><th>Aufgabe</th><th>Personen heute</th>'
-                    '<th>davon gelöst</th><th>ø Versuche</th></tr>%s</table></div></div>' % hot_rows)
+                    '<th>davon gelöst</th><th>ø Versuche</th></tr>%s</table></div></details>' % hot_rows)
 
     # Häufige Fehlwerte heute: welcher Fehler passiert gerade vielen? (Ansage an alle)
     wrong_head = ('<tr><th>Aufgabe</th><th>typische Eingabe</th><th>Lösung</th>'
@@ -2093,8 +2308,8 @@ def dashboard():
                      % "".join(verdacht)) if verdacht else ""
     wrong_html = ""
     if wrong_today:
-        wrong_html = ('<div class="card"><h3>Häufige Fehlwerte heute</h3><div class="tablewrap"><table>%s%s'
-                      '</table></div></div>' % (wrong_head, wrong_today))
+        wrong_html = ('<details class="card" id="d-fehlwerte"><summary>Häufige Fehlwerte heute</summary><div class="tablewrap"><table>%s%s'
+                      '</table></div></details>' % (wrong_head, wrong_today))
 
     # Raumkarte: Plätze örtlich wie im Pool (vorn unten; pro Reihe zwei
     # Zweiergruppen mit Mittelgang; Platz 1 vorne rechts, dann 2/3/4 nach
@@ -2151,9 +2366,9 @@ def dashboard():
         map_html += ('<div class="card room"><h3>Raum %s</h3><div class="roommap">%s</div>'
                      '<p class="front">▲ vorne, Tafel</p></div>' % (room, cells))
     if map_html:
-        map_html = ('<div class="rooms">%s</div><p class="legend"><b class="ok">arbeitet</b>'
+        map_html = ('<div class="raeume"><div class="rooms">%s</div><p class="legend"><b class="ok">arbeitet</b>'
                     '<b class="done">Praktikum fertig</b><b class="warn">hängt</b><b class="alarm">aufgegeben</b>'
-                    '<b class="idle">pausiert</b>%s</p>'
+                    '<b class="idle">pausiert</b>%s</p></div>'
                     % (map_html, '<b class="next">als Nächstes</b><b class="hilfe">wartet auf Hilfe</b>' if warte else ""))
 
     person_rows = "".join(
@@ -2167,14 +2382,14 @@ def dashboard():
         verdacht_html
         + '<div class="row2">' + queue_html + switch_html + "</div>"
         + '<section class="hero"><p class="kicker">Praktikum heute</p><h2>Wer ist wie weit?</h2>' + kpi_html + "</section>"
+        + '<div class="wo-raum">' + wo_html(db, answers, rows, today_raw, midnight) + map_html + "</div>"
         + help_html
         + multi_html
-        + map_html
         + hot_html
         + wrong_html
-        + ('<div class="card"><h3>Alle heute Aktiven</h3><div class="tablewrap"><table>'
+        + ('<details class="card" id="d-aktive"><summary>Alle heute Aktiven</summary><div class="tablewrap"><table>'
            "<tr><th>Platz</th><th>Name</th><th>Praktikum</th><th>gelöst</th><th>zuletzt an</th>"
-           "<th>Versuche</th><th>zuletzt aktiv</th><th>Status</th></tr>%s</table></div></div>"
+           "<th>Versuche</th><th>zuletzt aktiv</th><th>Status</th></tr>%s</table></div></details>"
            % person_rows
            if person_rows else '<div class="card"><p class="empty">Heute war noch niemand aktiv.</p></div>'))
 
@@ -2233,18 +2448,21 @@ def dashboard():
 <main class="wrap">
 %s
 <h2>Kurs gesamt</h2>
-<details class="card" open><summary>Wie weit ist der Kurs? Anteil gelöster Aufgaben pro Person</summary>
+<details class="card" id="d-kurs"><summary>Wie weit ist der Kurs? Anteil gelöster Aufgaben pro Person</summary>
 <div class="tablewrap"><table>%s</table></div></details>
-<details class="card"><summary>Pro Praktikum: begonnen und komplett</summary>
+<details class="card" id="d-praktikum"><summary>Pro Praktikum: begonnen und komplett</summary>
 <div class="tablewrap"><table><tr><th></th><th>mind. 1 Aufgabe gelöst</th><th>komplett gelöst</th></tr>%s</table></div></details>
-<details class="card"><summary>Pro Aufgabe: Lösequote, ø Versuche, Volltreffer im 1. Versuch</summary>
+<details class="card" id="d-aufgabe"><summary>Pro Aufgabe: Lösequote, ø Versuche, Volltreffer im 1. Versuch</summary>
 <div class="tablewrap"><table><tr><th>Aufgabe</th><th>gelöst</th><th>Lösequote</th><th>ø Versuche</th><th>Volltreffer</th></tr>%s</table></div>
 <p class="note">Rot hinterlegt: Lösequote unter 40 %% (ab 5 Personen), Kandidaten zum Nachschärfen.</p></details>
-<details class="card"><summary>Häufige Fehlwerte, gesamt und anonym</summary>
+<details class="card" id="d-gesamt"><summary>Häufige Fehlwerte, gesamt und anonym</summary>
 <div class="tablewrap"><table>%s%s</table></div>
 <p class="note">Ohne erkannte Ursache: Kandidaten für neue data-diagnose-Einträge in der Übungsseite.</p></details>
 </main>
 <footer><div class="wrap">PC-Namen stehen nur im Arbeitsspeicher, Namen nur hinter dem Schlüssel. Nicht am Beamer zeigen.</div></footer>
+<script>document.querySelectorAll("details[id]").forEach(function(d){var k="dash_"+d.id;
+if(sessionStorage.getItem(k))d.open=true;
+d.addEventListener("toggle",function(){if(d.open)sessionStorage.setItem(k,"1");else sessionStorage.removeItem(k)})})</script>
 </html>""" % (DASH_LOGO, n, len(answers), datetime.datetime.now().strftime("%d.%m.%Y, %H:%M"),
               live_html, dist_rows, p_rows, q_rows, wrong_head,
               wrong_value_rows(db, answers, 0)

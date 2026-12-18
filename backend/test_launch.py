@@ -8,6 +8,8 @@ Run:  .venv/bin/python test_launch.py
 import http.server
 import json
 import os
+import re
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -113,6 +115,7 @@ def main():
             "/T/Det:det0": {"correct": ["balken.material"], "points": 5, "attempts": 3,
                             "explain": {"netz.groesse": "Richtig: 5 mm."},
                             "aufloesung": "Gefunden: Material nicht zugeordnet."},
+            "/T/Ein:mc0": {"correct": ["a"], "points": 1, "attempts": 1},
         }, f)
     env = dict(os.environ,
                ANSWERS_PATH=os.path.join(tmp, "answers.json"),
@@ -130,6 +133,7 @@ def main():
                PCNAMES_PATH=os.path.join(tmp, "pc-names.json"),
                VAPID_PATH=os.path.join(tmp, "vapid.pem"),
                HILFE_TEST="1",
+               ANWESEND_PATH=os.path.join(tmp, "anwesend.db"),
                FLASK_RUN_PORT="5099")
     with open(os.path.join(tmp, "pc-names.json"), "w") as f:
         json.dump({"10.0.0.7": "N103 Platz 7", "10.0.0.8": "N103 Platz 8"}, f)
@@ -434,12 +438,14 @@ def main():
                     ("test-aufgegeben", "/T/Ueb:q0", time.time()))
         tdb.execute("INSERT INTO results (pseudonym, qid, best, max, attempts, updated_at) VALUES (?, ?, 0, 5, 3, ?)",
                     ("test-haengt", "/T/Ueb:q0", time.time()))
+        tdb.execute("INSERT INTO results (pseudonym, qid, best, max, attempts, updated_at) VALUES (?, ?, 0, 1, 1, ?)",
+                    ("test-einversuch", "/T/Ein:mc0", time.time()))
         tdb.commit()
         r = requests.get(BACKEND + "/api/hilfe", headers=HK).json()
-        check("hilfe: empfohlen mit aufgegeben vor hängt",
+        check("hilfe: empfohlen mit aufgegeben vor hängt, ohne Fragen mit einem Versuch",
               [(x["aufgegeben"], x["versuche"], x["frage"]) for x in r["empfohlen"]] == [(True, 5, "T Ueb · Frage 1"), (False, 3, "T Ueb · Frage 1")]
               and r["empfohlen"][0]["label"].startswith("…"), str(r["empfohlen"]))
-        tdb.execute("DELETE FROM results WHERE pseudonym IN ('test-aufgegeben', 'test-haengt')")
+        tdb.execute("DELETE FROM results WHERE pseudonym IN ('test-aufgegeben', 'test-haengt', 'test-einversuch')")
         tdb.commit()
         tdb.close()
         r = requests.post(BACKEND + "/api/hilfe/schalter", headers=HK, json={"an": False}).json()
@@ -486,8 +492,8 @@ def main():
             last = ags_received[-1]
             check("AGS userId is original sub", last.get("userId") == "opal-user-13", str(last))
             check("AGS scoreGiven = total points", last.get("scoreGiven") == 18, str(last))
-            # (5+1) q0 + (4+1) mc0 + (5+1) det0
-            check("AGS scoreMaximum incl. Bonus", last.get("scoreMaximum") == 17, str(last))
+            # (5+1) q0 + (4+1) mc0 + (5+1) det0 + (1+1) Ein:mc0
+            check("AGS scoreMaximum incl. Bonus", last.get("scoreMaximum") == 19, str(last))
             check("AGS grading complete", last.get("gradingProgress") == "FullyGraded")
 
         # ---- Sollwert-Korrektur im Dashboard und Nachwertung ---------------
@@ -627,6 +633,75 @@ def main():
               requests.get(BACKEND + "/api/spickzettel", headers=S2).json()["daten"] is None)
         check("Spickzettel zu groß abgelehnt", requests.post(BACKEND + "/api/spickzettel", headers=S1,
               json={"daten": {"notizen": {"P1": "x" * 60000}}}).status_code == 400)
+
+        # ---- Wer ist gerade wo? ---------------------------------------------------------------
+        def da(page, **kopf):
+            return requests.post(BACKEND + "/api/anwesend", headers=kopf, json={"page": page}).status_code
+
+        def wo():
+            t = requests.get(BACKEND + "/dashboard", params=K).text
+            m = re.search(r"var WO=(.*?),ziel=", t)
+            return json.loads(m.group(1)) if m else {}
+
+        P = "/Strukturmechanik/P5_Baugruppen_Auswertung/"
+        check("anwesend: melden geht mit und ohne Login",
+              [da(P + "Zusammenfassung/", **S1), da(P + "index.html", **S2),
+               da(P, **{"X-Forwarded-For": "10.0.0.7"})] == [204, 204, 204])
+        check("anwesend: gezählt je Seite", wo() == {"P5_Baugruppen_Auswertung/Zusammenfassung/": [1, 0], "P5_Baugruppen_Auswertung/": [2, 0]},
+              str(wo()))
+        da(P, **S1)
+        check("anwesend: je Person nur die aktuelle Seite", wo() == {"P5_Baugruppen_Auswertung/": [3, 0]}, str(wo()))
+        check("anwesend: fremde Zeichen abgelehnt", da("/<script>", **S1) == 400)
+        adb = sqlite3.connect(os.path.join(tmp, "anwesend.db"))
+        adb.execute("UPDATE anwesend SET t = t - 100")
+        adb.commit()
+        check("anwesend: nach 90 s weg und gelöscht", wo() == {}
+              and adb.execute("SELECT COUNT(*) FROM anwesend").fetchone()[0] == 0)
+        adb.close()
+
+        # ---- Wo hakt es? Ampel je Teilaufgabe ---------------------------------------------------
+        def ampel():
+            t = requests.get(BACKEND + "/dashboard", params=K).text
+            return json.loads(re.search(r",AUF=(.*?),DURCH=", t).group(1))
+
+        def antwort(wer, frage, *werte):
+            for w in werte:
+                feld = "selected" if isinstance(w, list) else "value"
+                requests.post(BACKEND + "/api/check", headers=person(wer) if wer else {}, json={"qid": frage, feld: w})
+
+        tdb = sqlite3.connect(os.path.join(tmp, "test.db"))
+        for tab in ("results", "wrong_values", "eingaben"):
+            tdb.execute("DELETE FROM " + tab)
+        tdb.commit()
+        tdb.close()
+        F, M = "/T/Ueb:q0", "/T/Ueb:mc0"
+        antwort("h1", F, 9.1)
+        check("ampel: eine Person falsch ist blau", ampel().get(F, [""])[0] == "blau", str(ampel()))
+        antwort("h2", F, 9.1)
+        check("ampel: zwei falsch, niemand richtig ist rot", ampel()[F] ==
+              ["rot", "noch niemand richtig, 2 Personen dran · 2 falsche Eingaben · 2-mal um 9,1"], str(ampel()))
+        antwort("h3", F, 7.378)
+        check("ampel: eine von drei richtig ist orange", ampel()[F][0] == "orange"
+              and ampel()[F][1].startswith("1 von 3 richtig"), str(ampel()))
+        antwort("h1", F, 7.378)
+        antwort("h2", F, 7.378)
+        check("ampel: alle richtig ist grün", ampel()[F][0] == "gruen", str(ampel()))
+        antwort("h1", M, ["a"])
+        antwort("h2", M, ["b"])
+        check("ampel: Auswahlfrage zählt ohne Zahlenwerte", ampel()[M] ==
+              ["rot", "noch niemand richtig, 2 Personen dran"], str(ampel()))
+        t = requests.get(BACKEND + "/dashboard", params=K).text
+        d = json.loads(re.search(r",DURCH=(.*?);\n", t).group(1))
+        je_person = sorted(sorted(d["f"][i] for i in f) for _, f in d["l"])
+        check("durch: gelöst zählt, offene Versuche nicht, ohne Pseudonym",
+              je_person == [[F], [F], [F]] and "h1" not in json.dumps(d), str(d))
+        antwort("h1", M, ["a"], ["a"])
+        d = json.loads(re.search(r",DURCH=(.*?);\n", requests.get(BACKEND + "/dashboard", params=K).text).group(1))
+        check("durch: aufgebrauchte Versuche zählen", sorted(len(f) for _, f in d["l"]) == [1, 1, 2], str(d))
+        da(P, **person("h1"))
+        d = json.loads(re.search(r",DURCH=(.*?);\n", requests.get(BACKEND + "/dashboard", params=K).text).group(1))
+        check("durch: wer nicht mehr da ist, zählt nicht", [len(f) for _, f in d["l"]] == [2], str(d))
+        check("dashboard: Statistiken zugeklappt", "<details" in t and "<details class=\"card\" open" not in t)
 
     finally:
         server.terminate()

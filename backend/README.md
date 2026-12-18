@@ -34,6 +34,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `GET /api/me` | eigener Punktestand (pseudonym) |
 | `GET/POST /api/spickzettel` | „Mein Spickzettel“: Auswahl und eigene Notizen je Person (Bearer-Token; der Browser schickt nur einen neueren Stand) |
 | `GET /api/stats` | anonyme Aggregatstatistik pro Frage (für Lehr-Analytik) |
+| `POST /api/anwesend` | offene Kursseite melden (alle 20 s), für „Wer ist gerade wo?“ im Dashboard |
 | `GET /dashboard-sollwerte?key=…` | Sollwerte der Zahlenfragen, Korrektur mit Vorschau der Nachwertung |
 | `POST /dashboard-sollwert?key=…` | Sollwert-Korrektur speichern und gespeicherte Eingaben nachwerten |
 | `POST /dashboard-sollwert-zurueck?key=…` | Korrektur zurücknehmen (Wert aus dem Kurstext gilt wieder) |
@@ -184,6 +185,21 @@ Praktikum (begonnen/komplett) und Lösungsquote je Aufgabe, dazu den Link
 der `.env` auf dem Server. Namentliche Einzelstände gibt es stattdessen direkt
 in OPAL: im Kursbaustein die **Bewertung aktivieren**, dann erscheinen die per
 AGS gemeldeten Punktestände pro Kursmitglied im OPAL-Bewertungswerkzeug.
+
+**„Wer ist gerade wo, und wo hakt es?“** zeigt die Kursnavigation, daneben die Raumkarte.
+Vor jedem Seitennamen steht die Zahl der Leute (je mehr, desto breiter das Feld), dahinter nur, was auffällt: gehobene Hände (Magenta) und
+Teilaufgaben mit Problemen. Rot = mindestens zwei haben es heute versucht und niemand hat es richtig,
+orange = viele falsch (mindestens zwei und mindestens die Hälfte noch falsch, dreimal derselbe falsche
+Wert oder im Mittel zwei falsche Eingaben je Person). Grüner Name = mindestens 80 % sind mit der Seite durch, mit
+Haken = alle (jede Frage gelöst oder Versuche aufgebraucht, ohne optionale Fragen), dazu „5/8 fertig“.
+Es zählt, wer heute im Praktikum etwas eingegeben und gerade eine Kursseite offen hat. Den Stand je Teilaufgabe zeigt die Zeile beim Überfahren mit der Maus.
+Richtige Antworten zählen nur mit Login, falsche auch von
+Gästen. Die Statistiken darunter sind zugeklappt. Jede offene Kursseite meldet sich alle 20 s (`docs/assets/js/anwesend.js`), bei mehreren
+Tabs nur der zuletzt angesehene. Gespeichert wird je Person (Pseudonym, Gäste nach IP-Adresse) nur
+die aktuelle Seite, in einer eigenen Datei (`ANWESEND_PATH`, `data/anwesend.db`), nicht in `results.db` und
+nicht im Backup; Einträge älter als 90 s löscht der nächste Aufruf. Gäste hinter derselben
+IP-Adresse (VPN, WLAN) zählen als eine Person. Der Aufbau kommt aus `assets/kursnav.json` der
+Kursseite (`scripts/kursnav_hook.py`) und passt so immer zur veröffentlichten Navigation.
 
 ## Kurs-Reset (Semesterende)
 
